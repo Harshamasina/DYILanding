@@ -50,9 +50,8 @@ export const CTA_DEMO_URL = '/#contact';
 /* ── Patent Search handoff ──
  * The free public patent search tool lives on its own subdomain. The
  * landing page promotes it (Patent Search section + nav/hero CTAs) and
- * hands traffic off to it. The dedicated /patent-search/ marketing page
- * is planned but not built yet; PATENT_SEARCH_PAGE_URL points at its
- * future route so "View More" is wired once the page lands. */
+ * hands traffic off to it. The /patent-search/ page sells the prior-art
+ * search inside the platform and links to the free tool from one ribbon. */
 export const SEARCH_APP_URL = 'https://search.designyourinvention.com';
 export const FEATURES_SECTION_URL = '/#features';
 export const PATENT_SEARCH_PAGE_URL = '/patent-search/';

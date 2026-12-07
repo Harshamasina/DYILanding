@@ -1082,6 +1082,19 @@ html {
     color: var(--color-text-muted);
 }
 
+/* Search queries and operators, set in the data mono on a faint tint so a
+   query reads as something to type, not as prose. */
+.blog-prose code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    padding: 0.1em 0.35em;
+    border-radius: 0.3rem;
+    border: 1px solid var(--color-card-border);
+    background-color: var(--color-page-bg-alt);
+    color: var(--color-text-primary);
+    overflow-wrap: anywhere;
+}
+
 @layer components {
     /* Heading accent, set the way a claim amendment marks inserted text:
        upright and underlined, in place of the italic serif accent. The line
@@ -1257,5 +1270,47 @@ html {
 @media (prefers-reduced-motion: no-preference) {
     .explorer-swap {
         animation: explorer-swap 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+}
+
+/* Mockup loading states: a shimmering skeleton block and a typing caret,
+   shared by the product walkthrough mockups. */
+@keyframes mockup-shimmer {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes mockup-caret {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
+}
+
+.mockup-skeleton {
+    position: relative;
+    overflow: hidden;
+    background: #eef2f7;
+}
+
+.mockup-skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.78), transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .mockup-skeleton::after {
+        animation: mockup-shimmer 1.15s infinite;
+    }
+
+    .mockup-caret {
+        animation: mockup-caret 0.8s step-end infinite;
     }
 }

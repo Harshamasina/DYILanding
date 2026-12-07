@@ -1,740 +1,754 @@
 'use client';
 
-import { useState, useEffect, useCallback, useMemo } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { MockupRecordLabel } from './BrowserMockupChrome';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { BookOpen, Check, ChevronDown, Clock3, ExternalLink, FileText, Info, Lightbulb, Plus, Search, XCircle } from 'lucide-react';
+import { BrowserMockupChrome } from './BrowserMockupChrome';
 
-/* ── Animated Prior Art Search mockup — fixed height, loops infinitely ──
-   Fixed height container. Timeline per cycle:
-     0.8s   Start typing
-     ~2.2s  Typing done → search button pulses
-     ~2.8s  Cards + ALL metadata fade in together
-     ~4.4s  Details button highlights (pulse/ring)
-     ~5.2s  First card expands, 4 collapsed dropdown rows appear
-     ~5.9s  Bibliographic Data opens, data table slides in
-     ~8.1s  Biblio closes
-     ~8.7s  Abstract opens, paragraph fades in
-     ~10.9s Abstract closes — all 4 rows collapsed
-     ~11.8s Fade out → reset
-   Loops ~13.5s. */
+/* ── Animated prior-art search (home section) ──
+   The in-app prior-art search, told in the same 13.8s loop as the AI drafting
+   and office action mockups, with the same stage strip and transitions:
+     concepts    (0)     two concepts are built with their synonyms, then
+                         Search full text (US) is turned on (1900)
+     search      (2900)  the description search runs in the background
+     matches     (4700)  each result shows the passage that matched in its
+                         description; Read is picked on the first (6000)
+     read        (6800)  the description opens, then moves to the matched
+                         passage with the terms highlighted (7700)
+     papers      (9500)  the Papers tab, and a paper saved to the family
+                         as non-patent prior art (10700)
+     fadeout     (12000) idle (13000), loop at 13800ms.
+   The background search takes one to three minutes in the app; the elapsed
+   clock is shortened here. Publications, applicants, papers and authors are
+   fictional. Labels follow the app's own screens. */
 
-const SEARCH_QUERY = 'Cancer Immunotherapy';
+const EASE = [0.21, 0.47, 0.32, 0.98] as const;
+const MOCKUP_HEIGHT = 'h-[440px] sm:h-[480px] lg:h-[520px]';
+const RECORD = 'DEMO-PAS-001';
 
-interface TitlePart {
-    text: string;
-    highlight?: boolean;
+type Stage = 'concepts' | 'search' | 'matches' | 'read' | 'papers' | 'fadeout' | 'idle';
+type VisibleStage = Exclude<Stage, 'fadeout' | 'idle'>;
+
+interface Frame {
+    stage: Stage;
+    step: number;
 }
 
-type StatusTone = 'success' | 'muted' | 'info' | 'warning';
+/* [ms, stage, step]. A step is a beat inside a stage. */
+const TIMELINE: [number, Stage, number][] = [
+    [500, 'concepts', 1],
+    [1200, 'concepts', 2],
+    [1900, 'concepts', 3],
+    [2900, 'search', 0],
+    [3500, 'search', 1],
+    [4100, 'search', 2],
+    [4700, 'matches', 0],
+    [6000, 'matches', 1],
+    [6800, 'read', 0],
+    [7700, 'read', 1],
+    [9500, 'papers', 0],
+    [10700, 'papers', 1],
+    [12000, 'fadeout', 0],
+    [13000, 'idle', 0],
+];
+const T_LOOP = 13800;
 
-interface SearchResult {
-    patentNo: string;
-    jurisdiction: string;
-    jurisdictionBg: string;
-    jurisdictionText: string;
-    publicationType: string;
-    legalStatus: string;
-    legalStatusTone: StatusTone;
-    title: TitlePart[];
-    applicants: string;
-    applicantCount: number;
-    inventors: string;
-    inventorExtra: number;
-    citedBy: number;
-    familySize: number;
-    ipcCodes: string[];
-    extraCodes?: number;
-    cpcClasses: string[];
-    lensId: string;
-    docKey: string;
-    matchedOn: readonly string[];
-    publishedOffsetDays: number;
-    filedOffsetDays: number;
-    priorityOffsetDays: number;
+/* Reduced motion shows the matches: the frame that carries the most story. */
+const STATIC_FRAME: Frame = { stage: 'matches', step: 0 };
+
+const STAGES: { key: VisibleStage; label: string }[] = [
+    { key: 'concepts', label: 'Concepts' },
+    { key: 'search', label: 'Search' },
+    { key: 'matches', label: 'Matches' },
+    { key: 'read', label: 'Read' },
+    { key: 'papers', label: 'Papers' },
+];
+
+const CONCEPTS: { label: string; terms: string[] }[] = [
+    { label: 'Concept 1', terms: ['"lipid nanoparticle"', 'LNP'] },
+    { label: 'Concept 2', terms: ['mRNA', '"messenger RNA"'] },
+];
+
+const QUERY_SENT = ['Nothing to search yet.', '("lipid nanoparticle" OR LNP)', '("lipid nanoparticle" OR LNP) (mRNA OR "messenger RNA")'];
+
+/* Search progress per beat of the search stage. */
+const SEARCH_BEATS = [
+    { elapsed: '0:04', width: '18%' },
+    { elapsed: '0:58', width: '52%' },
+    { elapsed: '1:52', width: '88%' },
+];
+
+/* A passage as the app prints it: plain text with the search terms marked. */
+type Passage = { text: string; hit?: boolean }[];
+
+interface Match {
+    number: string;
+    kind: string;
+    status: string;
+    title: string;
+    applicant: string;
+    passage: Passage;
+    hits: [string, string];
 }
 
-const RESULTS: SearchResult[] = [
+const MATCHES: Match[] = [
     {
-        patentNo: 'WO2026048712A1',
-        jurisdiction: 'WO',
-        jurisdictionBg: '#dbeafe',
-        jurisdictionText: '#2563eb',
-        publicationType: 'PATENT_APPLICATION',
-        legalStatus: 'Active',
-        legalStatusTone: 'info',
-        title: [
-            { text: 'Bispecific Antibody Compositions for ' },
-            { text: 'Cancer', highlight: true },
-            { text: ' ' },
-            { text: 'Immunotherapy', highlight: true },
-            { text: ' and Methods of Treatment' },
+        number: 'US-DEMO-0417-A1',
+        kind: 'A1',
+        status: 'Application',
+        title: 'Ionizable lipid compositions for intracellular delivery of nucleic acids',
+        applicant: 'HALDEN THERAPEUTICS INC',
+        passage: [
+            { text: '... carrying ' },
+            { text: 'mRNA', hit: true },
+            { text: ' across the cell membrane remains the main obstacle. ' },
+            { text: 'Lipid nanoparticles', hit: true },
+            { text: ' (' },
+            { text: 'LNPs', hit: true },
+            { text: ') protect the strand from nucleases and release it after endocytosis ...' },
         ],
-        applicants: 'NOVARTIS AG [CH]; DANA-FARBER CANCER INSTITUTE INC [US]',
-        applicantCount: 4,
-        inventors: 'CHEN WEI, SMITH JOHN ROBERT',
-        inventorExtra: 3,
-        citedBy: 3,
-        familySize: 8,
-        ipcCodes: ['A61K 39/ 395', 'A61P 35/ 00', 'C07K 16/ 28'],
-        extraCodes: 2,
-        cpcClasses: ['A61K39/395', 'A61K2039/505', 'C07K16/2818', 'C07K16/2827', 'A61P35/00', 'C07K2317/31', 'C07K2317/76'],
-        lensId: '132-948-206-551-884',
-        docKey: 'WO_2026048712_A1_20260328',
-        matchedOn: ['Title keyword match', 'Abstract keyword match', 'Claim keyword match'],
-        publishedOffsetDays: 17,
-        filedOffsetDays: 390,
-        priorityOffsetDays: 730,
+        hits: ['lipid-nanoparticle OR lnp 131', 'mrna OR messenger-rna 293'],
     },
     {
-        patentNo: 'EP4285631B1',
-        jurisdiction: 'EP',
-        jurisdictionBg: '#ede9fe',
-        jurisdictionText: '#6366f1',
-        publicationType: 'GRANTED_PATENT',
-        legalStatus: 'Granted',
-        legalStatusTone: 'success',
-        title: [
-            { text: 'Modified NK Cell Compositions With Enhanced Anti-' },
-            { text: 'Cancer', highlight: true },
-            { text: ' ' },
-            { text: 'Immunotherapy', highlight: true },
-            { text: ' Activity' },
+        number: 'US-DEMO-0388-B2',
+        kind: 'B2',
+        status: 'Granted',
+        title: 'Thermostable vaccine formulation and method of manufacture',
+        applicant: 'CORVANE BIOSCIENCES',
+        passage: [
+            { text: '... the ' },
+            { text: 'messenger RNA', hit: true },
+            { text: ' is encapsulated in an ' },
+            { text: 'LNP', hit: true },
+            { text: ' that keeps its potency for six months at 2 to 8 degrees C ...' },
         ],
-        applicants: 'CELLECTIS SA [FR]; INSTITUT CURIE [FR]',
-        applicantCount: 2,
-        inventors: 'DUBOIS MARIE, MORRISON HENRY',
-        inventorExtra: 2,
-        citedBy: 12,
-        familySize: 15,
-        ipcCodes: ['C12N 5/ 0783', 'A61K 35/ 17', 'A61K 40/ 12'],
-        extraCodes: 3,
-        cpcClasses: ['C12N5/0646', 'A61K35/17', 'C12N2510/00', 'A61K40/11', 'C12N2501/2315'],
-        lensId: '084-719-338-602-471',
-        docKey: 'EP_4285631_B1_20260315',
-        matchedOn: ['Title keyword match', 'Claim keyword match'],
-        publishedOffsetDays: 30,
-        filedOffsetDays: 975,
-        priorityOffsetDays: 1255,
+        hits: ['lipid-nanoparticle OR lnp 42', 'mrna OR messenger-rna 187'],
     },
     {
-        patentNo: 'US20260078423A1',
-        jurisdiction: 'US',
-        jurisdictionBg: '#ede9fe',
-        jurisdictionText: '#6366f1',
-        publicationType: 'PATENT_APPLICATION',
-        legalStatus: 'Pending',
-        legalStatusTone: 'warning',
-        title: [
-            { text: 'Nanoparticle Drug Delivery Systems for Targeted ' },
-            { text: 'Cancer', highlight: true },
-            { text: ' ' },
-            { text: 'Immunotherapy', highlight: true },
-            { text: ' Applications' },
+        number: 'US-DEMO-0251-A1',
+        kind: 'A1',
+        status: 'Application',
+        title: 'Nebulized nucleic acid compositions for pulmonary administration',
+        applicant: 'MERIDIAN RNA LABS',
+        passage: [
+            { text: '... aerosol droplets of ' },
+            { text: 'lipid nanoparticles', hit: true },
+            { text: ' reach the lower airways, where the ' },
+            { text: 'mRNA', hit: true },
+            { text: ' is translated ...' },
         ],
-        applicants: 'MASSACHUSETTS INST TECHNOLOGY [US]; BRIGHAM AND WOMENS HOSPITAL INC [US]',
-        applicantCount: 2,
-        inventors: 'LANGER ROBERT S, FAROKHZAD OMID',
-        inventorExtra: 4,
-        citedBy: 7,
-        familySize: 6,
-        ipcCodes: ['A61K 9/ 51', 'A61K 47/ 69', 'A61P 35/ 04'],
-        extraCodes: 2,
-        cpcClasses: ['A61K9/5107', 'A61K47/6929', 'A61K9/5169', 'A61P35/04'],
-        lensId: '201-650-847-993-128',
-        docKey: 'US_20260078423_A1_20260312',
-        matchedOn: ['Title keyword match', 'Abstract keyword match'],
-        publishedOffsetDays: 33,
-        filedOffsetDays: 575,
-        priorityOffsetDays: 880,
+        hits: ['lipid-nanoparticle OR lnp 19', 'mrna OR messenger-rna 76'],
     },
 ];
 
-const ABSTRACT_TEXT =
-    'The present invention relates to bispecific antibody compositions that simultaneously bind programmed death-ligand 1 (PD-L1) and a tumor-associated antigen, thereby enhancing T-cell mediated anti-tumor immunity. The compositions demonstrate synergistic efficacy in combination with checkpoint inhibitor therapy across multiple solid tumor models.';
+const PAPERS = [
+    {
+        type: 'review',
+        title: 'Lipid nanoparticles as carriers for mRNA therapeutics',
+        authors: 'A. Moreau, K. Sato, L. Brennan et al.',
+        source: 'RNA Delivery Reviews · 2021',
+        doi: '10.5555/demo.2021.0417',
+        cited: '1,204',
+    },
+    {
+        type: 'article',
+        title: 'Ionizable lipid structure and endosomal escape of mRNA',
+        authors: 'R. Okafor, T. Lindqvist',
+        source: 'Nanomedicine Letters · 2019',
+        doi: '10.5555/demo.2019.0388',
+        cited: '388',
+    },
+    {
+        type: 'article',
+        title: 'Inhaled lipid nanoparticle mRNA in a murine lung model',
+        authors: 'J. Castillo, M. Novak et al.',
+        source: 'Pulmonary Delivery Research · 2023',
+        doi: '10.5555/demo.2023.0251',
+        cited: '57',
+    },
+];
 
-/* ── Static date fallbacks (used during SSR to avoid hydration mismatch) ── */
-const STATIC_DATE_FALLBACK = {
-    published: ['2026-03-28', '2026-03-15', '2026-03-12'],
-    filed: ['2025-03-21', '2023-08-12', '2024-09-18'],
-    priority: ['2024-04-15', '2022-11-03', '2023-11-22'],
-};
-
-function offsetDateISO(days: number, base: Date): string {
-    const d = new Date(base);
-    d.setDate(d.getDate() - days);
-    return d.toISOString().slice(0, 10);
+function browserUrl(stage: VisibleStage) {
+    switch (stage) {
+        case 'concepts': return 'app.designyourinvention.com/prior-art/search?view=builder';
+        case 'search':
+        case 'matches': return 'app.designyourinvention.com/prior-art/search?view=builder&fullText=on';
+        case 'read': return `app.designyourinvention.com/patents/${MATCHES[0].number}#description`;
+        case 'papers': return 'app.designyourinvention.com/prior-art/search?corpus=papers';
+    }
 }
 
-/* ── Status pill colours ── */
-const STATUS_TONES: Record<StatusTone, { bg: string; color: string }> = {
-    success: { bg: '#dcfce7', color: '#15803d' },
-    muted:   { bg: '#f1f5f9', color: '#64748b' },
-    info:    { bg: '#dbeafe', color: '#2563eb' },
-    warning: { bg: '#fef3c7', color: '#b45309' },
-};
-
-/* ── Timing ──
-   The loop starts and rests on populated results, so the figure is never an
-   empty pane under a result count. It ends by retyping the query over the
-   visible results, then the next cycle opens on the same results again. */
-const TYPE_SPEED = 50;
-const HOVER_IN = 1600;
-const EXPAND_IN = HOVER_IN + 800;
-const BIBLIO_OPEN = EXPAND_IN + 700;
-const BIBLIO_CLOSE = BIBLIO_OPEN + 2200;
-const ABSTRACT_OPEN = BIBLIO_CLOSE + 600;
-const ABSTRACT_CLOSE = ABSTRACT_OPEN + 2200;
-const RETYPE_START = ABSTRACT_CLOSE + 900;
-const SEARCH_DONE = RETYPE_START + SEARCH_QUERY.length * TYPE_SPEED + 300;
-const LOOP_TIME = SEARCH_DONE + 600;
-
-const MOCKUP_HEIGHT = 'h-[440px] sm:h-[480px] lg:h-[520px]';
-
-type Phase =
-    | 'typing' | 'searched' | 'results'
-    | 'hover' | 'expanded'
-    | 'biblio' | 'between' | 'abstract' | 'rest';
-
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-
 export function AnimatedPriorArtSearch() {
-    /* First frame (and the reduced-motion frame): the query typed and its
-       results showing. */
-    const [typedText, setTypedText] = useState(SEARCH_QUERY);
-    const [phase, setPhase] = useState<Phase>('results');
-    const reduceMotion = useReducedMotion();
-
-    const [mounted, setMounted] = useState(false);
-    useEffect(() => { setMounted(true); }, []);
-
-    const dates = useMemo(() => {
-        if (!mounted) return STATIC_DATE_FALLBACK;
-        const today = new Date();
-        return {
-            published: RESULTS.map(r => offsetDateISO(r.publishedOffsetDays, today)),
-            filed:     RESULTS.map(r => offsetDateISO(r.filedOffsetDays, today)),
-            priority:  RESULTS.map(r => offsetDateISO(r.priorityOffsetDays, today)),
-        };
-    }, [mounted]);
+    const [frame, setFrame] = useState<Frame>({ stage: 'concepts', step: 0 });
+    const [reducedMotion, setReducedMotion] = useState(false);
 
     const runCycle = useCallback(() => {
-        setTypedText(SEARCH_QUERY);
-        setPhase('results');
-
-        const timers: ReturnType<typeof setTimeout>[] = [];
-
-        timers.push(setTimeout(() => setPhase('hover'), HOVER_IN));
-        timers.push(setTimeout(() => setPhase('expanded'), EXPAND_IN));
-        timers.push(setTimeout(() => setPhase('biblio'), BIBLIO_OPEN));
-        timers.push(setTimeout(() => setPhase('between'), BIBLIO_CLOSE));
-        timers.push(setTimeout(() => setPhase('abstract'), ABSTRACT_OPEN));
-        timers.push(setTimeout(() => setPhase('rest'), ABSTRACT_CLOSE));
-
-        let charIndex = 0;
-        timers.push(setTimeout(() => {
-            setTypedText('');
-            setPhase('typing');
-            const interval = setInterval(() => {
-                charIndex++;
-                setTypedText(SEARCH_QUERY.slice(0, charIndex));
-                if (charIndex >= SEARCH_QUERY.length) clearInterval(interval);
-            }, TYPE_SPEED);
-            timers.push(interval as unknown as ReturnType<typeof setTimeout>);
-        }, RETYPE_START));
-
-        timers.push(setTimeout(() => setPhase('searched'), SEARCH_DONE));
-
-        return timers;
+        setFrame({ stage: 'concepts', step: 0 });
+        return TIMELINE.map(([ms, stage, step]) => setTimeout(() => setFrame({ stage, step }), ms));
     }, []);
 
     useEffect(() => {
-        /* Reduced motion: keep the populated first frame, no loop. */
-        if (reduceMotion) return;
+        const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const update = () => setReducedMotion(media.matches);
+        update();
+        media.addEventListener('change', update);
+        return () => media.removeEventListener('change', update);
+    }, []);
+
+    useEffect(() => {
+        if (reducedMotion) {
+            setFrame(STATIC_FRAME);
+            return;
+        }
         let timers = runCycle();
         const interval = setInterval(() => {
             timers.forEach(clearTimeout);
             timers = runCycle();
-        }, LOOP_TIME);
-        return () => { timers.forEach(clearTimeout); clearInterval(interval); };
-    }, [runCycle, reduceMotion]);
+        }, T_LOOP);
+        return () => {
+            timers.forEach(clearTimeout);
+            clearInterval(interval);
+        };
+    }, [runCycle, reducedMotion]);
 
-    /* ── Derived ── */
-    const isTyping = phase === 'typing';
-    const showCursor = phase === 'typing';
-    /* The results stay on screen while the query is retyped, so the count
-       and filters never sit above an empty pane. */
-    const searchDone = true;
-    const showResults = true;
-    const hoverHighlight = phase === 'hover';
-    const isExpanded = ['expanded', 'biblio', 'between', 'abstract', 'rest'].includes(phase);
-    const biblioOpen = phase === 'biblio';
-    const abstractOpen = phase === 'abstract';
+    const { stage, step } = frame;
+    const hidden = stage === 'fadeout' || stage === 'idle';
+    /* While fading out, hold the last stage on screen. */
+    const shown: VisibleStage = hidden ? 'papers' : stage;
+    const shownStep = hidden ? 1 : step;
+    const activeIndex = STAGES.findIndex(s => s.key === shown);
 
     return (
         <div
             aria-hidden="true"
             role="img"
-            className={`relative flex flex-col rounded-xl border border-card-border bg-[#f8f8fa] shadow-2xl shadow-black/10 overflow-hidden select-none ${MOCKUP_HEIGHT}`}
+            className={`relative flex select-none flex-col overflow-hidden rounded-xl border border-card-border bg-[#f8f8fa] shadow-2xl shadow-black/10 [font-family:var(--font-dashboard)] ${MOCKUP_HEIGHT}`}
         >
-            {/* ── Chrome Bar ── */}
-            <div className="flex items-center gap-2 px-3 sm:px-5 py-2 sm:py-2.5 bg-white border-b border-card-border">
-                <MockupRecordLabel record="DEMO-PAS-001" screen="Patent search" />
-                <div className="hidden sm:flex flex-1 min-w-0 justify-end">
-                    <div className="flex items-center gap-1.5 px-2 sm:px-4 py-0.5 sm:py-1 bg-page-bg-alt rounded-lg text-[10px] sm:text-[11px] text-text-muted border border-card-border" style={{ fontFamily: 'var(--font-dashboard-mono)' }}>
-                        <svg className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-success hidden sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
-                        app.designyourinvention.com
-                    </div>
-                </div>
-            </div>
+            <BrowserMockupChrome url={browserUrl(shown)} record={RECORD} screen="Prior art search" />
 
-            {/* ── Patent Search Header ── */}
-            <div className="px-3 sm:px-5 pt-2.5 sm:pt-3 pb-2 sm:pb-2.5 bg-white border-b border-card-border">
-                <div className="flex items-center justify-between mb-2 sm:mb-2.5">
-                    <span className="text-[10px] sm:text-sm font-bold text-text-primary" style={{ fontFamily: 'var(--font-dashboard)' }}>Patent Search</span>
-                    <div className="hidden sm:flex items-center gap-2">
-                        <span className="inline-flex items-center gap-1 text-[10px] sm:text-[9px] text-text-secondary border border-card-border rounded-md px-2 py-1 bg-white" style={{ fontFamily: 'var(--font-dashboard)' }}>
-                            <svg className="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
-                            Add Manually
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-[10px] sm:text-[9px] text-text-secondary border border-card-border rounded-md px-2 py-1 bg-white" style={{ fontFamily: 'var(--font-dashboard)' }}>
-                            <svg className="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-                            Hide Search
-                        </span>
-                    </div>
+            {/* Page header: the title and the three corpora */}
+            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-card-border bg-white px-2.5 py-2 sm:px-3">
+                <div className="flex min-w-0 items-center gap-1.5">
+                    <Search className="h-3 w-3 shrink-0 text-slate-500 sm:h-3.5 sm:w-3.5" />
+                    <span className="shrink-0 text-[10px] font-bold text-text-primary sm:text-[11px]">Prior Art Search</span>
+                    <span className="hidden truncate text-[10px] text-slate-500 sm:inline sm:text-[9px]">· 66 of 20,000 searches</span>
                 </div>
-
-                {/* Search Bar */}
-                <div className="flex items-center gap-1.5 sm:gap-2">
-                    <div className="flex items-center gap-1 px-2 py-1 sm:py-1.5 rounded-lg border border-card-border bg-page-bg-alt shrink-0">
-                        <svg className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M7 12h10M10 18h4" /></svg>
-                        <span className="text-[10px] sm:text-[10px] text-text-secondary font-medium" style={{ fontFamily: 'var(--font-dashboard)' }}>Full Text</span>
-                        <svg className="w-2 h-2 sm:w-2.5 sm:h-2.5 text-text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
-                    </div>
-                    <div className="flex-1 flex items-center justify-between gap-1 px-2 py-1 sm:py-1.5 rounded-lg border bg-white min-w-0 h-[22px] sm:h-[28px] transition-colors" style={{ borderColor: isTyping || typedText ? '#6366f1' : 'var(--color-card-border, #e2e8f0)' }}>
-                        <span className="text-[10px] sm:text-[11px] text-text-primary truncate" style={{ fontFamily: 'var(--font-dashboard)' }}>
-                            {typedText}
-                            {showCursor && (
-                                <span className="inline-block w-px h-[10px] sm:h-[13px] bg-text-primary ml-px align-middle" style={{ animation: 'blink-cursor 0.8s step-end infinite' }} />
-                            )}
-                        </span>
-                        {typedText && (
-                            <svg className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-text-muted shrink-0 cursor-default" fill="currentColor" viewBox="0 0 20 20">
-                                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM7.707 7.707a1 1 0 011.414 0L10 8.586l.879-.879a1 1 0 111.414 1.414L11.414 10l.879.879a1 1 0 01-1.414 1.414L10 11.414l-.879.879a1 1 0 01-1.414-1.414L8.586 10l-.879-.879a1 1 0 010-1.414z" clipRule="evenodd" />
-                            </svg>
-                        )}
-                    </div>
-                    <motion.span
-                        className="px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-[10px] font-semibold text-white shrink-0 cursor-default"
-                        style={{ fontFamily: 'var(--font-dashboard-mono)', backgroundColor: '#6366f1' }}
-                        animate={
-                            phase === 'searched'
-                                ? { opacity: 1, scale: [1, 1.1, 1] }
-                                : { opacity: searchDone || isTyping ? 1 : 0.5, scale: 1 }
-                        }
-                        transition={{ duration: 0.3 }}
-                    >Search</motion.span>
-                </div>
-            </div>
-
-            {/* ── Filters row: Filters + Clear | Tips ── */}
-            <div
-                className="px-3 sm:px-5 py-1.5 sm:py-2 bg-white border-b border-card-border flex items-center justify-between transition-opacity duration-200"
-                style={{ opacity: searchDone ? 1 : 0 }}
-            >
-                <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1 text-[10px] sm:text-[9px] text-text-secondary border border-card-border rounded-md px-1.5 py-0.5 bg-white cursor-default" style={{ fontFamily: 'var(--font-dashboard)' }}>
-                        <svg className="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" /></svg>
-                        Filters
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-[10px] sm:text-[9px] font-medium cursor-default" style={{ fontFamily: 'var(--font-dashboard)', color: '#dc2626' }}>
-                        <svg className="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M1 7h22M8 7V4a1 1 0 011-1h6a1 1 0 011 1v3" /></svg>
-                        Clear
-                    </span>
-                </div>
-                <span className="inline-flex items-center gap-1 text-[10px] sm:text-[9px] text-text-secondary cursor-default" style={{ fontFamily: 'var(--font-dashboard)' }}>
-                    <svg className="w-2.5 h-2.5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 21h6m-3-3v3m-5.636-5.636a7 7 0 119.9 0C14.936 16.21 14 17.46 14 18.75V19h-4v-.25c0-1.29-.936-2.54-1.636-3.386z" /></svg>
-                    Tips
-                </span>
-            </div>
-
-            {/* ── Results count + Sort + Pagination ── */}
-            <div
-                className="px-3 sm:px-5 py-1.5 sm:py-2 bg-white border-b border-card-border flex items-center justify-between gap-2 transition-opacity duration-200"
-                style={{ opacity: searchDone ? 1 : 0 }}
-            >
-                <span className="text-[10px] sm:text-[9px] text-text-muted truncate" style={{ fontFamily: 'var(--font-dashboard)' }}>
-                    Showing <span className="text-text-primary font-medium">1&ndash;20</span> of <span className="text-text-primary font-medium">185,744</span> results
-                    <span className="hidden sm:inline"> &middot; max score <span className="text-text-primary font-medium">25.9</span></span>
-                </span>
-                <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                    <span className="hidden sm:inline-flex items-center gap-1 text-[10px] sm:text-[9px] text-text-muted" style={{ fontFamily: 'var(--font-dashboard)' }}>
-                        Sort by
-                        <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 border border-card-border rounded text-text-primary font-medium">
-                            Relevance
-                            <svg className="w-2 h-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
-                        </span>
-                    </span>
-                    <div className="hidden sm:flex items-center gap-0.5">
-                        {['1', '2', '3', '4', '5', '…', '500'].map((p) => (
+                <div className="flex shrink-0 items-center rounded-md border border-card-border bg-slate-50 p-0.5">
+                    {(['Patents', 'Papers', 'Trials'] as const).map(tab => {
+                        const active = tab === (shown === 'papers' ? 'Papers' : 'Patents');
+                        return (
                             <span
-                                key={p}
-                                className="text-[10px] sm:text-[9px] px-1 py-0.5 rounded border min-w-[14px] text-center"
-                                style={{
-                                    fontFamily: 'var(--font-dashboard)',
-                                    borderColor: p === '1' ? '#6366f1' : 'var(--color-card-border, #e2e8f0)',
-                                    color: p === '1' ? '#6366f1' : 'var(--color-text-muted, #94a3b8)',
-                                    fontWeight: p === '1' ? 600 : 400,
-                                }}
-                            >{p}</span>
-                        ))}
-                    </div>
-                    <span className="inline-flex items-center gap-0.5 text-[10px] sm:text-[9px] px-1.5 py-0.5 border border-card-border rounded text-text-secondary" style={{ fontFamily: 'var(--font-dashboard)' }}>
-                        20 / page
-                        <svg className="w-2 h-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
-                    </span>
+                                key={tab}
+                                className={`rounded px-1.5 py-0.5 text-[10px] transition-colors duration-300 sm:px-2 sm:text-[9px] ${active ? 'bg-white font-semibold text-text-primary shadow-sm' : 'text-slate-500'}`}
+                            >
+                                {tab}
+                            </span>
+                        );
+                    })}
                 </div>
             </div>
 
-            {/* ── Results area ── */}
-            <div className="flex-1 px-3 sm:px-5 py-2 sm:py-3 overflow-hidden relative">
-                {/* Placeholder */}
-                {!showResults && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center px-6">
-                        <svg className="w-8 h-8 sm:w-10 sm:h-10 text-text-muted/20 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                        </svg>
-                        <p className="text-[10px] sm:text-[10px] text-text-muted/40 text-center" style={{ fontFamily: 'var(--font-dashboard)' }}>
-                            Search across 100+ patent jurisdictions by keyword, inventor, applicant, or patent number
-                        </p>
-                    </div>
-                )}
-
-                <div className="space-y-2 sm:space-y-2.5">
-                {RESULTS.map((result, i) => {
-                    const tone = STATUS_TONES[result.legalStatusTone];
-                    const expandThisCard = i === 0 && isExpanded;
-                    const highlightThisDetails = i === 0 && hoverHighlight;
+            {/* Stage strip */}
+            <div className="flex shrink-0 items-center gap-1.5 border-b border-card-border bg-white px-2.5 py-1.5 sm:gap-2 sm:px-3">
+                {STAGES.map((s, i) => {
+                    const done = i < activeIndex;
+                    const active = i === activeIndex;
                     return (
-                    <div
-                        key={result.patentNo}
-                        className="bg-white rounded-lg border border-card-border p-2.5 sm:p-3.5 transition-opacity duration-300"
-                        style={{
-                            opacity: showResults ? 1 : 0,
-                            transitionDelay: showResults ? `${i * 100}ms` : '0ms',
-                        }}
-                    >
-                        {/* Patent header row */}
-                        <div className="flex items-start justify-between gap-2 mb-1">
-                            <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
-                                <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-sm border border-text-muted/40 bg-white shrink-0" />
-                                <span className="text-[10px] sm:text-[11px] font-bold text-text-primary shrink-0" style={{ fontFamily: 'var(--font-dashboard-mono)' }}>{result.patentNo}</span>
-                                <span className="text-[10px] sm:text-[8px] px-1.5 py-0.5 rounded-full font-semibold shrink-0" style={{ backgroundColor: result.jurisdictionBg, color: result.jurisdictionText }}>{result.jurisdiction}</span>
-                                <span className="text-[10px] sm:text-[8px] px-1.5 py-0.5 rounded-full font-semibold shrink-0" style={{ backgroundColor: '#fef3c7', color: '#b45309', fontFamily: 'var(--font-dashboard-mono)' }}>{result.publicationType}</span>
-                                <span className="text-[10px] sm:text-[8px] px-1.5 py-0.5 rounded-full font-semibold shrink-0" style={{ backgroundColor: tone.bg, color: tone.color }}>{result.legalStatus}</span>
-                            </div>
-                            <div className="flex items-center gap-1.5 shrink-0">
-                                <motion.span
-                                    className="hidden sm:inline-flex items-center gap-0.5 text-[10px] sm:text-[9px] rounded-md px-1.5 py-0.5 cursor-default"
-                                    style={{ fontFamily: 'var(--font-dashboard)' }}
-                                    animate={{
-                                        backgroundColor: highlightThisDetails ? '#eef2ff' : '#ffffff',
-                                        color: highlightThisDetails ? '#4f46e5' : 'var(--color-text-secondary, #64748b)',
-                                        borderColor: highlightThisDetails ? '#6366f1' : 'var(--color-card-border, #e2e8f0)',
-                                        boxShadow: highlightThisDetails ? '0 0 0 2px rgba(99,102,241,0.25)' : '0 0 0 0px rgba(99,102,241,0)',
-                                        scale: highlightThisDetails ? [1, 1.06, 1] : 1,
-                                    }}
-                                    transition={{ duration: 0.4, scale: { duration: 0.9, repeat: highlightThisDetails ? Infinity : 0 } }}
-                                    // border defined via inline style — motion doesn't animate className borders
-                                >
-                                    {expandThisCard ? (
-                                        <><svg className="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" /></svg>Hide</>
-                                    ) : (
-                                        <><svg className="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>Details</>
-                                    )}
-                                </motion.span>
-                                <svg className="hidden sm:block w-2.5 h-2.5 text-text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
-                                <span className="text-[10px] sm:text-[9px] px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-md font-semibold text-white cursor-default" style={{ fontFamily: 'var(--font-dashboard-mono)', backgroundColor: '#6366f1' }}>+ Save</span>
-                            </div>
+                        <div key={s.key} className="flex min-w-0 flex-1 items-center gap-1 last:flex-none sm:gap-1.5">
+                            <span className={`inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold transition-colors duration-300 sm:h-4 sm:w-4 sm:text-[8px] ${done ? 'bg-emerald-600 text-white' : active ? 'bg-primary text-white ring-2 ring-primary/20' : 'border border-slate-300 bg-white text-slate-400'}`}>
+                                {done ? <Check className="h-2 w-2 sm:h-2.5 sm:w-2.5" strokeWidth={3} /> : i + 1}
+                            </span>
+                            <span className={`hidden shrink-0 text-[10px] transition-colors duration-300 min-[400px]:inline sm:text-[9px] ${active ? 'font-semibold text-primary' : done ? 'text-text-primary' : 'text-slate-400'}`}>{s.label}</span>
+                            {i < STAGES.length - 1 && <span className={`h-px min-w-1 flex-1 transition-colors duration-300 ${done ? 'bg-emerald-500/60' : 'bg-slate-200'}`} />}
                         </div>
-
-                        {/* Title */}
-                        <p className="text-[10px] sm:text-[10px] text-text-primary font-medium leading-snug mb-1" style={{ fontFamily: 'var(--font-dashboard)' }}>
-                            {result.title.map((part, pi) =>
-                                part.highlight
-                                    ? <span key={pi} className="text-primary underline decoration-primary/30">{part.text}</span>
-                                    : <span key={pi}>{part.text}</span>
-                            )}
-                        </p>
-
-                        {/* Applicants + Inventors */}
-                        <p className="flex items-center gap-1 text-[10px] sm:text-[8px] text-text-muted leading-snug truncate" style={{ fontFamily: 'var(--font-dashboard)' }}>
-                            <svg className="w-2 h-2 sm:w-2.5 sm:h-2.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11m16-11v11M8 14v3m4-3v3m4-3v3" /></svg>
-                            <span className="truncate">{result.applicants}</span>
-                            <span className="text-text-muted/70 shrink-0">({result.applicantCount})</span>
-                        </p>
-                        <p className="flex items-center gap-1 text-[10px] sm:text-[8px] text-text-muted leading-snug truncate mb-1.5" style={{ fontFamily: 'var(--font-dashboard)' }}>
-                            <svg className="w-2 h-2 sm:w-2.5 sm:h-2.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
-                            <span className="truncate">Inventors: {result.inventors}</span>
-                            <span className="text-primary shrink-0">+{result.inventorExtra} more</span>
-                        </p>
-
-                        {/* Metadata pills */}
-                        <div className="flex items-center gap-1 flex-wrap mb-1.5" style={{ fontFamily: 'var(--font-dashboard)' }}>
-                            <MetaPill icon="calendar" label="Published" value={dates.published[i]} />
-                            <MetaPill icon="clock" label="Filed" value={dates.filed[i]} />
-                            <MetaPill icon="timer" label="Priority" value={dates.priority[i]} />
-                            <MetaPill icon="link" label="Cited by" value={String(result.citedBy)} />
-                            <MetaPill icon="tree" label="Family" value={String(result.familySize)} />
-                        </div>
-
-                        {/* IPC codes */}
-                        <div className="flex items-center gap-1 flex-wrap">
-                            {result.ipcCodes.map((code) => (
-                                <span
-                                    key={code}
-                                    className="text-[10px] sm:text-[7px] px-1 sm:px-1.5 py-0.5 rounded bg-page-bg-alt border border-card-border text-text-secondary"
-                                    style={{ fontFamily: 'var(--font-dashboard-mono)' }}
-                                >{code}</span>
-                            ))}
-                            {result.extraCodes && (
-                                <span
-                                    className="text-[10px] sm:text-[7px] text-primary font-medium"
-                                    style={{ fontFamily: 'var(--font-dashboard-mono)' }}
-                                >+{result.extraCodes} more</span>
-                            )}
-                        </div>
-
-                        {/* Why this matched */}
-                        <div className="flex items-center gap-1 flex-wrap mt-1.5" style={{ fontFamily: 'var(--font-dashboard)' }}>
-                            <span className="text-[10px] sm:text-[8px] text-text-muted">Why this matched:</span>
-                            {result.matchedOn.map((match) => (
-                                <span
-                                    key={match}
-                                    className="text-[10px] sm:text-[7px] px-1 sm:px-1.5 py-0.5 rounded"
-                                    style={{ backgroundColor: '#dcfce7', color: '#15803d' }}
-                                >{match}</span>
-                            ))}
-                        </div>
-
-                        {/* Expanded panel (first card, slides down) */}
-                        <AnimatePresence initial={false}>
-                            {expandThisCard && (
-                                <motion.div
-                                    key="expanded"
-                                    initial={{ height: 0, opacity: 0 }}
-                                    animate={{ height: 'auto', opacity: 1 }}
-                                    exit={{ height: 0, opacity: 0 }}
-                                    transition={{ duration: 0.4, ease: 'easeInOut' }}
-                                    className="overflow-hidden"
-                                >
-                                    <div className="mt-2 sm:mt-2.5 border-t border-card-border pt-1.5">
-                                        {/* Bibliographic Data row */}
-                                        <SectionRow label="Bibliographic Data" open={biblioOpen} bold />
-                                        <AnimatePresence initial={false}>
-                                            {biblioOpen && (
-                                                <motion.div
-                                                    key="biblio"
-                                                    initial={{ height: 0, opacity: 0 }}
-                                                    animate={{ height: 'auto', opacity: 1 }}
-                                                    exit={{ height: 0, opacity: 0 }}
-                                                    transition={{ duration: 0.35, ease: 'easeInOut' }}
-                                                    className="overflow-hidden"
-                                                >
-                                                    <div className="py-1.5 sm:py-2 px-1">
-                                                        <div className="grid grid-cols-6 border border-card-border rounded overflow-hidden text-[10px] sm:text-[7px]">
-                                                            {/* Row 1 */}
-                                                            <BiblioLabel delay={0}>Title</BiblioLabel>
-                                                            <BiblioValue delay={20} span={3}>{result.title.map(p => p.text).join('').toUpperCase()}</BiblioValue>
-                                                            <BiblioLabel delay={40}>Applicants</BiblioLabel>
-                                                            <BiblioValue delay={60}>{result.applicants}</BiblioValue>
-                                                            {/* Row 2 */}
-                                                            <BiblioLabel delay={80}>Inventors</BiblioLabel>
-                                                            <BiblioValue delay={100}>{result.inventors}</BiblioValue>
-                                                            <BiblioLabel delay={120}>Publication No.</BiblioLabel>
-                                                            <BiblioValue delay={140} mono>{result.patentNo}</BiblioValue>
-                                                            <BiblioLabel delay={160}>Document Key</BiblioLabel>
-                                                            <BiblioValue delay={180} mono>{result.docKey}</BiblioValue>
-                                                            {/* Row 3 */}
-                                                            <BiblioLabel delay={200}>Lens ID</BiblioLabel>
-                                                            <BiblioValue delay={220} mono>{result.lensId}</BiblioValue>
-                                                            <BiblioLabel delay={240}>Claims Source Lens ID</BiblioLabel>
-                                                            <BiblioValue delay={260}>&mdash;</BiblioValue>
-                                                            <BiblioLabel delay={280}>Jurisdiction</BiblioLabel>
-                                                            <BiblioValue delay={300}>{result.jurisdiction}</BiblioValue>
-                                                            {/* Row 4 */}
-                                                            <BiblioLabel delay={320}>Publication Type</BiblioLabel>
-                                                            <BiblioValue delay={340} mono>{result.publicationType}</BiblioValue>
-                                                            <BiblioLabel delay={360}>Legal Status</BiblioLabel>
-                                                            <BiblioValue delay={380}>{result.legalStatus.toUpperCase()}</BiblioValue>
-                                                            <BiblioLabel delay={400}>Filing Date</BiblioLabel>
-                                                            <BiblioValue delay={420} mono>{dates.filed[0]}</BiblioValue>
-                                                            {/* Row 5 */}
-                                                            <BiblioLabel delay={440}>Publication Date</BiblioLabel>
-                                                            <BiblioValue delay={460} mono>{dates.published[0]}</BiblioValue>
-                                                            <BiblioLabel delay={480}>Priority Date</BiblioLabel>
-                                                            <BiblioValue delay={500} mono>{dates.priority[0]}</BiblioValue>
-                                                            <BiblioLabel delay={520}>Cited By</BiblioLabel>
-                                                            <BiblioValue delay={540}>{result.citedBy}</BiblioValue>
-                                                            {/* Row 6 */}
-                                                            <BiblioLabel delay={560}>Family Size</BiblioLabel>
-                                                            <BiblioValue delay={580}>{result.familySize}</BiblioValue>
-                                                            <BiblioLabel delay={600}>IPC Classes</BiblioLabel>
-                                                            <BiblioValue delay={620} span={3}>
-                                                                <div className="flex items-center gap-1 flex-wrap">
-                                                                    {result.ipcCodes.map((code) => (
-                                                                        <span
-                                                                            key={code}
-                                                                            className="px-1 sm:px-1.5 py-0.5 rounded bg-page-bg-alt border border-card-border text-text-secondary"
-                                                                            style={{ fontFamily: 'var(--font-dashboard-mono)' }}
-                                                                        >{code}</span>
-                                                                    ))}
-                                                                </div>
-                                                            </BiblioValue>
-                                                            {/* Row 7 */}
-                                                            <BiblioLabel delay={640} noBottomBorder>CPC Classes</BiblioLabel>
-                                                            <BiblioValue delay={660} span={5} noBottomBorder>
-                                                                <div className="flex items-center gap-1 flex-wrap">
-                                                                    {result.cpcClasses.map((cpc, ci) => (
-                                                                        <motion.span
-                                                                            key={cpc}
-                                                                            initial={{ opacity: 0, y: -2 }}
-                                                                            animate={{ opacity: 1, y: 0 }}
-                                                                            transition={{ duration: 0.2, delay: 0.66 + ci * 0.03 }}
-                                                                            className="px-1 sm:px-1.5 py-0.5 rounded bg-page-bg-alt border border-card-border text-text-secondary"
-                                                                            style={{ fontFamily: 'var(--font-dashboard-mono)' }}
-                                                                        >{cpc}</motion.span>
-                                                                    ))}
-                                                                </div>
-                                                            </BiblioValue>
-                                                        </div>
-                                                    </div>
-                                                </motion.div>
-                                            )}
-                                        </AnimatePresence>
-
-                                        {/* Abstract row */}
-                                        <SectionRow label="Abstract" open={abstractOpen} bold />
-                                        <AnimatePresence initial={false}>
-                                            {abstractOpen && (
-                                                <motion.div
-                                                    key="abstract"
-                                                    initial={{ height: 0, opacity: 0 }}
-                                                    animate={{ height: 'auto', opacity: 1 }}
-                                                    exit={{ height: 0, opacity: 0 }}
-                                                    transition={{ duration: 0.35, ease: 'easeInOut' }}
-                                                    className="overflow-hidden"
-                                                >
-                                                    <div className="pl-4 sm:pl-5 py-1.5 sm:py-2 border-b border-card-border/40">
-                                                        <motion.p
-                                                            initial={{ opacity: 0 }}
-                                                            animate={{ opacity: 1 }}
-                                                            transition={{ duration: 0.5, delay: 0.15 }}
-                                                            className="text-[10px] sm:text-[8px] text-text-secondary leading-relaxed"
-                                                            style={{ fontFamily: 'var(--font-dashboard)' }}
-                                                        >
-                                                            {ABSTRACT_TEXT}
-                                                        </motion.p>
-                                                    </div>
-                                                </motion.div>
-                                            )}
-                                        </AnimatePresence>
-
-                                        {/* Claims row (always collapsed) */}
-                                        <SectionRow label="Claims" open={false} />
-                                        {/* Family Members row (always collapsed) */}
-                                        <SectionRow label={`Family Members (${result.familySize})`} open={false} last />
-                                    </div>
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
-                    </div>
                     );
                 })}
-                </div>
             </div>
 
-            {/* Bottom fade */}
-            <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-[#f8f8fa] to-transparent pointer-events-none rounded-b-xl" />
-
-            <style>{`@keyframes blink-cursor { 0%, 100% { opacity: 1 } 50% { opacity: 0 } }`}</style>
+            {/* Body */}
+            <motion.div
+                className="flex min-h-0 flex-1 bg-[#f4f5f7] p-2 sm:p-2.5"
+                animate={{ opacity: hidden ? 0 : 1 }}
+                transition={{ duration: 0.45, ease: EASE }}
+            >
+                <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-lg border border-card-border bg-white shadow-sm">
+                    <AnimatePresence mode="popLayout" initial={false}>
+                        <motion.div
+                            key={shown}
+                            className="flex min-h-0 flex-1 flex-col"
+                            initial={{ opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, transition: { duration: 0.12 } }}
+                            transition={{ duration: 0.35, delay: 0.1, ease: EASE }}
+                        >
+                            {shown === 'concepts' && <ConceptsStage step={shownStep} />}
+                            {shown === 'search' && <SearchStage step={shownStep} />}
+                            {shown === 'matches' && <MatchesStage step={shownStep} />}
+                            {shown === 'read' && <ReadStage step={shownStep} />}
+                            {shown === 'papers' && <PapersStage step={shownStep} />}
+                        </motion.div>
+                    </AnimatePresence>
+                </div>
+            </motion.div>
         </div>
     );
 }
 
-/* ── Metadata pill ── */
-type MetaIcon = 'calendar' | 'clock' | 'timer' | 'link' | 'tree';
+/* ── Stages ── */
 
-const META_ICON_PATHS: Record<MetaIcon, string> = {
-    calendar: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z',
-    clock: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
-    timer: 'M10 2h4m-2 8v4l3 2m5-6a8 8 0 11-16 0 8 8 0 0116 0z',
-    link: 'M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1',
-    tree: 'M12 4v4m0 0l-4 4m4-4l4 4m-4 4v4m-4-4H4m16 0h-4',
-};
-
-function MetaPill({ icon, label, value }: { icon: MetaIcon; label: string; value: string }) {
+function StageHeader({ title, children }: { title: ReactNode; children?: ReactNode }) {
     return (
-        <span className="inline-flex items-center gap-0.5 sm:gap-1 text-[10px] sm:text-[8px] px-1 sm:px-1.5 py-0.5 rounded border border-card-border bg-white text-text-secondary">
-            <svg className="w-2 h-2 sm:w-2.5 sm:h-2.5 text-text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d={META_ICON_PATHS[icon]} />
-            </svg>
-            <span className="text-text-muted">{label}</span>
-            <span className="font-semibold text-text-primary" style={{ fontFamily: 'var(--font-dashboard-mono)' }}>{value}</span>
+        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-card-border px-2.5 py-2 sm:px-3">
+            <p className="truncate text-[10px] font-bold text-text-primary sm:text-[11px]">{title}</p>
+            {children}
+        </div>
+    );
+}
+
+/* step 0: empty builder; 1: concept 1 lands; 2: concept 2 lands;
+   3: Search full text (US) is on. */
+function ConceptsStage({ step }: { step: number }) {
+    const filled = Math.min(step, 2);
+    const fullText = step >= 3;
+    return (
+        <>
+            <StageHeader title="Build the search">
+                <div className="flex shrink-0 items-center gap-1">
+                    <span className="hidden items-center gap-1 rounded border border-card-border px-1.5 py-px text-[10px] text-slate-600 sm:inline-flex sm:text-[9px]">
+                        Title + Abstract
+                        <ChevronDown className="h-2.5 w-2.5" />
+                    </span>
+                    <span className="inline-flex items-center rounded border border-card-border bg-slate-50 p-px text-[10px] sm:text-[9px]">
+                        <span className="px-1.5 text-slate-500">Text</span>
+                        <span className="rounded-sm bg-white px-1.5 font-semibold text-primary shadow-sm">Builder</span>
+                    </span>
+                </div>
+            </StageHeader>
+            <div className="flex min-h-0 flex-1 flex-col gap-1.5 p-2 sm:gap-2 sm:p-2.5">
+                <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 sm:gap-2">
+                    {CONCEPTS.map((concept, i) => {
+                        const show = i < filled;
+                        return (
+                            <div key={concept.label}>
+                                <p className="mb-1 text-[10px] uppercase tracking-wide text-slate-500 sm:text-[8px]">
+                                    {i > 0 && <span className="mr-1 font-bold text-primary">AND</span>}
+                                    {concept.label}
+                                </p>
+                                <div className={`flex min-h-7 flex-wrap items-center gap-1 rounded-md border px-1.5 py-1 transition-colors duration-300 ${i === filled - 1 && !fullText ? 'border-primary ring-2 ring-primary/15' : 'border-card-border'}`}>
+                                    {show ? (
+                                        concept.terms.map((term, t) => (
+                                            <motion.span
+                                                key={term}
+                                                initial={{ opacity: 0, scale: 0.92 }}
+                                                animate={{ opacity: 1, scale: 1 }}
+                                                transition={{ duration: 0.25, delay: t * 0.22, ease: EASE }}
+                                            >
+                                                <Tag>{term}<span className="ml-1 text-slate-400">x</span></Tag>
+                                            </motion.span>
+                                        ))
+                                    ) : (
+                                        <span className="truncate text-[10px] text-slate-400 sm:text-[9px]">Type a word or a phrase, then press Enter</span>
+                                    )}
+                                    {show && <span className="text-[10px] text-slate-400 sm:text-[9px]">Add a synonym</span>}
+                                </div>
+                            </div>
+                        );
+                    })}
+                </div>
+
+                <div className="flex items-center gap-2">
+                    <span className="inline-flex items-center gap-1 rounded border border-card-border px-1.5 py-px text-[10px] text-slate-600 sm:text-[9px]">
+                        <Plus className="h-2.5 w-2.5" />Add a concept
+                    </span>
+                    <span className="text-[10px] text-slate-500 sm:text-[9px]">{filled} of 8 concepts used</span>
+                </div>
+
+                {/* The builder's other rules, left empty in this search. */}
+                <div className="hidden grid-cols-2 gap-2 sm:grid">
+                    <div>
+                        <p className="mb-1 text-[10px] uppercase tracking-wide text-slate-500 sm:text-[8px]">Exclude</p>
+                        <p className="truncate rounded-md border border-card-border px-1.5 py-1 text-[10px] text-slate-400 sm:text-[9px]">Words or phrases the result must not contain</p>
+                    </div>
+                    <div>
+                        <p className="mb-1 text-[10px] uppercase tracking-wide text-slate-500 sm:text-[8px]">Near</p>
+                        <p className="flex items-center gap-1 text-[10px] text-slate-500 sm:text-[9px]">
+                            <span className="min-w-0 flex-1 truncate rounded-md border border-card-border px-1.5 py-1 text-slate-400">Word</span>
+                            within 5 words of
+                            <span className="min-w-0 flex-1 truncate rounded-md border border-card-border px-1.5 py-1 text-slate-400">Word</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div>
+                    <div className="mb-1 flex items-center justify-between">
+                        <p className="text-[10px] uppercase tracking-wide text-slate-500 sm:text-[8px]">Query sent</p>
+                        <span className="text-[10px] text-slate-400 [font-family:var(--font-dashboard-mono)] sm:text-[8px]">{filled === 2 ? 55 : filled === 1 ? 28 : 0} / 500</span>
+                    </div>
+                    <AnimatePresence mode="popLayout" initial={false}>
+                        <motion.p
+                            key={filled}
+                            className={`truncate rounded-md border border-card-border bg-slate-50 px-2 py-1.5 text-[10px] [font-family:var(--font-dashboard-mono)] sm:text-[9px] ${filled ? 'text-text-primary' : 'text-slate-400'}`}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0, transition: { duration: 0.1 } }}
+                            transition={{ duration: 0.25 }}
+                        >
+                            {QUERY_SENT[filled]}
+                        </motion.p>
+                    </AnimatePresence>
+                    <motion.div
+                        className="overflow-hidden"
+                        initial={false}
+                        animate={{ height: fullText ? 'auto' : 0, opacity: fullText ? 1 : 0 }}
+                        transition={{ duration: 0.28, ease: EASE }}
+                    >
+                        <p className="mt-1.5 flex items-start gap-1.5 rounded-md border border-blue-200 bg-blue-50 px-2 py-1.5 text-[10px] leading-snug text-slate-700 sm:text-[9px]">
+                            <Info className="mt-px h-3 w-3 shrink-0 text-blue-600" />
+                            Full-text search cannot require an exact phrase yet. These are searched as all their words, in any order.
+                        </p>
+                    </motion.div>
+                </div>
+
+                <div className="mt-auto rounded-md border border-card-border px-2 py-1.5 sm:px-2.5">
+                    <p className="text-[10px] uppercase tracking-wide text-slate-500 sm:text-[8px]">Options</p>
+                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <span className="hidden sm:inline-flex"><Switch on={false} label="One result per family" /></span>
+                        <Switch on label="Expand synonyms" />
+                        <Switch on={fullText} label="Search full text (US)" emphasis={step === 2} />
+                    </div>
+                    <p className="mt-1 hidden text-[10px] leading-snug text-slate-500 sm:block sm:text-[8px]">
+                        Reads the description text of US publications. Takes one to three minutes.
+                    </p>
+                </div>
+
+                <div className="flex shrink-0 justify-end">
+                    <span className={`inline-flex items-center gap-1 rounded-md bg-primary px-2.5 py-1 text-[10px] font-semibold text-white transition-shadow duration-300 sm:text-[9px] ${fullText ? 'shadow-md shadow-primary/30 ring-2 ring-primary/25' : ''}`}>
+                        <Search className="h-3 w-3" />Search
+                    </span>
+                </div>
+            </div>
+        </>
+    );
+}
+
+/* step 0-2: the background search moves on; the elapsed clock is shortened. */
+function SearchStage({ step }: { step: number }) {
+    const beat = SEARCH_BEATS[Math.min(step, SEARCH_BEATS.length - 1)];
+    return (
+        <>
+            <StageHeader title="Full text (US)">
+                <Tag tone="blue">Running in the background</Tag>
+            </StageHeader>
+            <div className="flex min-h-0 flex-1 flex-col gap-2 p-2 sm:p-2.5">
+                <div className="rounded-md border border-primary/25 bg-primary/[0.03] p-2 sm:p-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                            <p className="flex items-center gap-1.5 text-[10px] font-semibold text-text-primary sm:text-[11px]">
+                                <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-primary" />
+                                Searching US descriptions
+                            </p>
+                            <p className="mt-0.5 text-[10px] text-slate-500 sm:text-[9px]">This can take up to three minutes.</p>
+                        </div>
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-red-200 px-1.5 py-0.5 text-[10px] text-red-600 sm:text-[9px]">
+                            <XCircle className="h-2.5 w-2.5" />Cancel
+                        </span>
+                    </div>
+                    <p className="mt-2 truncate text-[10px] text-text-primary sm:text-[9px]">Searched for: lipid nanoparticle OR lnp, mrna OR messenger rna</p>
+                    <div className="mt-1 flex flex-wrap gap-1">
+                        <Tag tone="blue">US publications only</Tag>
+                        <Tag>Last 10 years</Tag>
+                    </div>
+                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-200">
+                        <motion.div
+                            className="h-full rounded-full bg-primary"
+                            initial={{ width: '0%' }}
+                            animate={{ width: beat.width }}
+                            transition={{ duration: 0.6, ease: EASE }}
+                        />
+                    </div>
+                    <p className="mt-1.5 flex items-center gap-1 text-[10px] font-semibold text-text-primary [font-family:var(--font-dashboard-mono)] sm:text-[9px]">
+                        <Clock3 className="h-3 w-3 text-primary" />
+                        <AnimatePresence mode="popLayout" initial={false}>
+                            <motion.span key={beat.elapsed} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.1 } }} transition={{ duration: 0.2 }}>
+                                {beat.elapsed}
+                            </motion.span>
+                        </AnimatePresence>
+                        <span className="font-normal text-slate-500">elapsed</span>
+                    </p>
+                    <p className="mt-2 flex items-center gap-1.5 rounded border border-card-border bg-white px-2 py-1 text-[10px] text-slate-500 sm:text-[9px]">
+                        <Lightbulb className="h-3 w-3 shrink-0 text-amber-500" />
+                        You can keep working while it runs. The results stay available for a day.
+                    </p>
+                </div>
+                {[0, 1].map(i => (
+                    <div key={i} className="animate-pulse rounded-md border border-card-border p-2.5">
+                        <div className="h-2 w-1/3 rounded bg-slate-200" />
+                        <div className="mt-2 h-1.5 w-2/3 rounded bg-slate-100" />
+                        <div className="mt-1.5 h-6 w-full rounded bg-slate-100" />
+                    </div>
+                ))}
+            </div>
+        </>
+    );
+}
+
+/* step 0: matches land; 1: Read is picked on the first. */
+function MatchesStage({ step }: { step: number }) {
+    return (
+        <>
+            <StageHeader title={<><span className="sm:hidden">Full-text results</span><span className="hidden sm:inline">Full-text results (US descriptions)</span></>}>
+                <Tag tone="green">Top 200 of 15,305 families</Tag>
+            </StageHeader>
+            <div className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-hidden p-2 sm:gap-2 sm:p-2.5">
+                {MATCHES.map((match, i) => (
+                    <motion.div
+                        key={match.number}
+                        className="rounded-md border border-card-border p-2 sm:p-2.5"
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.3, delay: i * 0.22, ease: EASE }}
+                    >
+                        <div className="flex items-center justify-between gap-2">
+                            <div className="flex min-w-0 items-center gap-1">
+                                <span className="truncate text-[10px] font-bold text-primary [font-family:var(--font-dashboard-mono)]">{match.number}</span>
+                                <Tag tone="blue">US</Tag>
+                                <span className="hidden sm:inline-flex"><Tag tone={match.status === 'Granted' ? 'green' : 'gold'}>{match.status}</Tag></span>
+                            </div>
+                            <span className={`inline-flex shrink-0 items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] transition-all duration-300 sm:text-[9px] ${i === 0 && step >= 1 ? 'border-primary bg-primary/10 font-semibold text-primary ring-2 ring-primary/25' : 'border-card-border text-slate-600'}`}>
+                                <BookOpen className="h-2.5 w-2.5" />Read
+                            </span>
+                        </div>
+                        <p className="mt-1 truncate text-[10px] font-semibold text-text-primary">{match.title}</p>
+                        <p className="hidden truncate text-[10px] text-slate-500 sm:block sm:text-[9px]">{match.applicant}</p>
+                        <div className="mt-1.5 rounded border border-card-border bg-slate-50 px-2 py-1.5">
+                            <p className="flex items-center gap-1 text-[10px] text-slate-500 sm:text-[8px]">
+                                <FileText className="h-2.5 w-2.5" />Matched in the description of {match.number}
+                            </p>
+                            <p className={`mt-0.5 text-[10px] leading-snug text-slate-700 sm:text-[9px] ${i === 0 ? '' : 'line-clamp-1 sm:line-clamp-none'}`}>
+                                <PassageText passage={match.passage} />
+                            </p>
+                            <p className="mt-1 hidden gap-2 text-[10px] text-slate-500 [font-family:var(--font-dashboard-mono)] sm:flex sm:text-[8px]">
+                                <span>{match.hits[0]}</span>
+                                <span>{match.hits[1]}</span>
+                            </p>
+                        </div>
+                    </motion.div>
+                ))}
+            </div>
+        </>
+    );
+}
+
+/* step 0: the description opens at the top; 1: it moves to the matched
+   passage, which takes a ring. */
+function ReadStage({ step }: { step: number }) {
+    const atMatch = step >= 1;
+    const match = MATCHES[0];
+    return (
+        <>
+            <div className="shrink-0 border-b border-card-border px-2.5 pt-2 sm:px-3">
+                <div className="flex items-center justify-between gap-2">
+                    <p className="truncate text-[10px] font-bold text-text-primary [font-family:var(--font-dashboard-mono)] sm:text-[11px]">{match.number}</p>
+                    <span className="hidden shrink-0 sm:inline-flex"><Tag tone="blue">Save as Prior Art</Tag></span>
+                </div>
+                <p className="mt-0.5 truncate text-[10px] text-text-primary sm:text-[10px]">{match.title}</p>
+                <div className="mt-1.5 flex gap-3 text-[10px] sm:text-[9px]">
+                    {['Overview', 'Claims', 'Description', 'Citations', 'Compounds'].map(tab => (
+                        <span
+                            key={tab}
+                            className={`border-b-2 pb-1 ${tab === 'Description' ? 'border-primary font-semibold text-primary' : 'border-transparent text-slate-500'} ${tab === 'Citations' || tab === 'Compounds' ? 'hidden sm:inline' : ''}`}
+                        >
+                            {tab}
+                        </span>
+                    ))}
+                </div>
+            </div>
+            <div className="shrink-0 border-b border-card-border bg-slate-50 px-2.5 py-1.5 sm:px-3">
+                <div className="flex items-center justify-between gap-2 text-[10px] text-slate-500 sm:text-[8px]">
+                    <span className="truncate">Tables, chemical structures and drawings are not shown here.</span>
+                    <span className="hidden shrink-0 items-center gap-1 text-primary sm:inline-flex">Espacenet<ExternalLink className="h-2.5 w-2.5" /></span>
+                </div>
+                <p className="mt-0.5 truncate text-[10px] text-text-primary sm:text-[9px]">
+                    In this description: lnp 111 times · mrna 265 times · messenger rna once
+                </p>
+            </div>
+            <div className="relative min-h-0 flex-1 overflow-hidden">
+                <motion.div
+                    className="space-y-2 px-2.5 py-2 text-[10px] leading-relaxed text-slate-700 sm:px-3 sm:text-[9px]"
+                    initial={false}
+                    animate={{ y: atMatch ? '-30%' : '0%' }}
+                    transition={{ duration: 0.8, ease: EASE }}
+                >
+                    <DescriptionSection heading="Field">
+                        The disclosure relates to compositions for delivering nucleic acids into cells, and in particular to ionizable lipid compositions that carry <Hit>mRNA</Hit>.
+                    </DescriptionSection>
+                    <DescriptionSection heading="Background">
+                        Nucleic acid medicines are broken down quickly in the body. A strand given on its own is cleared by nucleases before it reaches the cytoplasm, and its negative charge keeps it from crossing the cell membrane. Viral vectors carry it well but can raise an immune response.
+                    </DescriptionSection>
+                    <p
+                        className={`rounded-r-md border-l-2 px-2 py-1.5 transition-all duration-500 ${atMatch ? 'border-primary bg-primary/5 ring-1 ring-primary/25' : 'border-transparent'}`}
+                    >
+                        Carrying <Hit>mRNA</Hit> across the cell membrane remains the main obstacle. <Hit>Lipid nanoparticles</Hit> (<Hit>LNPs</Hit>) protect the strand from nucleases and release it after endocytosis, once the ionizable lipid takes on a charge in the endosome.
+                        <AnimatePresence initial={false}>
+                            {atMatch && (
+                                <motion.span
+                                    className="mt-1 block"
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    exit={{ opacity: 0 }}
+                                    transition={{ duration: 0.3, delay: 0.5 }}
+                                >
+                                    <Tag tone="blue">Matched passage</Tag>
+                                </motion.span>
+                            )}
+                        </AnimatePresence>
+                    </p>
+                    <DescriptionSection heading="Summary">
+                        Provided are <Hit>LNP</Hit> compositions comprising an ionizable lipid, a helper lipid, cholesterol and a PEG lipid, in which the <Hit>mRNA</Hit> is encapsulated at a ratio that keeps the particle below 100 nm.
+                    </DescriptionSection>
+                    <DescriptionSection heading="Detailed description">
+                        In some embodiments the ionizable lipid has a pKa between 6.0 and 6.8, so that it stays neutral in the blood and becomes charged once inside the endosome.
+                    </DescriptionSection>
+                    <p>
+                        The helper lipid supports the bilayer as the particle forms, and the PEG lipid limits how far particles merge during mixing. Particle size is measured by dynamic light scattering after dialysis.
+                    </p>
+                    <DescriptionSection heading="Examples">
+                        Example 1 describes the preparation of <Hit>LNPs</Hit> by rapid mixing of an ethanol lipid phase with an aqueous <Hit>mRNA</Hit> phase at pH 4.0, followed by buffer exchange into a neutral storage buffer.
+                    </DescriptionSection>
+                </motion.div>
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-linear-to-t from-white to-transparent" />
+            </div>
+        </>
+    );
+}
+
+/* step 0: papers land; 1: the first is saved to the family. */
+function PapersStage({ step }: { step: number }) {
+    const saved = step >= 1;
+    return (
+        <>
+            <div className="shrink-0 border-b border-card-border px-2.5 py-2 sm:px-3">
+                <div className="flex items-center gap-1.5">
+                    <div className="flex min-w-0 flex-1 items-center rounded-md border border-card-border px-2 py-1">
+                        <span className="truncate text-[10px] text-text-primary sm:text-[9px]">lipid nanoparticle mRNA delivery</span>
+                    </div>
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-primary px-2 py-1 text-[10px] font-semibold text-white sm:text-[9px]">
+                        <Search className="h-3 w-3" />Search
+                    </span>
+                </div>
+                <p className="mt-1 hidden truncate text-[10px] text-slate-500 sm:block sm:text-[8px]">
+                    Titles and authors of journal articles, preprints and other works; abstracts too if you choose. A DOI or PubMed id goes straight to the paper.
+                </p>
+            </div>
+            <div className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-hidden p-2 sm:gap-2 sm:p-2.5">
+                <p className="text-[10px] text-slate-500 sm:text-[8px]">586 papers · OpenAlex data</p>
+                {PAPERS.map((paper, i) => {
+                    const isSaved = i === 0 && saved;
+                    return (
+                        <motion.div
+                            key={paper.doi}
+                            className="rounded-md border border-card-border p-2 sm:p-2.5"
+                            initial={{ opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.3, delay: i * 0.22, ease: EASE }}
+                        >
+                            <div className="flex items-start justify-between gap-2">
+                                <div className="min-w-0">
+                                    <div className="flex items-center gap-1">
+                                        <Tag>{paper.type}</Tag>
+                                        <Tag tone="green">Open access</Tag>
+                                    </div>
+                                    <p className="mt-1 truncate text-[10px] font-semibold text-primary">{paper.title}</p>
+                                    <p className="truncate text-[10px] text-slate-500 sm:text-[9px]">{paper.authors}</p>
+                                    <p className="hidden truncate text-[10px] text-slate-500 sm:block sm:text-[9px]">{paper.source}</p>
+                                </div>
+                                <AnimatePresence mode="popLayout" initial={false}>
+                                    <motion.span
+                                        key={isSaved ? 'saved' : 'save'}
+                                        className="shrink-0"
+                                        initial={{ opacity: 0, scale: 0.92 }}
+                                        animate={{ opacity: 1, scale: 1 }}
+                                        exit={{ opacity: 0, transition: { duration: 0.1 } }}
+                                        transition={{ duration: 0.25 }}
+                                    >
+                                        {isSaved ? (
+                                            <Tag tone="green"><Check className="mr-0.5 h-2.5 w-2.5" />Saved to family</Tag>
+                                        ) : (
+                                            <span className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] sm:text-[9px] ${i === 0 ? 'border-primary text-primary ring-2 ring-primary/20' : 'border-card-border text-slate-600'}`}>
+                                                <Plus className="h-2.5 w-2.5" />Save to family
+                                            </span>
+                                        )}
+                                    </motion.span>
+                                </AnimatePresence>
+                            </div>
+                            <p className="mt-1 hidden flex-wrap items-center gap-x-2 text-[10px] sm:flex sm:text-[8px]">
+                                <span className="text-primary [font-family:var(--font-dashboard-mono)]">DOI {paper.doi}</span>
+                                <span className="text-primary">Free copy</span>
+                                <span className="text-primary">OpenAlex</span>
+                                <span className="text-slate-500">Cited by {paper.cited}</span>
+                                <span className="text-slate-500">Matched in the title</span>
+                            </p>
+                            {isSaved && (
+                                <motion.p
+                                    className="mt-1 text-[10px] text-slate-600 sm:text-[9px]"
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    transition={{ duration: 0.3, delay: 0.2 }}
+                                >
+                                    Saved as non-patent prior art, with the audit trail entry.
+                                </motion.p>
+                            )}
+                        </motion.div>
+                    );
+                })}
+            </div>
+        </>
+    );
+}
+
+/* ── Shared ── */
+
+function DescriptionSection({ heading, children }: { heading: string; children: ReactNode }) {
+    return (
+        <div>
+            <p className="text-[10px] font-bold uppercase tracking-wide text-text-primary sm:text-[8px]">{heading}</p>
+            <p className="mt-0.5">{children}</p>
+        </div>
+    );
+}
+
+function Hit({ children }: { children: ReactNode }) {
+    return <mark className="rounded-sm bg-primary/10 px-0.5 text-primary">{children}</mark>;
+}
+
+function PassageText({ passage }: { passage: Passage }) {
+    return (
+        <>
+            {passage.map((part, i) => (part.hit ? <Hit key={i}>{part.text}</Hit> : <span key={i}>{part.text}</span>))}
+        </>
+    );
+}
+
+function Switch({ on, label, emphasis = false }: { on: boolean; label: string; emphasis?: boolean }) {
+    return (
+        <span className="inline-flex items-center gap-1 text-[10px] text-text-primary sm:text-[9px]">
+            <span className={`relative inline-flex h-3 w-5.5 shrink-0 items-center rounded-full transition-colors duration-300 ${on ? 'bg-primary' : 'bg-slate-300'} ${emphasis ? 'ring-2 ring-primary/25' : ''}`}>
+                <span className={`absolute h-2.5 w-2.5 rounded-full bg-white shadow-sm transition-transform duration-300 ${on ? 'translate-x-2.75' : 'translate-x-0.5'}`} />
+            </span>
+            {label}
         </span>
     );
 }
 
-/* ── Collapsible section header (Biblio / Abstract / Claims / Family Members) ── */
-function SectionRow({ label, open, bold, last }: { label: string; open: boolean; bold?: boolean; last?: boolean }) {
-    return (
-        <div className={`flex items-center gap-1.5 py-1 sm:py-1.5 ${last ? '' : 'border-b border-card-border/40'}`}>
-            <motion.svg
-                className="w-2 h-2 sm:w-2.5 sm:h-2.5 text-text-muted shrink-0"
-                fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}
-                animate={{ rotate: open ? 0 : -90 }}
-                transition={{ duration: 0.25 }}
-            >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-            </motion.svg>
-            <span className={`text-[10px] sm:text-[9px] text-text-secondary ${bold ? 'font-semibold' : ''}`} style={{ fontFamily: 'var(--font-dashboard)' }}>{label}</span>
-        </div>
-    );
-}
+type TagTone = 'default' | 'green' | 'gold' | 'blue';
 
-/* ── Bibliographic data table cells (6-col grid) ── */
-const SPAN_CLASS: Record<number, string> = {
-    1: 'col-span-1',
-    2: 'col-span-2',
-    3: 'col-span-3',
-    4: 'col-span-4',
-    5: 'col-span-5',
-    6: 'col-span-6',
+const TAG_TONES: Record<TagTone, string> = {
+    default: 'border-slate-200 bg-slate-50 text-slate-600',
+    green: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+    gold: 'border-amber-200 bg-amber-50 text-amber-700',
+    blue: 'border-blue-200 bg-blue-50 text-blue-600',
 };
 
-function BiblioLabel({ children, delay, span = 1, noBottomBorder }: { children: React.ReactNode; delay: number; span?: number; noBottomBorder?: boolean }) {
-    return (
-        <motion.div
-            className={`${SPAN_CLASS[span]} bg-page-bg-alt border-r border-card-border px-1.5 py-1 text-text-muted ${noBottomBorder ? '' : 'border-b'}`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.25, delay: delay / 1000 }}
-            style={{ fontFamily: 'var(--font-dashboard)' }}
-        >
-            {children}
-        </motion.div>
-    );
-}
-
-function BiblioValue({ children, delay, span = 1, mono, noBottomBorder }: { children: React.ReactNode; delay: number; span?: number; mono?: boolean; noBottomBorder?: boolean }) {
-    return (
-        <motion.div
-            className={`${SPAN_CLASS[span]} bg-white border-r border-card-border px-1.5 py-1 text-text-primary font-medium truncate ${noBottomBorder ? '' : 'border-b'}`}
-            initial={{ opacity: 0, y: -2 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.25, delay: delay / 1000 }}
-            style={{ fontFamily: mono ? 'var(--font-dashboard-mono)' : 'var(--font-dashboard)' }}
-        >
-            {children}
-        </motion.div>
-    );
+function Tag({ children, tone = 'default' }: { children: ReactNode; tone?: TagTone }) {
+    return <span className={`inline-flex shrink-0 items-center whitespace-nowrap rounded border px-1.5 py-px text-[10px] leading-4 sm:text-[9px] ${TAG_TONES[tone]}`}>{children}</span>;
 }

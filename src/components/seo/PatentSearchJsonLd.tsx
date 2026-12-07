@@ -3,37 +3,37 @@ import type { FaqItem } from '@/lib/faq-data';
 
 /**
  * Page-level structured data for /patent-search/:
- *   - SoftwareApplication (the free search tool + its feature list)
+ *   - SoftwareApplication (the prior-art search inside the platform)
  *   - BreadcrumbList (Home > Patent Search)
  *   - FAQPage (drives rich-snippet eligibility for the on-page FAQ)
  *
- * Mirrors the dangerouslySetInnerHTML JSON-LD pattern used by the
- * homepage `JsonLd` component and the AI drafting page.
+ * Mirrors the JSON-LD pattern used by the other feature pages. The page now
+ * sells the in-platform search, so the free public tool's price-0 offer and
+ * feature list no longer belong here. Scope matches the page copy: US
+ * description search, trials in drug-discovery workspaces.
  */
 const PAGE_URL = `${SITE_URL}/patent-search/`;
 
 const softwareApplicationSchema = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: `${SITE_NAME} Patent Search`,
+    name: `${SITE_NAME} Prior Art Search`,
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web',
     url: PAGE_URL,
     description:
-        'Free patent search across a corpus of 120M+ patent records from 100+ patent authorities, with chemical compound detection, substructure search, and linked clinical-trial data.',
-    offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD',
-    },
+        'Prior art search across patents, scientific papers, and clinical trials, built into an IP management platform. Search patents seven ways, build Boolean queries as concepts, search the description text of US patents, read every record in place, and save references to the patent family.',
     featureList: [
-        'Global patent search across 120M+ patent records from 100+ patent authorities',
-        'Six search modes: keyword, title and abstract, claims, inventor, applicant, publication number',
-        'Chemical compound detection with 2D structures, InChIKey, IUPAC name, SMILES, and molecular weight',
-        'Substructure search: find patents in the corpus disclosing a compound or scaffold',
-        'Linked clinical-trial data: phase, status, sponsor, and indication',
-        'Full-text claims and CSV export for work-email accounts',
-        'Save patents to a portfolio',
+        'Seven patent search modes: title and abstract, title, abstract and claims, claims, inventor, applicant, publication number, and compound',
+        'Concept builder for Boolean queries, with synonyms, exclusions, and proximity',
+        'Paste a claim or abstract as the query',
+        'Full-text description search of US publications from 2006, with the matched passage on each result',
+        'Descriptions read in place for US, EP, WO, and 14 more offices',
+        'Patent record tabs: overview, claims, description, citations, similar patents, compounds, and clinical trials',
+        'Scientific paper search across 320M+ scholarly works from OpenAlex',
+        'Clinical trial search across 600,000+ studies from ClinicalTrials.gov in drug-discovery workspaces',
+        'Automated novelty search from the invention brief',
+        'Save patents and papers to a patent family, with an append-only audit trail',
     ],
 };
 

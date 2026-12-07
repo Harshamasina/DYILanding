@@ -56,9 +56,9 @@ const STATIC_CARDS: Record<string, OgCardContent> = {
         variant: 'page',
         visual: 'search',
         eyebrow: 'Patent Search',
-        title: 'Free Patent Search With Chemistry and Trial Data',
+        title: 'Prior Art Search Across Patents, Papers and Trials',
         description:
-            'Search a corpus of 120M+ patent records from 100+ patent authorities. Detect disclosed compounds, run substructure search, and see linked clinical trials.',
+            'Build Boolean queries as concepts, search the description text of US patents, and read every record in place, with papers and clinical trials beside the patents.',
     },
     'ai-patent-drafting': {
         variant: 'page',

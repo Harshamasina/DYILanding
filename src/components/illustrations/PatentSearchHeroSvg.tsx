@@ -113,7 +113,7 @@ export function PatentSearchHeroSvg({ className }: { className?: string }) {
             <Box x={40} y={72} w={648} h={88} />
             <Title x={64} y={108}>QUERY</Title>
             <Body x={144} y={108}>aspirin AND caffeine</Body>
-            <Label x={664} y={108} anchor="end">6 SEARCH MODES</Label>
+            <Label x={664} y={108} anchor="end">7 SEARCH MODES</Label>
             <Bar x={64} y={132} w={600} value={0.45} />
 
             {/* The record it returns */}
