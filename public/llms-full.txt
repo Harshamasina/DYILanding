@@ -25,9 +25,9 @@ Discover
 
 Prior art search
 
-Search the global patent corpus by keyword, inventor, applicant, IPC, CPC, or patent number, then pick the references that matter.
+Search patents seven ways, build the query as concepts, add papers and trials, then save the references that matter.
 
-- Discover Prior art search Search the global patent corpus by keyword, inventor, applicant, IPC, CPC, or patent number, then pick the references that matter.
+- Discover Prior art search Search patents seven ways, build the query as concepts, add papers and trials, then save the references that matter.
 
 - Define AI-assisted drafting Turn your selected prior art and invention notes into a draft specification and claims with templates for eleven offices, from US, EP, IN, and PCT/WO to JP, CN, GB, KR, CA, AU, and BR.
 
@@ -151,25 +151,25 @@ Upload your existing spreadsheet, preview exactly what will change, and confirm 
 
 Ready to migrate your patent portfolio? Book a Demo
 
-Patent Search
+Prior Art Search
 
-## Free Patent Search, Connected to Your Patent Families
+## Prior Art Search, Connected to Your Patent Families
 
-Search across 100+ patent authorities by keyword, inventor, applicant, or patent number, with bibliographic detail, claims, and patent family where the source provides them. Get free access to our public patent search tool, no signup required.
+Search patents across 100+ patent authorities, scientific papers and clinical trials from one search screen, then save the references that matter straight to the patent family. Need a quick lookup first? Our free public patent search needs no account.
 
 ### Search Prior Art the Way Your Team Works
 
-The patent search inside Design Your Invention is wired into the same workflow as your portfolio. Try the search for yourself, free and without an account.
+The prior art search inside Design Your Invention sits in the same workflow as your portfolio: build the query, read every record in place, and carry what you find into drafting.
 
-- 100+ Jurisdictions Search the global patent corpus from a single search bar, no tool switching.
+- Seven Search Modes Title and abstract, claims, inventor, applicant, publication number and compound, across 100+ patent authorities.
 
-- Six Search Modes Keyword, inventor, applicant, IPC, CPC, and patent number, with edge cases handled for you.
+- Boolean Without the Syntax Build the query as concepts with their synonyms, or paste a claim and the search picks out the subject words.
 
-- Full Patent Detail Bibliographic data, abstracts, claims, citations, and patent family where the source provides them.
+- Full-Text Description Search Search inside the description of US patents from 2006, with the matched passage shown on every result.
 
-- Automated Novelty Search Inside the platform, start from your invention brief: the strongest candidates are read against each feature, with a checked quote behind every finding.
+- Papers and Clinical Trials 320M+ scholarly works from OpenAlex and, in drug-discovery workspaces, 600,000+ studies from ClinicalTrials.gov.
 
-Try Patent Search Free Explore Patent Search
+Try Patent Search Free Explore Prior Art Search
 
 AI Drafting
 
@@ -2815,7 +2815,7 @@ Eleven offices are in the production set: US (USPTO, 35 USC 101/112), EP (EPO, E
 
 How does prior art search work in the platform?
 
-The in-app prior art search queries the EPO global patent database (Open Patent Services) covering 100+ patent authorities, without leaving your patent family view. It is a separate data source from the free public search tool, so result sets can differ. Four search modes are available: Keywords (technical terms across titles and abstracts), Inventor (handles name variations and titles), Applicant (strips corporate suffixes automatically), and Patent Number (any format, kind codes handled). Results can be filtered by IPC classification, date range, and jurisdiction. Relevant patents are saved directly to your family with relevance scoring and attorney notes, creating an auditable prior art record.
+The in-app prior art search covers 100+ patent authorities through the EPO global patent database (Open Patent Services), without leaving your patent family view. It is a separate data source from the free public search tool, so result sets can differ. Patents can be searched seven ways: title and abstract, title, abstract and claims, claims, inventor, applicant, publication number, and compound. The Builder writes Boolean queries as concepts, a claim or abstract can be pasted as the query, and full-text search reads the description of US publications from 2006. Scientific papers and, in drug-discovery workspaces, clinical trials sit on their own tabs of the same search. Patents and papers are saved directly to the family with a relevance score, creating an auditable prior art record.
 
 How does office action analysis and response work?
 
@@ -2823,7 +2823,7 @@ Office action analysis reads a USPTO office action, once an attorney confirms th
 
 Does the platform support pharmaceutical patent workflows?
 
-Yes. Pharma companies are one of the two core audiences. Prior art search resolves detected compounds to canonical chemical structures and supports substructure search, which matters for chemistry and life-sciences portfolios. AI-assisted drafting applies Indian Patent Office drafting rules and flags the Section 3 exclusions that shape pharma patentability for attorney review, and the audit-first architecture follows FDA 21 CFR Part 11 patterns for regulated workflows.
+Yes. Pharma companies are one of the two core audiences. Prior art search finds patents by compound, shows each compound a patent discloses with its 2D structure and identifiers, and, in drug-discovery workspaces, links those compounds to registered clinical trials. AI-assisted drafting applies Indian Patent Office drafting rules and flags the Section 3 exclusions that shape pharma patentability for attorney review, and the audit-first architecture follows FDA 21 CFR Part 11 patterns for regulated workflows.
 
 How do I choose the right patent management software?
 

@@ -97,7 +97,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     {
         question: 'How does prior art search work in the platform?',
         answer:
-            'The in-app prior art search queries the EPO global patent database (Open Patent Services) covering 100+ patent authorities, without leaving your patent family view. It is a separate data source from the free public search tool, so result sets can differ. Four search modes are available: Keywords (technical terms across titles and abstracts), Inventor (handles name variations and titles), Applicant (strips corporate suffixes automatically), and Patent Number (any format, kind codes handled). Results can be filtered by IPC classification, date range, and jurisdiction. Relevant patents are saved directly to your family with relevance scoring and attorney notes, creating an auditable prior art record.',
+            'The in-app prior art search covers 100+ patent authorities through the EPO global patent database (Open Patent Services), without leaving your patent family view. It is a separate data source from the free public search tool, so result sets can differ. Patents can be searched seven ways: title and abstract, title, abstract and claims, claims, inventor, applicant, publication number, and compound. The Builder writes Boolean queries as concepts, a claim or abstract can be pasted as the query, and full-text search reads the description of US publications from 2006. Scientific papers and, in drug-discovery workspaces, clinical trials sit on their own tabs of the same search. Patents and papers are saved directly to the family with a relevance score, creating an auditable prior art record.',
     },
     {
         question: 'How does office action analysis and response work?',
@@ -107,7 +107,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     {
         question: 'Does the platform support pharmaceutical patent workflows?',
         answer:
-            'Yes. Pharma companies are one of the two core audiences. Prior art search resolves detected compounds to canonical chemical structures and supports substructure search, which matters for chemistry and life-sciences portfolios. AI-assisted drafting applies Indian Patent Office drafting rules and flags the Section 3 exclusions that shape pharma patentability for attorney review, and the audit-first architecture follows FDA 21 CFR Part 11 patterns for regulated workflows.',
+            'Yes. Pharma companies are one of the two core audiences. Prior art search finds patents by compound, shows each compound a patent discloses with its 2D structure and identifiers, and, in drug-discovery workspaces, links those compounds to registered clinical trials. AI-assisted drafting applies Indian Patent Office drafting rules and flags the Section 3 exclusions that shape pharma patentability for attorney review, and the audit-first architecture follows FDA 21 CFR Part 11 patterns for regulated workflows.',
     },
     {
         question: 'How do I choose the right patent management software?',

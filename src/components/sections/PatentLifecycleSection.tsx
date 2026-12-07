@@ -114,7 +114,7 @@ const STAGES: LifecycleStage[] = [
         id: 'discover',
         label: 'Discover',
         meta: 'Prior art search',
-        detail: 'Search the global patent corpus by keyword, inventor, applicant, IPC, CPC, or patent number, then pick the references that matter.',
+        detail: 'Search patents seven ways, build the query as concepts, add papers and trials, then save the references that matter.',
         icon: FileSearch,
         window: [0, 2600],
     },

@@ -12,30 +12,31 @@ import { ReferenceList, type ReferenceItem } from '@/components/ui/ReferenceList
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    Patent Search section.
 
-   Narrative: "This is the patent search built into our platform. Try it
-   free, no signup. Want more detail? View more." The mockup depicts the
-   in-platform search (its chrome reads app.designyourinvention.com), so
-   its figure caption says "inside the platform" to stay honest: the free public
-   tool reached via "Get Free Access" is a separate, free-to-try surface,
-   not the in-app experience with save-to-family and audit trail.
+   Narrative: "This is the prior art search built into our platform, across
+   patents, papers and trials, saved straight to the family. Need a quick
+   lookup? The free public tool needs no account." The mockup depicts the
+   in-platform search (its chrome reads app.designyourinvention.com). The
+   free public tool the primary button opens is a separate surface with its
+   own data source, so the copy keeps the two apart. Points follow the
+   /patent-search/ page, which holds the confirmed scope.
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
 const CAPABILITY_POINTS: ReferenceItem[] = [
     {
-        title: '100+ Jurisdictions',
-        description: 'Search the global patent corpus from a single search bar, no tool switching.',
+        title: 'Seven Search Modes',
+        description: 'Title and abstract, claims, inventor, applicant, publication number and compound, across 100+ patent authorities.',
     },
     {
-        title: 'Six Search Modes',
-        description: 'Keyword, inventor, applicant, IPC, CPC, and patent number, with edge cases handled for you.',
+        title: 'Boolean Without the Syntax',
+        description: 'Build the query as concepts with their synonyms, or paste a claim and the search picks out the subject words.',
     },
     {
-        title: 'Full Patent Detail',
-        description: 'Bibliographic data, abstracts, claims, citations, and patent family where the source provides them.',
+        title: 'Full-Text Description Search',
+        description: 'Search inside the description of US patents from 2006, with the matched passage shown on every result.',
     },
     {
-        title: 'Automated Novelty Search',
-        description: 'Inside the platform, start from your invention brief: the strongest candidates are read against each feature, with a checked quote behind every finding.',
+        title: 'Papers and Clinical Trials',
+        description: '320M+ scholarly works from OpenAlex and, in drug-discovery workspaces, 600,000+ studies from ClinicalTrials.gov.',
     },
 ];
 
@@ -43,13 +44,13 @@ export function SearchSection() {
     return (
         <section
             id="patent-search"
-            aria-label="Patent Search"
+            aria-label="Prior Art Search"
             className="relative overflow-hidden py-24 lg:py-32"
         >
             <Container>
                 {/* ── Section Heading ── */}
                 <SectionMark id="tree-search" className="mb-6">
-                    Patent Search
+                    Prior Art Search
                 </SectionMark>
                 <FadeIn treeNode="tree-search">
                     <div className="max-w-3xl mb-12 lg:mb-16">
@@ -57,17 +58,17 @@ export function SearchSection() {
                             className="text-3xl font-bold tracking-tight text-text-primary sm:text-4xl lg:text-5xl"
                             style={{ fontFamily: 'var(--font-display)' }}
                         >
-                            Free Patent Search, Connected to{' '}
+                            Prior Art Search, Connected to{' '}
                             <span className="accent-amend">Your Patent Families</span>
                         </h2>
                         <p
                             className="mt-4 max-w-[40rem] text-lg text-text-secondary leading-relaxed"
                             style={{ fontFamily: 'var(--font-body)' }}
                         >
-                            Search across 100+ patent authorities by keyword, inventor, applicant,
-                            or patent number, with bibliographic detail, claims, and patent family
-                            where the source provides them. Get free access to our public patent
-                            search tool, no signup required.
+                            Search patents across 100+ patent authorities, scientific papers and
+                            clinical trials from one search screen, then save the references that
+                            matter straight to the patent family. Need a quick lookup first? Our free
+                            public patent search needs no account.
                         </p>
                     </div>
                 </FadeIn>
@@ -97,9 +98,9 @@ export function SearchSection() {
                                 className="mt-3 text-text-secondary leading-relaxed"
                                 style={{ fontFamily: 'var(--font-body)' }}
                             >
-                                The patent search inside Design Your Invention is wired into the
-                                same workflow as your portfolio. Try the search for yourself, free
-                                and without an account.
+                                The prior art search inside Design Your Invention sits in the same
+                                workflow as your portfolio: build the query, read every record in
+                                place, and carry what you find into drafting.
                             </p>
 
                             <ReferenceList items={CAPABILITY_POINTS} titleAs="p" className="mt-4" />
@@ -120,7 +121,7 @@ export function SearchSection() {
                                     size="md"
                                     className="justify-center"
                                 >
-                                    Explore Patent Search
+                                    Explore Prior Art Search
                                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                                 </Button>
                             </div>
