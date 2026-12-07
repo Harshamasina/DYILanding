@@ -1,22 +1,23 @@
-# https://designyourinvention.com/ llms.txt
-
 # Design Your Invention (DYI)
 
 > Design Your Invention is an intellectual property management software (IPMS)
 > platform for pharma companies and IP boutique law firms. It combines
-> multi-jurisdiction patent docketing, prior art search across 100+ patent
-> authorities (EPO), and AI-assisted patent drafting for US, EP, IN, and PCT (WO),
-> on an audit-first architecture following FDA 21 CFR Part 11 patterns.
-> The platform is in private beta; the public patent search tool is live and free.
+> multi-jurisdiction patent docketing, prior art search across patents,
+> scientific papers and clinical trials, AI-assisted patent drafting, and USPTO
+> office action analysis and response, on an audit-first architecture
+> following FDA 21 CFR Part 11 patterns. The platform is in private beta; a
+> separate public patent search tool is live and free.
 
 ## Core pages
 - [What is DYI](https://designyourinvention.com/): Overview, category, and who it is for.
 - [Patent Docketing](https://designyourinvention.com/docketing/): Multi-jurisdiction docketing, PCT/PRV/NPE case management, fees, and deadlines.
-- [Patent Search](https://designyourinvention.com/patent-search/): Free public patent search over 120M+ records from 100+ patent authorities (Google Patents public dataset via BigQuery); the in-app prior art search uses EPO Open Patent Services.
+- [Prior Art Search](https://designyourinvention.com/patent-search/): The prior art search inside the platform. Patents across 100+ patent authorities, searched seven ways (title and abstract; title, abstract and claims; claims; inventor; applicant; publication number; compound). A concept builder writes Boolean queries (OR within a concept, AND between up to eight concepts, with exclude and proximity), and a claim or abstract can be pasted as the query. Full-text description search covers US publications from 2006, with the matched passage on each result; descriptions read in place for US, EP, WO and 14 more offices. Papers come from OpenAlex (320M+ scholarly works) and, in drug-discovery workspaces, clinical trials from ClinicalTrials.gov (600,000+ studies). Patents and papers are saved to the patent family as prior art and carry into AI drafting.
+- [Free Patent Search](https://search.designyourinvention.com): The free public patent search tool, separate from the platform. 120M+ patent records from 100+ patent authorities (Google Patents public dataset via BigQuery), no account required. Its results can differ from the prior art search inside the platform.
 - [AI Patent Drafting](https://designyourinvention.com/ai-patent-drafting/): AI-assisted first drafts for attorney review across US, EP, IN, PCT (WO), JP, CN, GB, KR, CA, AU, and BR.
 - [Office Action Analysis and Response](https://designyourinvention.com/office-actions/): USPTO office action analysis that maps each rejection to claims, limitations, and source-checked quotations, signed by an attorney, plus a response workspace with a claim listing computed to 37 CFR 1.121(c), two-attorney approval, and Word output. US only; other offices are planned. The product never files; model-assisted response drafting is enabled per capability after benchmark evaluation.
 - [DYI vs legacy IPMS](https://designyourinvention.com/compare/): Positioning against incumbent IP management platforms.
 - [FAQ](https://designyourinvention.com/faq/): Common questions about the platform, jurisdictions, and compliance.
+- [Blog](https://designyourinvention.com/blog/): Practical guides on patent search, docketing, office actions, AI drafting, pharma compliance, and portfolio management, filterable by topic.
 
 ## About
 - For: pharma companies and IP boutique law firms.
@@ -30,33 +31,53 @@
 - Office action analyses are drafts for attorney review until an attorney signs them; responses are approved by a second attorney and filed by the attorney, never by the software.
 - Calculated deadlines and risk scores are workflow aids. A qualified patent professional must verify every date.
 - Search results are not a legal opinion. Freedom-to-operate and patentability conclusions require qualified counsel.
+- Compound detection and patent-to-trial links in the prior art search are automated; confirm them against the original patent and trial records.
 - Pricing is not public yet; contact the company for current pricing.
 - No customer logos, testimonials, or third-party certifications are claimed at this time.
 
-- [Patent Management Solutions](https://designyourinvention.com/): Streamline patent operations with comprehensive management solutions.
-- [FDA Compliance Guide](https://designyourinvention.com/blog/fda-21-cfr-part-11-compliance-guide): Guide to FDA 21 CFR Part 11 compliance for patents.
-- [AI in Patent Drafting](https://designyourinvention.com/blog/ai-patent-drafting-guide): Explore AI's transformative role in patent drafting processes.
-- [Patent Drafting Resources](https://designyourinvention.com/sitemap.xml): Comprehensive resources for patent drafting and management.
-- [Using AI for Patents](https://designyourinvention.com/blog/can-i-use-chatgpt-to-write-a-patent): Learn how to effectively use AI to draft patents.
-- [Form 27 Compliance Guide](https://designyourinvention.com/blog/form-27-working-statement-compliance): Essential guide to Form 27 compliance for Indian patents.
-- [Prior Art Search Guide](https://designyourinvention.com/blog/free-prior-art-search-guide): Free guide for conducting effective prior art searches online.
-- [Patent Data Migration Guide](https://designyourinvention.com/blog/patent-data-migration-csv-import): Guide for migrating patent data using a structured CSV process.
-- [NPE Case Management Guide](https://designyourinvention.com/blog/npe-case-management-guide): Guide for managing non-provisional patent application cases effectively.
-- [Patent Deadline Calendar Feeds](https://designyourinvention.com/blog/patent-deadline-calendar-feeds-attorneys): Practical guide to private calendar feeds for patent attorneys and docket teams.
-- [Patent Docketing Best Practices](https://designyourinvention.com/blog/patent-docketing-best-practices): Essential strategies for effective patent docketing management and practices.
-- [Patent Analytics Insights](https://designyourinvention.com/blog/patent-portfolio-analytics-roi): Utilizing patent analytics to maximize business value efficiently.
-- [PCT Filing Management Tips](https://designyourinvention.com/blog/pct-filing-management-tips): Essential tips for managing PCT filing deadlines effectively.
-- [Indian Pharma Patent Insights](https://designyourinvention.com/blog/section-3d-patentability-indian-pharma): Guidance on navigating Section 3(d) patentability in India.
-- [IP Management Software](https://designyourinvention.com/blog/what-is-ip-management-software): Essential software for managing intellectual property portfolios efficiently.
-- [Analyzing a USPTO Office Action](https://designyourinvention.com/blog/how-to-analyze-a-uspto-office-action): A working method for mapping rejections and charting claims before drafting a response.
-- [AI on Office Action Responses](https://designyourinvention.com/blog/ai-office-action-response-uspto-guidance): What the USPTO guidance on AI-based tools expects of the attorney who signs a response.
-- [Claim Amendments Under 37 CFR 1.121](https://designyourinvention.com/blog/claim-amendments-37-cfr-1-121-guide): Claim listings, status identifiers, markings, and support for amended claims.
-- [Options After a Final Rejection](https://designyourinvention.com/blog/after-final-rejection-options-uspto): 1.116 amendments, interviews, appeal, and RCE after AFCP 2.0, and the deadlines each path starts.
-- [IP Management Insights](https://designyourinvention.com/blog): Insights on patent management, compliance, and industry best practices.
-- [Founding Engineer Role](https://designyourinvention.com/careers/founding-engineer): Join as a founding engineer for innovative patent solutions.
-- [Careers at Design Your Invention](https://designyourinvention.com/careers): Join a pioneering team in patent management innovation.
-- [IP Management Comparison](https://designyourinvention.com/compare): Compare unified IP management platform features and benefits.
-- [IP Management FAQs](https://designyourinvention.com/faq): Explore essential FAQs about intellectual property management software.
-- [Privacy Policy](https://designyourinvention.com/privacy): Comprehensive guide on data privacy and security practices.
-- [IP Management Support](https://designyourinvention.com/support): Get support and resources for your IP management needs.
-- [Service Terms Overview](https://designyourinvention.com/terms): Terms and conditions for using Design Your Invention service.
+## Blog
+
+### Patent Search & Prior Art
+- [Prior Art Beyond Patents: Searching Papers and Clinical Trials](https://designyourinvention.com/blog/non-patent-literature-prior-art-search/): Search non-patent literature for prior art: papers, preprints, posters and trial registries, how to date each one, and how to record it for an IDS.
+- [Full-Text Patent Search: Why Prior Art Hides in the Description](https://designyourinvention.com/blog/full-text-patent-search-description/): Why prior art hides in a patent's detailed description, how to search it without the noise, and how to read a full-text hit the way an examiner cites it.
+- [Boolean Patent Search: How to Build a Prior Art Query That Finds the Art](https://designyourinvention.com/blog/boolean-patent-search-query-guide/): Build a Boolean patent search query that finds the closest prior art: concepts, synonyms, careful NOT and proximity, and turning a claim into a query.
+- [How to Run a Free Prior Art Search Across 120M+ Patents](https://designyourinvention.com/blog/free-prior-art-search-guide/): How to run a free prior art and freedom-to-operate search across 120M+ patents, including chemical-structure and clinical-trial search, before you file.
+
+### Docketing & Deadlines
+- [Patent Annuity and Maintenance Fee Deadlines: US, EPO, and India](https://designyourinvention.com/blog/patent-annuity-maintenance-fee-deadlines/): Patent annuity and maintenance fee deadlines follow a different clock in every jurisdiction. Learn the US three-date structure from grant, EPO month-end renewals and the 50 percent surcharge, India Form 4 extensions, and how to track fee windows as chains.
+- [USPTO Office Action Response Deadlines: Extensions, Fees, and the Six-Month Wall](https://designyourinvention.com/blog/uspto-office-action-response-deadlines/): How USPTO office action response deadlines really work: the shortened statutory period, retroactive extensions under 37 CFR 1.136(a), escalating fees, the six-month statutory cap, after-final wrinkles, and the PTA date most dockets forget.
+- [De-Docketing and Zero-Touch Docketing: Closing Deadlines Safely](https://designyourinvention.com/blog/patent-de-docketing-zero-touch-guide/): De-docketing is the discipline of closing patent deadlines when events resolve them. Learn the cascade scenarios every docket must handle, why zero-touch docketing is the industry direction, and what audited closure looks like.
+- [Dual Docketing: Why Your Second Patent Docket Should Compute](https://designyourinvention.com/blog/dual-docketing-patent-docket-audit/): Insurers expect dual docketing, but a second copy of the same dates adds little protection. Learn how a shadow docket audit computes deadlines independently and turns docket risk into a classified discrepancy report.
+- [Automated Patent Deadline Calculation: Inside a Docketing Rules Engine](https://designyourinvention.com/blog/automated-patent-deadline-calculation-rules-engine/): How a patent docketing rules engine computes deadlines from trigger events under versioned, cited jurisdiction rules, and why derivation traces, trust tiers, and disciplined attorney overrides matter.
+- [Patent Deadline Calendar Feeds for Attorneys: A Practical Guide](https://designyourinvention.com/blog/patent-deadline-calendar-feeds-attorneys/): Learn how private patent deadline calendar feeds help attorneys plan office action, PCT, NPE, fee, and reminder deadlines while keeping the docket as the source of truth.
+- [Patent Docketing Best Practices for Law Firms in 2026](https://designyourinvention.com/blog/patent-docketing-best-practices/): Learn the 7 essential best practices for patent docketing, from automated deadline calculations to audit trails. Avoid the most common docketing mistakes that put patent portfolios at risk.
+
+### Office Actions & Prosecution
+- [After a Final Rejection: Choosing Between 1.116, Appeal, and RCE Without AFCP 2.0](https://designyourinvention.com/blog/after-final-rejection-options-uspto/): Your options after a USPTO final rejection now that AFCP 2.0 has ended: 1.116 amendments, interviews, appeal with pre-appeal review, and RCE, and the deadlines each path starts.
+- [Claim Amendments Under 37 CFR 1.121: Status Identifiers, Markings, and Support](https://designyourinvention.com/blog/claim-amendments-37-cfr-1-121-guide/): How to amend claims in a USPTO office action reply: the 37 CFR 1.121 claim listing, status identifiers, markings, written description support, and what to recheck after amending.
+- [Using AI on Office Action Responses: What the USPTO Expects](https://designyourinvention.com/blog/ai-office-action-response-uspto-guidance/): What the USPTO guidance on AI-based tools expects when AI helps draft an office action response, where AI-assisted responses go wrong, and a verification workflow for the signer.
+- [How to Analyze a USPTO Office Action Before You Draft the Response](https://designyourinvention.com/blog/how-to-analyze-a-uspto-office-action/): A working method for USPTO office action analysis: map each ground as its own issue, confirm the examined claims, and chart every limitation against the cited art.
+
+### AI Patent Drafting
+- [Can I Use ChatGPT to Write My Patent Application?](https://designyourinvention.com/blog/can-i-use-chatgpt-to-write-a-patent/): Can you use ChatGPT to write a patent application? What a chatbot can and cannot do, the risks of filing AI-generated text, and a safer alternative.
+- [AI-Powered Patent Drafting: A Practical Guide for IP Teams](https://designyourinvention.com/blog/ai-patent-drafting-guide/): How AI-powered patent drafting tools accelerate specification, claim, and office action response drafting for law firms and pharma IP teams. Where AI adds value, where it does not, and how to measure ROI.
+
+### Pharma & Compliance
+- [Loss of Exclusivity (LOE): Mapping a Drug Patent Cliff](https://designyourinvention.com/blog/loss-of-exclusivity-loe-timeline-pharma/): Loss of exclusivity is where a drug patent wall and its regulatory exclusivity both end. Learn how to model the LOE timeline, the combined protection horizon, and live patent what-if analysis across a pharma portfolio.
+- [Form 27 Working Statement Compliance for Indian Patents](https://designyourinvention.com/blog/form-27-working-statement-compliance/): A practical guide to Form 27, the Indian patent working statement under Section 146: who must file, what the 2020 amendment changed, the September 30 deadline, and what to track for every Indian patent.
+- [Section 3(d) Patentability Tracking for Indian Pharma Patents](https://designyourinvention.com/blog/section-3d-patentability-indian-pharma/): How Section 3(d) of the Indian Patents Act decides patentability for new forms of known drugs, what the Novartis Glivec ruling means by enhanced efficacy, and what pharma teams should track for every India-bound application.
+- [FDA 21 CFR Part 11 Compliance: What IP Teams Need to Know](https://designyourinvention.com/blog/fda-21-cfr-part-11-compliance-guide/): A practical guide to FDA 21 CFR Part 11 compliance for pharmaceutical IP teams. Learn the audit trail, electronic signature, and access control requirements for patent management systems.
+
+### Filing & Portfolio
+- [Migrating Your Patent Portfolio: A CSV Import Guide for IP Teams](https://designyourinvention.com/blog/patent-data-migration-csv-import/): A step-by-step guide to migrating patent portfolio data from spreadsheets and legacy docketing systems via CSV import. Covers field mapping, data cleaning, family relationships, and validation.
+- [NPE Case Management: A Lifecycle Guide for Patent Attorneys](https://designyourinvention.com/blog/npe-case-management-guide/): A practical guide to managing non-provisional patent applications from filing through grant and maintenance. Office action tracking, annuity management, family relationships, and prosecution workflows.
+- [What Is IP Management Software? A Complete Guide for 2026](https://designyourinvention.com/blog/what-is-ip-management-software/): IP management software helps law firms and pharma companies track patents, deadlines, fees, and compliance. Learn why spreadsheets fail and what to look for in a modern platform.
+- [PCT Filing Management: Deadlines, Phases, and Tools for IP Teams](https://designyourinvention.com/blog/pct-filing-management-tips/): Master PCT filing management with these 5 practical tips. Learn how to track the 30-month national phase deadline, manage translations, and avoid the most common PCT pitfalls.
+- [How Patent Portfolio Analytics Drives ROI for IP Teams](https://designyourinvention.com/blog/patent-portfolio-analytics-roi/): Learn how patent portfolio analytics helps IP teams cut costs, optimize filing strategy, and identify licensing opportunities. Practical metrics and a step-by-step approach for getting started.
+
+## Company
+- [Careers](https://designyourinvention.com/careers/): Open roles at Design Your Invention.
+- [Founding Engineer](https://designyourinvention.com/careers/founding-engineer/): Founding Engineer role, open now.
+- [Support](https://designyourinvention.com/support/): Help and resources for the platform.
+- [Privacy Policy](https://designyourinvention.com/privacy/): How data is collected, protected, and retained.
+- [Terms of Service](https://designyourinvention.com/terms/): Terms for using the service.

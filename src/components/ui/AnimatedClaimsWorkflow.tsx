@@ -491,7 +491,7 @@ function MainWorkspace({ phase, claims, selectedUnit }: { phase: Phase; claims: 
     const showClaimMenu = phase === 'claimRefineMenu';
 
     return (
-        <main className="min-w-0 overflow-hidden rounded-lg border border-card-border bg-white shadow-sm" style={{ fontFamily: 'var(--font-dashboard)' }}>
+        <div className="min-w-0 overflow-hidden rounded-lg border border-card-border bg-white shadow-sm" style={{ fontFamily: 'var(--font-dashboard)' }}>
             <AnimatePresence mode="wait">
                 {selectedUnit === 'claims' && (
                     <motion.div
@@ -540,7 +540,7 @@ function MainWorkspace({ phase, claims, selectedUnit }: { phase: Phase; claims: 
                 {selectedUnit === 'description' && <DescriptionWorkspace key="description" />}
                 {selectedUnit === 'novelty' && <NoveltyWorkspace key="novelty" clean={phase === 'noveltyClean'} staleMenu={phase === 'noveltyStale'} />}
             </AnimatePresence>
-        </main>
+        </div>
     );
 }
 
@@ -817,7 +817,7 @@ function UnitHeader({
     return (
         <div className="flex shrink-0 items-center justify-between gap-2 border-b border-card-border px-3 py-3">
             <div className="flex items-center gap-2">
-                <h3 className="text-[12px] font-bold text-text-primary sm:text-[14px]">{title}</h3>
+                <p className="text-[12px] font-bold text-text-primary sm:text-[14px]">{title}</p>
                 <span className={`rounded-md px-2 py-1 text-[9px] font-semibold ${badgeClass(confidence)}`}>{confidence}</span>
                 <span className="rounded-md bg-slate-100 px-2 py-1 text-[9px] text-slate-600">{version}</span>
             </div>
@@ -862,7 +862,7 @@ function ReviewContent({ selectedUnit }: { selectedUnit: UnitId }) {
             exit={{ opacity: 0, x: -10 }}
             transition={{ duration: 0.25, ease: EASE }}
         >
-            <h3 className="text-[13px] font-bold text-text-primary">{isClaim ? 'Claim 1' : 'Abstract'} <span className="text-slate-500">{isClaim ? 'v1' : 'v1'}</span></h3>
+            <p className="text-[13px] font-bold text-text-primary">{isClaim ? 'Claim 1' : 'Abstract'} <span className="text-slate-500">{isClaim ? 'v1' : 'v1'}</span></p>
             <span className={`mt-3 inline-flex rounded-md px-2 py-1 text-[9px] font-semibold ${badgeClass(confidence)}`}>{confidence}</span>
             <p className="mt-4 text-[12px] font-bold text-text-primary">Rationale</p>
             <p className="mt-2 text-[11px] leading-relaxed text-slate-700">
@@ -892,7 +892,7 @@ function HistoryContent({ phase, title }: { phase: Phase; title: string }) {
             transition={{ duration: 0.25, ease: EASE }}
         >
             <div className="flex items-center justify-between">
-                <h3 className="text-[13px] font-bold text-text-primary">{title} - Revisions</h3>
+                <p className="text-[13px] font-bold text-text-primary">{title} - Revisions</p>
                 <span className="text-[10px] text-slate-500">{firstRevision ? '1' : '2'}</span>
             </div>
 
@@ -945,7 +945,7 @@ function RefineModal() {
             <div className="w-[min(86vw,520px)] rounded-xl bg-white p-4 shadow-2xl sm:p-5" style={{ fontFamily: 'var(--font-dashboard)' }}>
                 <div className="flex items-start justify-between gap-4">
                     <div>
-                        <h3 className="text-[14px] font-bold text-text-primary sm:text-[15px]">Refine Claim 1</h3>
+                        <p className="text-[14px] font-bold text-text-primary sm:text-[15px]">Refine Claim 1</p>
                         <p className="mt-1.5 text-[11px] text-slate-500 sm:text-[12px]">Describe how the AI should refine this claim.</p>
                     </div>
                     <X className="h-4 w-4 text-slate-500 sm:h-5 sm:w-5" />
@@ -972,7 +972,7 @@ function StaleModal() {
             <div className="w-[min(86vw,540px)] rounded-xl bg-white p-4 shadow-2xl sm:p-5" style={{ fontFamily: 'var(--font-dashboard)' }}>
                 <div className="flex items-start justify-between gap-4">
                     <div>
-                        <h3 className="text-[14px] font-bold text-text-primary sm:text-[15px]">Acknowledge stale: Novelty Analysis</h3>
+                        <p className="text-[14px] font-bold text-text-primary sm:text-[15px]">Acknowledge stale: Novelty Analysis</p>
                         <p className="mt-1.5 text-[11px] text-slate-600 sm:text-[12px]">Clear the stale flag without regenerating. The unit text remains unchanged.</p>
                     </div>
                     <X className="h-4 w-4 text-slate-500 sm:h-5 sm:w-5" />

@@ -879,7 +879,7 @@ export default function AiPatentDraftingPage() {
                             className="mt-4 text-base leading-relaxed text-text-secondary sm:text-lg"
                             style={{ fontFamily: 'var(--font-body)' }}
                         >
-                            Book a walkthrough, or start upstream with free patent search and bring the
+                            Book a walkthrough, or start upstream with prior art search and bring the
                             references into your draft.
                         </p>
                         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">

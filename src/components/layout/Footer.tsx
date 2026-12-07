@@ -123,8 +123,8 @@ const SOCIAL_LINKS = [
 const ASK_AI_PROMPT =
     'Tell me about Design Your Invention (designyourinvention.com), an IP management ' +
     'software platform for pharma companies and IP boutique law firms. What does it ' +
-    'offer for multi-jurisdiction patent docketing, prior art search, and AI-assisted ' +
-    'patent drafting, and who is it for?';
+    'offer for multi-jurisdiction patent docketing, prior art search, AI-assisted ' +
+    'patent drafting, and USPTO office action analysis, and who is it for?';
 
 const ASK_AI_QUERY = encodeURIComponent(ASK_AI_PROMPT);
 
@@ -137,9 +137,10 @@ const ASK_AI_GEMINI_PROMPT =
     '(designyourinvention.com), an IP management software platform for pharma ' +
     'companies and IP boutique law firms. Explain in depth what it offers for ' +
     'multi-jurisdiction patent docketing, prior art search across 100+ ' +
-    'patent authorities, AI-assisted patent drafting, and FDA 21 CFR Part 11 ' +
-    'aligned workflow controls. Cover who it is for and how it compares to ' +
-    'legacy IPMS tools.';
+    'patent authorities, scientific papers and clinical trials, AI-assisted ' +
+    'patent drafting, USPTO office action analysis and response, and FDA 21 CFR ' +
+    'Part 11 aligned workflow controls. Cover who it is for and how it compares ' +
+    'to legacy IPMS tools.';
 
 const ASK_AI_GEMINI_QUERY = encodeURIComponent(ASK_AI_GEMINI_PROMPT);
 
@@ -270,7 +271,7 @@ export function Footer() {
                 </Container>
             </div>
 
-            {/* ── Footer — dark navy. From sm+ the trust card overlaps via
+            {/* ── Footer, dark navy. From sm+ the trust card overlaps via
                 negative margin, so we pad the top heavily; on mobile the card
                 sits in normal flow so we use a smaller, conventional pt. ── */}
             <footer className="bg-navy text-text-on-dark pt-16 sm:pt-48" role="contentinfo">
@@ -280,7 +281,7 @@ export function Footer() {
                         {/* Brand Column */}
                         <div className="lg:col-span-2 lg:pr-4 min-w-0">
                             <BrandLogoLink
-                                ariaLabel={`${SITE_NAME} — Back to top`}
+                                ariaLabel={`${SITE_NAME}: back to top`}
                                 className="group inline-flex items-center gap-5 no-underline"
                             >
                                 <Image

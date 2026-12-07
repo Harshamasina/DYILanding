@@ -372,7 +372,7 @@ export function AnimatedDocketingWorkflow() {
                 <DocketSidebar activeNav={activeNav} />
                 <div className="flex min-w-0 flex-col overflow-hidden">
                     <TopBar phase={phase} />
-                    <main className="min-h-0 flex-1 overflow-hidden bg-[#f4f5f7] p-2 sm:p-3 lg:p-4" style={{ fontFamily: 'var(--font-dashboard)' }}>
+                    <div className="min-h-0 flex-1 overflow-hidden bg-[#f4f5f7] p-2 sm:p-3 lg:p-4" style={{ fontFamily: 'var(--font-dashboard)' }}>
                         <AnimatePresence mode="wait">
                             {phase === 'dashboard' && <DashboardFrame key="dashboard" />}
                             {phase === 'notifications' && <NotificationsFrame key="notifications" />}
@@ -383,7 +383,7 @@ export function AnimatedDocketingWorkflow() {
                             {phase === 'annuities' && <AnnuityFrame key="annuity" />}
                             {phase === 'audit' && <AuditFrame key="audit" />}
                         </AnimatePresence>
-                    </main>
+                    </div>
                 </div>
             </motion.div>
 

@@ -614,7 +614,7 @@ export default function DocketingPage() {
                             className="mt-4 text-base leading-relaxed text-text-secondary sm:text-lg"
                             style={{ fontFamily: 'var(--font-body)' }}
                         >
-                            Book a walkthrough on a sample portfolio, or explore free patent search to start
+                            Book a walkthrough on a sample portfolio, or explore prior art search to start
                             building families that feed the deadline engine.
                         </p>
                         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
