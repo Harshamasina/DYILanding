@@ -163,6 +163,7 @@ export const post: BlogPost = {
     publishedAt: '2026-04-10',
     author: { name: 'Design Your Invention Team', role: 'IP Management Specialists' },
     category: 'NPE Cases',
+    topic: 'filing-portfolio',
     readingTime: '10 min read',
     keywords: [
         'npe case management',

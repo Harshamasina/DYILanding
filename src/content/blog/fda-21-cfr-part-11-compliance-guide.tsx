@@ -124,6 +124,7 @@ export const post: BlogPost = {
     publishedAt: '2026-03-05',
     author: { name: 'Design Your Invention Team', role: 'IP Management Specialists' },
     category: 'Compliance',
+    topic: 'pharma-compliance',
     readingTime: '11 min read',
     keywords: [
         'FDA 21 CFR Part 11',

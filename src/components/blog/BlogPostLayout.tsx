@@ -67,6 +67,7 @@ export function BlogPostLayout({ post }: { post: BlogPost }) {
                                         month: 'long',
                                         day: 'numeric',
                                         year: 'numeric',
+                                        timeZone: 'UTC',
                                     })}
                                 </span>
                                 <span className="flex items-center gap-1.5">

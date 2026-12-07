@@ -141,6 +141,7 @@ export const post: BlogPost = {
     publishedAt: '2026-03-01',
     author: { name: 'Design Your Invention Team', role: 'IP Management Specialists' },
     category: 'Patent Filing',
+    topic: 'filing-portfolio',
     readingTime: '9 min read',
     keywords: [
         'PCT filing management',

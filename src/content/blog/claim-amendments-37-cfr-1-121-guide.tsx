@@ -149,7 +149,8 @@ export const post: BlogPost = {
         'How to amend claims in a USPTO office action reply: the 37 CFR 1.121 claim listing, status identifiers, markings, written description support, and what to recheck after amending.',
     publishedAt: '2026-10-14',
     author: { name: 'Design Your Invention Team', role: 'IP Management Specialists' },
-    category: 'Patent Filing',
+    category: 'Patent Prosecution',
+    topic: 'office-actions',
     readingTime: '9 min read',
     keywords: [
         'claim amendment format',

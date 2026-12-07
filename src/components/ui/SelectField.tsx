@@ -52,8 +52,10 @@ interface SelectFieldProps {
 
 const EASE = [0.21, 0.47, 0.32, 0.98] as const;
 
-/** Tallest the panel grows before its list scrolls. */
-const PANEL_MAX_PX = 280;
+/** Tallest the panel grows: room for eight options, so the lists on the
+    site open in full with no scroll bar. A short viewport can still cap it,
+    and the list then scrolls by wheel, touch or keyboard. */
+const PANEL_MAX_PX = 360;
 /** Gap between trigger and panel, and the minimum margin to the viewport edge. */
 const PANEL_GAP_PX = 8;
 const VIEWPORT_MARGIN_PX = 12;
@@ -370,7 +372,7 @@ export function SelectField({
                                     id={listId}
                                     role="listbox"
                                     aria-labelledby={labelId}
-                                    className="relative overflow-y-auto overscroll-contain p-1.5"
+                                    className="relative overflow-y-auto overscroll-contain p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                                     style={{ maxHeight: placement.maxHeight }}
                                 >
                                     {items.map((option, index) => {

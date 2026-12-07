@@ -202,6 +202,7 @@ export const post: BlogPost = {
     publishedAt: '2026-10-07',
     author: { name: 'Design Your Invention Team', role: 'IP Management Specialists' },
     category: 'Patent Prosecution',
+    topic: 'office-actions',
     readingTime: '10 min read',
     keywords: [
         'office action analysis',

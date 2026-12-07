@@ -37,6 +37,9 @@ export function BlogCard({ post }: { post: BlogPostMeta }) {
                             month: 'short',
                             day: 'numeric',
                             year: 'numeric',
+                            // Dates are stored as YYYY-MM-DD, which parses as UTC midnight;
+                            // formatting in UTC keeps the calendar day in every time zone.
+                            timeZone: 'UTC',
                         })}
                     </span>
                     <span className="flex items-center gap-1.5">

@@ -159,7 +159,8 @@ export const post: BlogPost = {
         'Your options after a USPTO final rejection now that AFCP 2.0 has ended: 1.116 amendments, interviews, appeal with pre-appeal review, and RCE, and the deadlines each path starts.',
     publishedAt: '2026-10-17',
     author: { name: 'Design Your Invention Team', role: 'IP Management Specialists' },
-    category: 'Patent Docketing',
+    category: 'Patent Prosecution',
+    topic: 'office-actions',
     readingTime: '9 min read',
     keywords: [
         'final rejection options',

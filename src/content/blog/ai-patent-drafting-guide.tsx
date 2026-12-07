@@ -146,6 +146,7 @@ export const post: BlogPost = {
     publishedAt: '2026-04-15',
     author: { name: 'Design Your Invention Team', role: 'IP Management Specialists' },
     category: 'AI Drafting',
+    topic: 'ai-drafting',
     readingTime: '10 min read',
     keywords: [
         'ai patent drafting',

@@ -97,6 +97,7 @@ export const post: BlogPost = {
     publishedAt: '2026-06-03',
     author: { name: 'Design Your Invention Team', role: 'IP Management Specialists' },
     category: 'Compliance',
+    topic: 'pharma-compliance',
     readingTime: '7 min read',
     keywords: [
         'Form 27 India',

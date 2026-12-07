@@ -95,6 +95,7 @@ export const post: BlogPost = {
     publishedAt: '2026-06-02',
     author: { name: 'Design Your Invention Team', role: 'IP Management Specialists' },
     category: 'Compliance',
+    topic: 'pharma-compliance',
     readingTime: '8 min read',
     keywords: [
         'Section 3(d) Indian Patents Act',

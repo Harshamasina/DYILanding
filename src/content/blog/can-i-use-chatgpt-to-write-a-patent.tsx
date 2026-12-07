@@ -109,7 +109,7 @@ function Content() {
                 frozen snapshot of the prior art you searched, scored for confidence by a separate
                 review model, and signed off through the same workflow used for filed documents. Start
                 upstream with a{' '}
-                <Link href="/patent-search/">free patent search</Link>, then bring the references you
+                <Link href="/patent-search/">prior art search</Link>, then bring the references you
                 find into the draft.
             </p>
         </>
@@ -125,6 +125,7 @@ export const post: BlogPost = {
     publishedAt: '2026-05-26',
     author: { name: 'Design Your Invention Team', role: 'IP Management Specialists' },
     category: 'AI Drafting',
+    topic: 'ai-drafting',
     readingTime: '8 min read',
     keywords: [
         'can i use chatgpt to write a patent',

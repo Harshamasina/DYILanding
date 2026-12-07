@@ -184,6 +184,7 @@ export const post: BlogPost = {
     publishedAt: '2026-08-08',
     author: { name: 'Design Your Invention Team', role: 'IP Management Specialists' },
     category: 'Patent Docketing',
+    topic: 'docketing',
     readingTime: '10 min read',
     keywords: [
         'dual docketing',

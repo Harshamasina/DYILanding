@@ -136,6 +136,7 @@ export const post: BlogPost = {
     publishedAt: '2026-02-25',
     author: { name: 'Design Your Invention Team', role: 'IP Management Specialists' },
     category: 'Portfolio Analytics',
+    topic: 'filing-portfolio',
     readingTime: '8 min read',
     keywords: [
         'patent portfolio analytics',

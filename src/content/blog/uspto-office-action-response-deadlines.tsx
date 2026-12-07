@@ -156,6 +156,7 @@ export const post: BlogPost = {
     publishedAt: '2026-08-19',
     author: { name: 'Design Your Invention Team', role: 'IP Management Specialists' },
     category: 'Patent Docketing',
+    topic: 'docketing',
     readingTime: '9 min read',
     keywords: [
         'office action response deadline',

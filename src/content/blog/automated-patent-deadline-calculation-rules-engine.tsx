@@ -194,6 +194,7 @@ export const post: BlogPost = {
     publishedAt: '2026-08-04',
     author: { name: 'Design Your Invention Team', role: 'IP Management Specialists' },
     category: 'Patent Docketing',
+    topic: 'docketing',
     readingTime: '11 min read',
     keywords: [
         'patent deadline calculation',

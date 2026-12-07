@@ -164,7 +164,8 @@ export const post: BlogPost = {
         'What the USPTO guidance on AI-based tools expects when AI helps draft an office action response, where AI-assisted responses go wrong, and a verification workflow for the signer.',
     publishedAt: '2026-10-10',
     author: { name: 'Design Your Invention Team', role: 'IP Management Specialists' },
-    category: 'AI Drafting',
+    category: 'Office Actions',
+    topic: 'office-actions',
     readingTime: '9 min read',
     keywords: [
         'AI office action response',

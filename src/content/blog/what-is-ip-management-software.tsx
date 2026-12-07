@@ -117,6 +117,7 @@ export const post: BlogPost = {
     publishedAt: '2026-03-10',
     author: { name: 'Design Your Invention Team', role: 'IP Management Specialists' },
     category: 'IP Management',
+    topic: 'filing-portfolio',
     readingTime: '10 min read',
     keywords: [
         'ip management software',

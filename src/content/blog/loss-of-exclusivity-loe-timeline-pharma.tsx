@@ -219,6 +219,7 @@ export const post: BlogPost = {
     publishedAt: '2026-07-14',
     author: { name: 'Design Your Invention Team', role: 'IP Management Specialists' },
     category: 'Portfolio Analytics',
+    topic: 'pharma-compliance',
     readingTime: '10 min read',
     keywords: [
         'loss of exclusivity',

@@ -14,10 +14,11 @@ const BLOG_HERO_TAGS = ['Insights', 'Best practices', 'Compliance'];
 export const metadata: Metadata = {
     title: `IP Management Blog - ${SITE_NAME}`,
     description:
-        'Insights on IP management, patent docketing, FDA 21 CFR Part 11 compliance, PCT filing management, and portfolio analytics for law firms and pharma companies.',
+        'Insights on IP management, patent docketing, prior art search, office actions, FDA 21 CFR Part 11 compliance and portfolio analytics for law firms and pharma companies.',
     keywords: [
         'IP management blog',
         'patent docketing insights',
+        'prior art search guides',
         'patent management articles',
         'FDA compliance blog',
         'intellectual property management',
@@ -66,8 +67,8 @@ export default function BlogPage() {
                                 className="mt-5 max-w-xl text-base text-text-secondary leading-relaxed sm:text-lg"
                                 style={{ fontFamily: 'var(--font-body)' }}
                             >
-                                Practical insights on patent docketing, FDA compliance, PCT filing
-                                management, and portfolio analytics for law firms and pharma IP teams.
+                                Practical insights on patent docketing, prior art search, office actions,
+                                FDA compliance and portfolio analytics for law firms and pharma IP teams.
                             </p>
                             <RuledList label="Topics" className="mt-8">
                                 {BLOG_HERO_TAGS.map((tag) => (

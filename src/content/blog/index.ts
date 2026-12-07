@@ -23,6 +23,9 @@ import { post as officeActionAnalysis } from './how-to-analyze-a-uspto-office-ac
 import { post as aiOfficeActionResponse } from './ai-office-action-response-uspto-guidance';
 import { post as claimAmendments } from './claim-amendments-37-cfr-1-121-guide';
 import { post as afterFinalOptions } from './after-final-rejection-options-uspto';
+import { post as booleanPatentSearch } from './boolean-patent-search-query-guide';
+import { post as fullTextPatentSearch } from './full-text-patent-search-description';
+import { post as nonPatentLiterature } from './non-patent-literature-prior-art-search';
 
 const allPosts: BlogPost[] = [
     whatIsIpManagement,
@@ -48,6 +51,9 @@ const allPosts: BlogPost[] = [
     aiOfficeActionResponse,
     claimAmendments,
     afterFinalOptions,
+    booleanPatentSearch,
+    fullTextPatentSearch,
+    nonPatentLiterature,
 ];
 
 /** All posts sorted by publishedAt descending (newest first) */

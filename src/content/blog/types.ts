@@ -1,3 +1,5 @@
+import type { BlogTopic } from './topics';
+
 export interface BlogPost {
     slug: string;
     title: string;
@@ -10,7 +12,10 @@ export interface BlogPost {
         name: string;
         role: string;
     };
+    /** Fine-grained label shown on the card and the article header. */
     category: string;
+    /** Broader group the blog index filters on. */
+    topic: BlogTopic;
     readingTime: string;
     keywords: string[];
     content: React.ComponentType;

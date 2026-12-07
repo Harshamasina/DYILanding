@@ -168,6 +168,7 @@ export const post: BlogPost = {
     publishedAt: '2026-04-12',
     author: { name: 'Design Your Invention Team', role: 'IP Management Specialists' },
     category: 'Data Migration',
+    topic: 'filing-portfolio',
     readingTime: '11 min read',
     keywords: [
         'patent data migration',

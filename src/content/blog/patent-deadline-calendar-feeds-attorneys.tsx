@@ -153,6 +153,7 @@ export const post: BlogPost = {
     publishedAt: '2026-07-08',
     author: { name: 'Design Your Invention Team', role: 'IP Management Specialists' },
     category: 'Patent Docketing',
+    topic: 'docketing',
     readingTime: '9 min read',
     keywords: [
         'patent deadline calendar feed',

@@ -47,7 +47,7 @@ function Content() {
             <h2>How to Run a Free Search Across 120M+ Patents</h2>
             <p>
                 Our{' '}
-                <Link href="/patent-search/">free patent search tool</Link>
+                <a href={SEARCH_APP_URL} target="_blank" rel="noopener noreferrer">free patent search tool</a>
                 {' '}runs on the Google Patents public dataset through BigQuery: more than 120 million
                 records from 100+ patent authorities across IPC classes, with no account required to
                 start. Coverage, full-text availability, and freshness vary by authority and by
@@ -70,7 +70,9 @@ function Content() {
                 Once you have a result set, tighten it by jurisdiction, filing date, and IPC or CPC
                 classification rather than piling on keywords that quietly drop relevant hits. Every
                 result carries its legal status, so you can tell a granted patent (which matters for
-                freedom-to-operate) from a pending or abandoned application at a glance.
+                freedom-to-operate) from a pending or abandoned application at a glance. Our guide to{' '}
+                <Link href="/blog/boolean-patent-search-query-guide/">Boolean patent search</Link>
+                {' '}covers building a query around concepts and synonyms.
             </p>
 
             <h3>3. For chemistry, search by the molecule</h3>
@@ -102,8 +104,9 @@ function Content() {
             <p>
                 A prior art search is most valuable when it feeds the next step. The references you
                 surface define the novelty bar your claims have to clear, so the draft should be
-                written against the art you found, not in a vacuum. That is exactly how our platform
-                connects the two: prior art saved during search flows into{' '}
+                written against the art you found, not in a vacuum. Inside our platform, the{' '}
+                <Link href="/patent-search/">prior art search</Link> connects the two: references
+                saved to a patent family flow into{' '}
                 <Link href="/ai-patent-drafting/">AI-assisted patent drafting</Link>, where the draft
                 is generated against a frozen, auditable snapshot of the exact references reviewed, so
                 you can always answer what art informed a given claim.
@@ -120,9 +123,10 @@ function Content() {
                 Before you brief an attorney or commit to a draft, run the search yourself. It costs
                 nothing, takes minutes, and often reshapes how you frame the invention. Open the{' '}
                 <a href={SEARCH_APP_URL} target="_blank" rel="noopener noreferrer">live patent search tool</a>
-                {' '}and start with a keyword, an assignee, or a chemical structure, or read more about
-                what it covers on the{' '}
-                <Link href="/patent-search/">patent search</Link> page.
+                {' '}and start with a keyword, an assignee, or a chemical structure. When you need more
+                than a quick lookup, the{' '}
+                <Link href="/patent-search/">prior art search inside the platform</Link> adds a
+                concept builder, full-text description search, papers and clinical trials.
             </p>
         </>
     );
@@ -137,6 +141,7 @@ export const post: BlogPost = {
     publishedAt: '2026-05-27',
     author: { name: 'Design Your Invention Team', role: 'IP Management Specialists' },
     category: 'Patent Search',
+    topic: 'patent-search',
     readingTime: '9 min read',
     keywords: [
         'free patent search',
