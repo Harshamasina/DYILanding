@@ -382,15 +382,16 @@ export function Header() {
                 createPortal(
                     <div
                         id="mobile-menu"
-                        className={`fixed inset-0 bg-white z-60 transition-all duration-300 xl:hidden ${
+                        className={`fixed inset-0 z-60 flex flex-col bg-white transition-all duration-300 xl:hidden ${
                             isMobileMenuOpen
                                 ? 'opacity-100 translate-y-0'
                                 : 'opacity-0 -translate-y-full pointer-events-none'
                         }`}
                         aria-hidden={!isMobileMenuOpen}
                     >
-                        {/* Top bar - brand mark + close button */}
-                        <div className="absolute top-0 left-0 right-0 flex items-center justify-between px-4 h-16">
+                        {/* Top bar - brand mark + close button. It stays in the flow
+                            so the links below can never scroll up underneath it. */}
+                        <div className="flex h-16 shrink-0 items-center justify-between border-b border-card-border px-4">
                             <BrandLogoLink
                                 ariaLabel={`${SITE_NAME} - Back to top`}
                                 onClick={() => setIsMobileMenuOpen(false)}
@@ -414,7 +415,9 @@ export function Header() {
                             </button>
                         </div>
 
-                        <div className="flex h-full flex-col items-center justify-center gap-8 px-6">
+                        {/* The links scroll on short screens and stay centred on tall ones. */}
+                        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+                        <div className="flex min-h-full flex-col items-center justify-center gap-7 px-6 py-8">
                             {/* Features group */}
                             <div className="flex flex-col items-center gap-4">
                                 <Link
@@ -487,6 +490,7 @@ export function Header() {
                                     Try Patent Search Free
                                 </Button>
                             </div>
+                        </div>
                         </div>
                     </div>,
                     document.body,
