@@ -186,20 +186,33 @@ const JURISDICTIONS: DraftingOffice[] = [
     },
 ];
 
-const COVERAGE_ROWS: { label: string; us: string; in: string; ep: string; pct: string }[] = [
+/* What a saved patent's record holds, for six major offices.
+   Claims: US from the search index (85.5% of US rows), EP from EPO; the index
+   has no claims for JP, KR or CN and EPO serves none, so those are pasted.
+   An Indian publication without its own claims takes them from a US member
+   of its family (pasted when there is none).
+   Descriptions: US from 2006 (search index), EP from EPO; EPO refuses JP, KR,
+   CN and IN. Full-text description search is US from 2006 only. */
+type CoverageValue = 'yes' | 'no' | 'From 2006' | 'Paste' | 'Family';
+
+const COVERAGE_OFFICES = ['US', 'EP', 'JP', 'KR', 'CN', 'IN'] as const;
+
+const COVERAGE_ROWS: { label: string; cells: readonly CoverageValue[] }[] = [
     {
         label: 'Bibliographic data (title, abstract, applicants, IPC/CPC, dates, family)',
-        us: 'yes',
-        in: 'yes',
-        ep: 'yes',
-        pct: 'yes',
+        cells: ['yes', 'yes', 'yes', 'yes', 'yes', 'yes'],
     },
     {
-        label: 'Full-text claims',
-        us: 'Paste',
-        in: 'Paste',
-        ep: 'EPO',
-        pct: 'EPO',
+        label: 'Claims text',
+        cells: ['yes', 'yes', 'Paste', 'Paste', 'Paste', 'Family'],
+    },
+    {
+        label: 'Description, read in place',
+        cells: ['From 2006', 'yes', 'no', 'no', 'no', 'no'],
+    },
+    {
+        label: 'Full-text description search',
+        cells: ['From 2006', 'no', 'no', 'no', 'no', 'no'],
     },
 ];
 
@@ -509,10 +522,10 @@ export default function AiPatentDraftingPage() {
                                 className="mt-4 max-w-[40rem] text-lg leading-relaxed text-text-secondary"
                                 style={{ fontFamily: 'var(--font-body)' }}
                             >
-                                Search runs through EPO Open Patent Services (OPS), returning
-                                bibliographic data and family links worldwide. The table below states
-                                full-text claims coverage per jurisdiction, including where claim text has
-                                to be pasted.
+                                Search covers 100+ patent authorities, scientific papers and clinical
+                                trials. What a saved patent brings into the draft depends on the office
+                                that published it. The table below states what the record holds at six
+                                major patent offices, including where claim text has to be pasted.
                             </p>
                         </div>
                     </FadeIn>
@@ -525,17 +538,10 @@ export default function AiPatentDraftingPage() {
                                 <div key={row.label} className="border-b border-card-border py-4">
                                     <dt className="text-sm font-semibold text-text-primary [font-family:var(--font-body)]">{row.label}</dt>
                                     <dd className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5">
-                                        {(
-                                            [
-                                                ['US', row.us],
-                                                ['IN', row.in],
-                                                ['EP', row.ep],
-                                                ['PCT', row.pct],
-                                            ] as const
-                                        ).map(([code, value]) => (
+                                        {COVERAGE_OFFICES.map((code, i) => (
                                             <span key={code} className="flex items-center gap-2">
                                                 <span className="w-9 text-xs font-semibold text-primary [font-family:var(--font-mono)]">{code}</span>
-                                                <CoverageCell value={value} />
+                                                <CoverageCell value={row.cells[i]} />
                                             </span>
                                         ))}
                                     </dd>
@@ -543,7 +549,7 @@ export default function AiPatentDraftingPage() {
                             ))}
                         </dl>
                         <div className="mt-10 hidden overflow-x-auto rounded-2xl border border-card-border bg-card-bg shadow-sm ring-1 ring-white/70 sm:block lg:mt-12">
-                            <table className="w-full min-w-125 border-collapse text-left">
+                            <table className="w-full min-w-150 border-collapse text-left">
                                 <thead>
                                     <tr className="border-b border-card-border bg-white/60">
                                         <th
@@ -552,7 +558,7 @@ export default function AiPatentDraftingPage() {
                                         >
                                             Data
                                         </th>
-                                        {['US', 'IN', 'EP', 'PCT'].map((c) => (
+                                        {COVERAGE_OFFICES.map((c) => (
                                             <th
                                                 key={c}
                                                 className="px-4 py-3.5 text-center text-xs font-semibold uppercase tracking-wide text-text-muted"
@@ -572,8 +578,8 @@ export default function AiPatentDraftingPage() {
                                             >
                                                 {row.label}
                                             </td>
-                                            {[row.us, row.in, row.ep, row.pct].map((cell, i) => (
-                                                <td key={i} className="px-4 py-4 text-center">
+                                            {row.cells.map((cell, i) => (
+                                                <td key={COVERAGE_OFFICES[i]} className="px-4 py-4 text-center">
                                                     <CoverageCell value={cell} />
                                                 </td>
                                             ))}
@@ -588,11 +594,29 @@ export default function AiPatentDraftingPage() {
                         <InlineList
                             label="Key"
                             items={[
-                                'Paste: you paste the claim text from the source (USPTO ODP or InPASS)',
-                                'via EPO: fetched automatically from EPO Open Patent Services',
+                                'From 2006: US publications from 2006 onward',
+                                'Paste: the attorney pastes the claim text from the source, and it is stored on the reference for the AI to use',
+                                'Family: claims from a US member of the same family when the Indian text is not available, pasted otherwise',
+                                'A dash: not available for this office',
                             ]}
                             className="mt-5"
                         />
+                    </FadeIn>
+
+                    <FadeIn delay={0.1}>
+                        <p className="mt-8 max-w-[40rem] text-sm leading-relaxed text-text-secondary [font-family:var(--font-body)]">
+                            Beyond patents, papers from OpenAlex (320M+ scholarly works) are saved to the
+                            family as non-patent prior art and reach the draft beside the patents. In
+                            drug-discovery workspaces, the same search covers 600,000+ clinical trials from
+                            ClinicalTrials.gov.{' '}
+                            <Link
+                                href={PATENT_SEARCH_PAGE_URL}
+                                className="inline-flex items-center gap-1 font-semibold text-primary transition-colors hover:text-primary-dark"
+                            >
+                                Explore prior art search
+                                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            </Link>
+                        </p>
                     </FadeIn>
 
                 </Container>
@@ -1050,7 +1074,7 @@ function RuleCard({ icon: Icon, title, children }: { icon: LucideIcon; title: st
     );
 }
 
-function CoverageCell({ value }: { value: string }) {
+function CoverageCell({ value }: { value: CoverageValue }) {
     if (value === 'yes') {
         return (
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-success/10 text-success transition-transform duration-200 group-hover:scale-105">
@@ -1058,11 +1082,17 @@ function CoverageCell({ value }: { value: string }) {
             </span>
         );
     }
+    if (value === 'no') {
+        return (
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-text-muted/60">
+                <Minus className="h-4 w-4" aria-label="Not available" />
+            </span>
+        );
+    }
     /* Plain text, no pill: darker shades so the words pass 4.5:1. */
-    const isEpo = value === 'EPO';
     return (
-        <span className={`text-xs font-semibold [font-family:var(--font-mono)] ${isEpo ? 'text-emerald-700' : 'text-compliance-ink'}`}>
-            {isEpo ? 'via EPO' : 'Paste'}
+        <span className={`text-xs font-semibold [font-family:var(--font-mono)] ${value === 'From 2006' ? 'text-emerald-700' : 'text-compliance-ink'}`}>
+            {value}
         </span>
     );
 }
