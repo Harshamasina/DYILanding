@@ -1536,7 +1536,7 @@ Without prior-art context, a model writes generic claims. With the relevant refe
 
 ### Prior Art Search
 
-Worldwide patent search via EPO Open Patent Services, covering 100+ jurisdictions through INPADOC, the EPO worldwide patent family database.
+Search patents seven ways across 100+ patent authorities, with scientific papers and, in drug-discovery workspaces, clinical trials on the same search screen.
 
 ### Prior Art Management
 
@@ -1886,39 +1886,26 @@ Prior Art and References
 
 ## Real Coverage, Stated Plainly
 
-Search runs through EPO Open Patent Services (OPS), returning bibliographic data and family links worldwide. The table below states full-text claims coverage per jurisdiction, including where claim text has to be pasted.
+Search covers 100+ patent authorities, scientific papers and clinical trials. What a saved patent brings into the draft depends on the office that published it. The table below states what the record holds at six major patent offices, including where claim text has to be pasted.
 
-Bibliographic data (title, abstract, applicants, IPC/CPC, dates, family)
-
-US IN EP PCT
-
-Full-text claims
-
-US Paste IN Paste EP via EPO PCT via EPO
-
-Data
-
-US
-
-IN
-
-EP
-
-PCT
-
-Bibliographic data (title, abstract, applicants, IPC/CPC, dates, family)
-
-Full-text claims
-
-Paste
-
-via EPO
+| Data | US | EP | JP | KR | CN | IN |
+|---|---|---|---|---|---|---|
+| Bibliographic data (title, abstract, applicants, IPC/CPC, dates, family) | Yes | Yes | Yes | Yes | Yes | Yes |
+| Claims text | Yes | Yes | Paste | Paste | Paste | Family |
+| Description, read in place | From 2006 | Yes | No | No | No | No |
+| Full-text description search | From 2006 | No | No | No | No | No |
 
 Key
 
-- Paste: you paste the claim text from the source (USPTO ODP or InPASS)
+- From 2006: US publications from 2006 onward
 
-- via EPO: fetched automatically from EPO Open Patent Services
+- Paste: the attorney pastes the claim text from the source, and it is stored on the reference for the AI to use
+
+- Family: claims from a US member of the same family when the Indian text is not available, pasted otherwise
+
+- A dash: not available for this office
+
+Beyond patents, papers from OpenAlex (320M+ scholarly works) are saved to the family as non-patent prior art and reach the draft beside the patents. In drug-discovery workspaces, the same search covers 600,000+ clinical trials from ClinicalTrials.gov. Explore prior art search
 
 Structured and versioned
 
@@ -2000,7 +1987,7 @@ Access control
 
 Every permission is enforced on the server, not only hidden in the interface. Generating a draft uses paid AI capacity, so it is a separate permission from editing, and admins decide who can trigger it.
 
-Search patents (EPO)
+Search prior art
 
 All roles
 
@@ -2042,7 +2029,7 @@ Paralegal
 
 Read-only
 
-Search patents (EPO)
+Search prior art
 
 Save / paste prior art
 
@@ -2104,9 +2091,9 @@ Which jurisdictions are supported?
 
 US, EP, IN, PCT (WO), JP, CN, GB, KR, CA, AU, and BR are the production set, each with jurisdiction-specific claim format, drafting rules, and mandatory section structure applied. A missing required section is flagged rather than silently omitted.
 
-How does prior art work for US and Indian patents without a claims API?
+Where does the claim text of a prior art reference come from?
 
-Bibliographic data is retrieved for all jurisdictions via EPO Open Patent Services (OPS). EP and PCT patents also return full-text claims directly from EPO. US and Indian patents have no reliable public claims API today, so a claims-retrieval helper guides the attorney to paste claim text from the source (USPTO ODP or InPASS). Pasted claims are stored on the reference and fed to the AI for novelty analysis.
+From the patent record. Claims for most US publications come with the record, and EP and WO claims are fetched from the European Patent Office. When an Indian publication's own claims are not available, the claims of a US member of the same family are used, and the reference records which publication they came from. For offices with no claim text in the record, such as JP, KR and CN, the attorney pastes the claims. Pasted claims are stored on the reference and used by the AI for novelty analysis.
 
 Is my data used to train the AI?
 
@@ -2815,7 +2802,7 @@ Eleven offices are in the production set: US (USPTO, 35 USC 101/112), EP (EPO, E
 
 How does prior art search work in the platform?
 
-The in-app prior art search covers 100+ patent authorities through the EPO global patent database (Open Patent Services), without leaving your patent family view. It is a separate data source from the free public search tool, so result sets can differ. Patents can be searched seven ways: title and abstract, title, abstract and claims, claims, inventor, applicant, publication number, and compound. The Builder writes Boolean queries as concepts, a claim or abstract can be pasted as the query, and full-text search reads the description of US publications from 2006. Scientific papers and, in drug-discovery workspaces, clinical trials sit on their own tabs of the same search. Patents and papers are saved directly to the family with a relevance score, creating an auditable prior art record.
+The in-app prior art search covers 100+ patent authorities without leaving your patent family view. It is a separate data source from the free public search tool, so result sets can differ. Patents can be searched seven ways: title and abstract, title, abstract and claims, claims, inventor, applicant, publication number, and compound. The Builder writes Boolean queries as concepts, a claim or abstract can be pasted as the query, and full-text search reads the description of US publications from 2006. Scientific papers and, in drug-discovery workspaces, clinical trials sit on their own tabs of the same search. Patents and papers are saved directly to the family with a relevance score, creating an auditable prior art record.
 
 How does office action analysis and response work?
 

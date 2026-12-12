@@ -97,7 +97,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     {
         question: 'How does prior art search work in the platform?',
         answer:
-            'The in-app prior art search covers 100+ patent authorities through the EPO global patent database (Open Patent Services), without leaving your patent family view. It is a separate data source from the free public search tool, so result sets can differ. Patents can be searched seven ways: title and abstract, title, abstract and claims, claims, inventor, applicant, publication number, and compound. The Builder writes Boolean queries as concepts, a claim or abstract can be pasted as the query, and full-text search reads the description of US publications from 2006. Scientific papers and, in drug-discovery workspaces, clinical trials sit on their own tabs of the same search. Patents and papers are saved directly to the family with a relevance score, creating an auditable prior art record.',
+            'The in-app prior art search covers 100+ patent authorities without leaving your patent family view. It is a separate data source from the free public search tool, so result sets can differ. Patents can be searched seven ways: title and abstract, title, abstract and claims, claims, inventor, applicant, publication number, and compound. The Builder writes Boolean queries as concepts, a claim or abstract can be pasted as the query, and full-text search reads the description of US publications from 2006. Scientific papers and, in drug-discovery workspaces, clinical trials sit on their own tabs of the same search. Patents and papers are saved directly to the family with a relevance score, creating an auditable prior art record.',
     },
     {
         question: 'How does office action analysis and response work?',

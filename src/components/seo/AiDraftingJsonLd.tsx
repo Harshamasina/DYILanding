@@ -21,7 +21,7 @@ const softwareApplicationSchema = {
     description:
         'Attorney-in-the-loop AI patent drafting. Turn invention details and saved prior art into a structured first draft for attorney review: claims, abstract, description, and novelty analysis, prepared for the drafting conventions of the target jurisdiction.',
     featureList: [
-        'Prior-art search across 100+ patent authorities via EPO Open Patent Services',
+        'Prior-art search across 100+ patent authorities, scientific papers and clinical trials',
         'Prior-art management: save, annotate, paste claim text, track relevance per family',
         'Jurisdiction-specific draft generation (US, EP, IN, PCT, JP, CN, GB, KR, CA, AU, BR): claims, abstract, description, novelty analysis',
         'Structured, versioned claim tree with per-unit, append-only revision history',

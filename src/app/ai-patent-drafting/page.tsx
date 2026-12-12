@@ -48,7 +48,7 @@ const REVIEW_MODEL = 'a separate, independent reviewer model';
 const CAPABILITIES: CardItem[] = [
     {
         title: 'Prior Art Search',
-        description: 'Worldwide patent search via EPO Open Patent Services, covering 100+ jurisdictions through INPADOC, the EPO worldwide patent family database.',
+        description: 'Search patents seven ways across 100+ patent authorities, with scientific papers and, in drug-discovery workspaces, clinical trials on the same search screen.',
     },
     {
         title: 'Prior Art Management',
@@ -301,7 +301,7 @@ interface RbacRow {
 }
 
 const RBAC_ROWS: RbacRow[] = [
-    { action: 'Search patents (EPO)', admin: true, attorney: true, paralegal: true, readOnly: true },
+    { action: 'Search prior art', admin: true, attorney: true, paralegal: true, readOnly: true },
     { action: 'Save / paste prior art', admin: true, attorney: true, paralegal: true, readOnly: false },
     { action: 'Fill invention details', admin: true, attorney: true, paralegal: true, readOnly: false },
     { action: 'Generate / refine AI draft', admin: true, attorney: true, paralegal: false, readOnly: false },
@@ -323,9 +323,9 @@ const PAGE_FAQ: FaqItem[] = [
             'US, EP, IN, PCT (WO), JP, CN, GB, KR, CA, AU, and BR are the production set, each with jurisdiction-specific claim format, drafting rules, and mandatory section structure applied. A missing required section is flagged rather than silently omitted.',
     },
     {
-        question: 'How does prior art work for US and Indian patents without a claims API?',
+        question: 'Where does the claim text of a prior art reference come from?',
         answer:
-            'Bibliographic data is retrieved for all jurisdictions via EPO Open Patent Services (OPS). EP and PCT patents also return full-text claims directly from EPO. US and Indian patents have no reliable public claims API today, so a claims-retrieval helper guides the attorney to paste claim text from the source (USPTO ODP or InPASS). Pasted claims are stored on the reference and fed to the AI for novelty analysis.',
+            "From the patent record. Claims for most US publications come with the record, and EP and WO claims are fetched from the European Patent Office. When an Indian publication's own claims are not available, the claims of a US member of the same family are used, and the reference records which publication they came from. For offices with no claim text in the record, such as JP, KR and CN, the attorney pastes the claims. Pasted claims are stored on the reference and used by the AI for novelty analysis.",
     },
     {
         question: 'Is my data used to train the AI?',
