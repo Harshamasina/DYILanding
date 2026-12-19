@@ -26,6 +26,9 @@ import { post as afterFinalOptions } from './after-final-rejection-options-uspto
 import { post as booleanPatentSearch } from './boolean-patent-search-query-guide';
 import { post as fullTextPatentSearch } from './full-text-patent-search-description';
 import { post as nonPatentLiterature } from './non-patent-literature-prior-art-search';
+import { post as spreadsheetDateFormats } from './patent-spreadsheet-date-formats-migration';
+import { post as docketHistoryImport } from './import-office-action-annuity-history-docketing';
+import { post as migrationChecklist } from './docketing-migration-first-14-days-checklist';
 
 const allPosts: BlogPost[] = [
     whatIsIpManagement,
@@ -54,6 +57,9 @@ const allPosts: BlogPost[] = [
     booleanPatentSearch,
     fullTextPatentSearch,
     nonPatentLiterature,
+    spreadsheetDateFormats,
+    docketHistoryImport,
+    migrationChecklist,
 ];
 
 /** All posts sorted by publishedAt descending (newest first) */

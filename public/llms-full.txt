@@ -139,17 +139,19 @@ Book a Product Demo
 
 Portfolio Import
 
-## Migrate your entire portfolio in hours, not months
+## Migrate your patent portfolio, checked row by row
 
-Upload your existing spreadsheet, preview exactly what will change, and confirm with one click. Validate every row before anything reaches your records, with no manual re-keying or reformatting.
+Upload the spreadsheet you already keep. DYI reads your own columns, shows you every row and what it will become, and writes nothing until you confirm. No re-keying, and no reformatting to fit a template. Or paste your USPTO numbers and build each case from its USPTO record.
 
-- Upload Drop your file Download our template or use your spreadsheet Supports XLSX and CSV formats Import up to 5,000 filings per file
+- 3.1 Upload and map: Your columns, your format. Filings, office actions and annuity fees, from XLSX or CSV, up to 5,000 rows per file. Your own column names matched to ours, and the mapping saved for next time. Dates read the way your file writes them: 31/01/2026 can only be day first.
 
-- Preview See what changes Validate every row before import See new families, provisionals, PCTs, and national entries Flag duplicates and errors automatically
+- 3.2 Review: See every row before anything is written. New families, provisionals, PCT filings and national cases counted first. Records already in your docket are skipped, never copied. Anything unclear, such as a date order or a status word we do not know, asked once.
 
-- Confirm One click. Done. Create records in one atomic transaction Log every import in the audit trail Roll back safely if validation fails
+- 3.3 Confirm and track: A full record of what happened. Deadline emails held for up to 14 days while you check the result. Rows with a problem returned to you in a file to fix. A reason for change on every case whose status moves, and an account of the import in the audit trail.
 
-Ready to migrate your patent portfolio? Book a Demo
+- 3.4 Bulk USPTO import: Or start from your USPTO numbers. Paste up to 500 US application or patent numbers. See what each number will do before anything runs. Each case built from its USPTO record, with office actions added from the record afterwards.
+
+Moving from another docketing system? Send us an export from the system you use today. We help you map its columns, you review every row, and nothing is written until you confirm. Plan your migration
 
 Prior Art Search
 
@@ -910,7 +912,7 @@ Supported deadlines are computed automatically from the case records rather than
 
 How hard is it to migrate our existing docket from spreadsheets or another tool?
 
-Most teams start with a bulk CSV import. You upload your existing portfolio and the system validates every row before anything touches the database, then creates families with their PRV, PCT, and NPE child records and key dates in a single atomic transaction with a full audit trail. Supported dependent deadlines appear automatically when the required source dates are imported.
+Most teams start with the portfolio import. You upload your existing spreadsheet, map its columns, and review every row before anything is written. The import then creates families with their PRV, PCT, and NPE records and key dates, and records the import in the audit trail. Supported dependent deadlines appear automatically when the required source dates are imported.
 
 If we ever leave, can we take our data with us?
 
@@ -2705,7 +2707,7 @@ Yes, for USPTO office actions. The platform maps each rejection to the affected 
 
 How do we move an existing portfolio over from our current tools?
 
-With the portfolio import tool. Download the template or use your own spreadsheet, in XLSX or CSV, with up to 5,000 filings per file. Every row is validated before import, and the preview shows the new families, provisionals, PCTs, and national entries, with duplicates and errors flagged automatically. Records are created in one atomic transaction, every import is logged in the audit trail, and the import rolls back safely if validation fails.
+With the portfolio import. Upload your own spreadsheet, in XLSX or CSV, with up to 5,000 rows per file, and map your column names once. Every row is checked and shown before anything is written: the new families, provisionals, PCT filings and national cases, with records already in your docket skipped and rows with a problem returned to you in a file. Office actions and annuity fees import the same way, and every import is recorded in the audit trail with an account of what each row became.
 
 ## See the Whole Stack in One Platform
 
@@ -2782,7 +2784,7 @@ The platform uses Auth0 for authentication with support for SSO, SAML, and multi
 
 Can I import my existing patent portfolio from spreadsheets?
 
-Yes. You can upload your existing Excel or CSV file and the system validates every row before anything touches the database. You get a color-coded preview showing which families will be created, which filings will be merged, and which will be skipped. One click to confirm, and all records are created in a single atomic transaction with full audit trail. Up to 5,000 filings per import.
+Yes. Upload your existing Excel or CSV file and map its columns to ours. Every row is checked before anything is written, and the review shows which families and filings will be created, which records are already in your docket and will be skipped, and which rows need a fix. Confirm, and the import writes the records and records every import in the audit trail. Up to 5,000 rows per import.
 
 What integrations are available?
 
@@ -4731,11 +4733,230 @@ Do not switch off the old system the day after migration. Run the new system in 
 
 - Migrating documents separately - importing case data without linking documents creates orphaned files that are nearly impossible to reconcile later.
 
-- No rollback plan - having no way to revert if migration fails halfway. Every import should be reversible until validation completes.
+- No recovery plan - having no record of what each import wrote. Keep an account of every row and what it became, so a bad run can be found and corrected record by record.
 
 ## Getting Started
 
-Design Your Invention provides a structured CSV import workflow with field mapping, validation, two-pass family linking, and a full audit trail of every imported row. The import system enforces the target schema and surfaces validation errors before any data is committed - so a malformed date or missing priority date never makes it into the live portfolio. See our platform features for the full data import workflow, and review docketing best practices to understand how clean migration enables better long-term docketing hygiene.
+Design Your Invention provides a structured import workflow for XLSX and CSV files: your own column names mapped to its fields, families grouped by your own family reference, and a review of every row before anything is written, so a malformed date or a missing country is returned to you instead of reaching the live portfolio. Every import is recorded in the audit trail, with an account of what each row became. See the portfolio import for the full workflow, read our guides to date formats in patent spreadsheets and the first 14 days after a migration, and review docketing best practices to understand how clean migration enables better long-term docketing hygiene.
+
+Back to all articles
+
+## DD/MM or MM/DD? How Date Formats in Patent Spreadsheets Move Your Deadlines
+[Skip to content](https://designyourinvention.com/blog/patent-spreadsheet-date-formats-migration/#main-content)
+
+Home Blog DD/MM or MM/DD? How Date Formats in Patent Spreadsheets Move Your Deadlines
+
+Data Migration
+
+# DD/MM or MM/DD? How Date Formats in Patent Spreadsheets Move Your Deadlines
+
+Design Your Invention TeamDecember 19, 2026 8 min read
+
+Open almost any patent docket spreadsheet that has been passed between offices for a few years and you will find a cell that reads 03/04/2025. To a docketing clerk in London it is 3 April. To one in Boston it is 4 March. Nothing in the cell says which, and the spreadsheet never complained, because to a spreadsheet both readings are perfectly valid dates.
+
+That ambiguity is harmless while the date sits in a column people read by eye. It stops being harmless the moment the file is imported into a docketing system that computes deadlines from it. A filing date read a month off moves every date derived from it: the 12-month priority deadline, the 30- or 31-month national phase entry, the annuity schedule. This guide explains where ambiguous dates come from, why they are the most common silent error in a patent data migration, and a method for reading them that never guesses.
+
+## Why a Wrong Date Is Worse Than a Missing One
+
+A missing date fails loudly. The import rejects the row, someone looks at it, and it gets fixed. A misread date fails silently. The row imports cleanly, the case looks complete, and the deadline it produces is wrong by weeks or months.
+
+Consider a provisional filed on 4 March 2025 but read as 3 April 2025. The conversion and PCT deadline, 12 months from the provisional, now shows as 3 April 2026 instead of 4 March 2026. The docket shows a comfortable month of headroom that does not exist. Every date computed downstream inherits the same error, and because the record looks complete, no one has a reason to check it. Our guide to automated deadline calculation shows how far a single trigger date travels through a rules engine.
+
+## Where Ambiguous Dates Come From
+
+Patent dockets are unusually exposed to this problem, because the work is international by nature and the files move between people with different defaults.
+
+- Regional spreadsheet settings. Excel and Google Sheets display and parse dates according to the computer's locale. The same file opened in the US and in India shows the same stored value differently, and a date typed by hand is stored according to whoever typed it.
+
+- Exports from older systems. Legacy docketing tools often export dates as text in whatever format the server was configured with years ago.
+
+- Foreign associate reports. Status reports from agents in Europe and Asia usually write dates day first, and they are often pasted straight into a US firm's master sheet.
+
+- Copy and paste between workbooks. Pasting values from one workbook into another can turn real dates into text, or text into dates, depending on the settings of the receiving workbook.
+
+- Excel serial numbers. A date that reaches a CSV as 45720 is a count of days, not a date. Read naively, it becomes nonsense.
+
+## Which Dates Can Be Read Safely
+
+Not every format is ambiguous. Before you decide anything about a file, sort its date formats into the ones that read themselves and the ones that do not.
+
+- Year first (2025-03-04, 2025/03/04). Unambiguous. ISO 8601 is the format to ask for whenever you can choose.
+
+- Month names (4 Mar 2025, March 4, 2025). Unambiguous, as long as the month names are in a language the importer understands.
+
+- Dotted dates (04.03.2025). In practice these come from European systems and are read day first.
+
+- A numeric date with a day above 12 (25/03/2025). Settled by itself: there is no 25th month.
+
+- A numeric date with both parts 12 or under (03/04/2025). Genuinely ambiguous. This is the case that needs a rule.
+
+- Two-digit years (03/04/25) and bare numbers (45720). Never safe to guess. Is 25 the year 2025 or 1925? Is 45720 an Excel serial from Windows or from a Mac workbook? These should be sent back to the source, not interpreted.
+
+## The Evidence Method: Let the File Tell You Its Order
+
+The good news is that an ambiguous date rarely sits alone. A docket file of a few hundred rows almost always contains dates that settle the question. If a column holds 31/01/2026 anywhere, that column is written day first, because there is no 31st month. One date that can only be read one way is evidence for every ambiguous date written the same way.
+
+The method works in four steps:
+
+- Count, column by column. For every date column, count the dates that can only be day first, the dates that can only be month first, and the dates that could be either.
+
+- Check that the columns agree. If filing dates, priority dates and grant dates all point the same way, the whole file has one order. If one column says day first and another says month first, the file was assembled from two sources and needs a person to look at it.
+
+- Apply one order to the file. Read every numeric date in the file in the order the evidence supports, and record that decision with the evidence behind it, so anyone can see later why 03/04/2025 became 3 April.
+
+- Ask when there is no evidence. If every date in the file reads both ways, no rule can decide. That is a question for the person who knows where the file came from, and it should be asked once, before anything is written.
+
+The rule that matters most is the last one: never guess. A wrong guess costs far more than a question, and the question only has to be answered once per file.
+
+## A Pre-Import Checklist for Dates
+
+- Find out which office and which system produced the file, and what their date default is.
+
+- Prefer an export with ISO dates (YYYY-MM-DD) if the source system offers one.
+
+- Look for any date column with a value above 12 in the first position. That settles the order.
+
+- Check whether different columns came from different sources, such as a pasted foreign associate report.
+
+- Search for two-digit years and bare numbers, and fix them at the source.
+
+- After import, compare the next ten upcoming deadlines with the old docket before you rely on the new one.
+
+## How Design Your Invention Reads Dates
+
+The portfolio import in Design Your Invention follows this method. It reads year-first dates, month names and dotted dates on their own, and it never guesses a two-digit year, a bare number or an ambiguous date with no order behind it. When you map your columns, it suggests a date order from the dates in your file that can only be read one way and shows that evidence beside the choice. If the columns disagree, or nothing in the file settles the order, you choose. Nothing is written until you have reviewed every row, and the order used is kept in the account of the import.
+
+For the rest of the migration, from inventory to the parallel run, see our CSV import guide for IP teams, and for what to verify once the data is in, our first 14 days checklist.
+
+Back to all articles
+
+## Bringing Office Action and Annuity History Into a New Docket Without False Alarms
+[Skip to content](https://designyourinvention.com/blog/import-office-action-annuity-history-docketing/#main-content)
+
+Home Blog Bringing Office Action and Annuity History Into a New Docket Without False Alarms
+
+Data Migration
+
+# Bringing Office Action and Annuity History Into a New Docket Without False Alarms
+
+Design Your Invention TeamDecember 19, 2026 9 min read
+
+Moving filings into a new docketing system is the easy half of a migration. The cases have numbers, dates and jurisdictions, and once they are in, they sit quietly. History is different. Office actions and annuity fees carry deadlines, statuses and owners, and the moment they land in a system that sends reminders, they start talking.
+
+Done carelessly, the first morning after a history import looks like this: every attorney receives a digest of dozens of "overdue" items that were handled years ago, cases that were allowed show as waiting on a response, and annuities that were paid appear unpaid. Trust in the new docket is lost before anyone has used it. This guide covers the decisions that prevent that, and the order to make them in.
+
+## Filings First, History Second
+
+Office actions and fees belong to cases, so the cases have to exist first. Import and check your families and filings, as described in our CSV import guide, before you bring any history across. A history row that points at a case the new system does not hold should be blocked and reported, never used to create a half-empty case on the fly.
+
+## Decision 1: Which Office Actions Are Still Open?
+
+Every office action in your history is either still open, meaning a response is due, or finished, meaning it was answered, withdrawn or superseded. The distinction matters more than any other field, because an open action produces a live deadline and a finished one is a record of what happened.
+
+- Mark the status explicitly in the source. A spreadsheet that only has a "response filed" date column for some rows leaves the importer to guess. Add a status column with a small set of values before you export.
+
+- Expect the system to ask about words it does not know. Firms write "Examiner letter", "OA1" or "Non-final" for the same thing. A good importer asks once what each word means, applies the answer to every row that uses it, and lets you keep a word as written without computing a deadline from it.
+
+- Watch for actions the system already has. If the new system syncs with the USPTO, it may already have added an office action that your spreadsheet also lists. The import should recognise the match and skip the row instead of creating a duplicate with a second deadline.
+
+## Decision 2: What Should Happen to Past-Due Items?
+
+Some open actions and unpaid fees in your file will have due dates that have already passed. Some of those are genuinely late and need attention today. Most are data that was never closed out in the old system. The import should not decide this for you. It should stop and ask, for the whole file at once, whether to bring those rows in as open and past due, so they show up for someone to review, or to leave them out and deal with them separately.
+
+Whichever you choose, export the list of past-due rows before you import, and give it to the docketing team as a work list. A past-due item that disappears without anyone deciding about it is exactly the kind of gap a migration is supposed to close.
+
+## Decision 3: Who Owns Each Open Item?
+
+History files usually carry an assignee: the attorney or paralegal responsible for the response. Some of those people have left the firm, and some are listed by an email address the new system does not know. An open action assigned to nobody is safer than one assigned to an address that will never read it. Decide for each unknown assignee whether to import the item unassigned or leave it out, and reassign the unassigned items in the first week.
+
+## Decision 4: Should Deadline Emails Go Out Yet?
+
+This is the decision most migrations forget. A docketing system that sends daily digests and stale-deadline alerts will treat every imported deadline as new and real from the moment it is written. That is correct for the long run and wrong for the first few days, while the team is still checking the result.
+
+The answer is a notification hold: for a set period after the import, deadlines created by that import stay visible in every screen of the system but are left out of the emails it pushes. The team checks the imported deadlines against the old docket, fixes what is wrong, and then releases the hold. Releasing early should always be possible, and the hold should end on its own if nobody remembers to release it.
+
+## Decision 5: Which Case Statuses Will Change?
+
+Bringing in an open office action is not only a new record. It usually changes the status of its case, from filed or under examination to office action pending. In a regulated environment, a case status is a critical field, and changing it without a reason breaks the audit trail. Before you confirm a history import, you should be told how many cases will change status, and you should be able to record why. Each changed case should then show the change, the import that caused it and the reason in its own audit history. See our 21 CFR Part 11 guide for why that matters.
+
+## Annuity Fees: Years, Not Rows
+
+Annuity and maintenance fee history has its own trap. Fees are tracked by year, and the same year often appears in more than one source: once in the fee tracker, once in an agent's invoice log. A case can only hold one fee for a given year. When the new system already has that year from another source, the row should be refused with a clear reason, not recorded a second time. Bring paid years across as history so the schedule is complete, and check the next unpaid year for every case against your fee provider. Our guide to annuity and maintenance fee deadlines covers what each office expects.
+
+## How Design Your Invention Handles History
+
+The portfolio import in Design Your Invention brings office actions and annuity fees in as their own record types, after your filings. Rows for cases the workspace does not hold are blocked and listed. Unfamiliar action type and status words are asked once for every row. Past-due items and unknown assignees are questions you answer for the whole file. Before you confirm, the review says how many cases will change status, and an office actions import that changes any status asks for a reason for change. At confirm you can hold deadline emails for 14 days while you check the result, and release them sooner from the import's page.
+
+Once the history is in, use our first 14 days checklist to verify it before you release the hold.
+
+Back to all articles
+
+## The First 14 Days After a Docketing Migration: A Verification Checklist
+[Skip to content](https://designyourinvention.com/blog/docketing-migration-first-14-days-checklist/#main-content)
+
+Home Blog The First 14 Days After a Docketing Migration: A Verification Checklist
+
+Data Migration
+
+# The First 14 Days After a Docketing Migration: A Verification Checklist
+
+Design Your Invention TeamDecember 19, 2026 8 min read
+
+The import finished. The counts look right. It is tempting to call the migration done and switch off the old docket. Resist it. The two weeks after a docketing migration are when problems are cheapest to find: the old system is still there to compare against, the people who prepared the file still remember its quirks, and no deadline has been missed yet because of the move.
+
+This checklist turns those two weeks into a routine. It assumes you have planned and run the import itself, covered in our CSV import guide for IP teams, and it works whether you moved a few hundred filings or several thousand.
+
+## Day 1: Reconcile the Counts
+
+Start with arithmetic, because it is fast and it catches the largest errors.
+
+- Rows read equals rows written, plus rows skipped, plus rows not imported. If the three do not add up to the size of your file, stop and find out why before you check anything else.
+
+- Compare totals with the source. Count families, provisionals, PCT filings and national cases in the old system and in the new one. A national case count that is short by exactly one jurisdiction usually means a country code was not recognised.
+
+- Read the skipped rows. A row skipped because the record already exists is fine. Make sure every one of them really was already there.
+
+## Day 1: Work the Rows That Did Not Import
+
+Every migration leaves some rows behind: a missing country, an impossible date such as 31 February, an application number in the wrong column. Get the list of rows that were not imported, with the reason for each, and give it to one named person to resolve. Fix the source, then import those rows again. A well-built importer recognises the records already written and skips them, so re-running a corrected file is safe.
+
+## Days 2 to 5: Check the Deadlines Before Anyone Relies on Them
+
+Deadlines are why the docket exists, so they get the most attention.
+
+- Compare the next 90 days, line by line. Export upcoming deadlines from the old docket and the new one and compare them. Every difference is either an error in the import, an error in the old docket, or a rule the new system applies differently. All three are worth knowing. Our article on shadow docket audits explains how to read those differences.
+
+- Check the anchors. For a sample of cases in each jurisdiction, check the filing and priority dates against the patent office record. A date read in the wrong order, 3 April instead of 4 March, moves every deadline after it. See our guide to date formats in patent spreadsheets.
+
+- Look at past-due items on purpose. Anything imported as open and past due needs a decision from a person this week: finish it, close it, or correct the date.
+
+- Keep reminder emails quiet while you check. If your system lets you hold deadline emails for the imported records, keep the hold on until this step is done, then release it deliberately.
+
+## Days 2 to 5: Walk the Families
+
+Family structure is where spreadsheets are weakest. Open the family view for your largest and most complex families and check that each provisional, PCT filing and national phase entry sits in the right family, in the right order. Then sort families by size and look at the extremes. A family with one filing that should have five, or with twenty that should have four, points to a family reference written two different ways in the source.
+
+## Week 1: Check Owners, Statuses and Fees
+
+- Assignees. Reassign any open items that came in unassigned because their owner was not a member of the new workspace.
+
+- Statuses. Spot-check cases whose status changed during the import, for example to office action pending, and confirm the reason recorded with each change.
+
+- Annuities. For every case with a fee due in the next six months, check the next unpaid year against your annuity provider. Our guide to annuity and maintenance fee deadlines lists what each office expects.
+
+## Week 2: Run Both Dockets, Then Switch
+
+For the second week, enter new matters and new deadlines in both systems and compare the weekly deadline lists. When a full week passes with no unexplained difference, you have evidence, not hope, that the new docket is right. Then make the switch formal: set a date, tell the team which system is authoritative from that date, and set the old one to read only.
+
+## Keep the Evidence
+
+A migration is a change to records that clients and regulators may ask about years later. Before you close the project, keep a copy of the source files, the account of each import (what every row became, the mapping and answers used, and who confirmed it), the list of rows that were not imported and how each was resolved, and the deadline comparison from days 2 to 5. For teams working under 21 CFR Part 11, our Part 11 guide explains why that record matters.
+
+## How Design Your Invention Supports the First 14 Days
+
+The portfolio import in Design Your Invention is built for this routine. Each import's result page counts what was written, skipped and not imported, and links each count to the list of records that import created. The rows that were not imported download as a file with a reason on every row, and the account of the import downloads as a workbook with every row, the mapping and answers used, and who confirmed it. Deadline emails for imported records can be held for 14 days while you check, and every import is recorded in the audit trail.
+
+Bringing office actions and annuity fees across as well? Read bringing docket history in without false alarms first.
 
 Back to all articles
 

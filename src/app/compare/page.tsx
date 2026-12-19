@@ -143,7 +143,7 @@ const PAGE_FAQ: FaqItem[] = [
     {
         question: 'How do we move an existing portfolio over from our current tools?',
         answer:
-            'With the portfolio import tool. Download the template or use your own spreadsheet, in XLSX or CSV, with up to 5,000 filings per file. Every row is validated before import, and the preview shows the new families, provisionals, PCTs, and national entries, with duplicates and errors flagged automatically. Records are created in one atomic transaction, every import is logged in the audit trail, and the import rolls back safely if validation fails.',
+            'With the portfolio import. Upload your own spreadsheet, in XLSX or CSV, with up to 5,000 rows per file, and map your column names once. Every row is checked and shown before anything is written: the new families, provisionals, PCT filings and national cases, with records already in your docket skipped and rows with a problem returned to you in a file. Office actions and annuity fees import the same way, and every import is recorded in the audit trail with an account of what each row became.',
     },
 ];
 

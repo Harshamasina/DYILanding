@@ -142,16 +142,21 @@ function Content() {
                 <li><strong>Skipping the pilot</strong> - importing the full portfolio in one shot to save time. The cleanup time after a bad full import always exceeds the pilot time would have cost.</li>
                 <li><strong>Trusting source data</strong> - assuming spreadsheet data is accurate because it has been used for years. Years of manual edits accumulate errors.</li>
                 <li><strong>Migrating documents separately</strong> - importing case data without linking documents creates orphaned files that are nearly impossible to reconcile later.</li>
-                <li><strong>No rollback plan</strong> - having no way to revert if migration fails halfway. Every import should be reversible until validation completes.</li>
+                <li><strong>No recovery plan</strong> - having no record of what each import wrote. Keep an account of every row and what it became, so a bad run can be found and corrected record by record.</li>
             </ul>
 
             <h2>Getting Started</h2>
             <p>
-                Design Your Invention provides a structured CSV import workflow with field mapping, validation,
-                two-pass family linking, and a full audit trail of every imported row. The import system enforces the
-                target schema and surfaces validation errors before any data is committed - so a malformed date or
-                missing priority date never makes it into the live portfolio. See our{' '}
-                <Link href="/#features">platform features</Link> for the full data import workflow, and review{' '}
+                Design Your Invention provides a structured import workflow for XLSX and CSV files: your own
+                column names mapped to its fields, families grouped by your own family reference, and a review of
+                every row before anything is written, so a malformed date or a missing country is returned to you
+                instead of reaching the live portfolio. Every import is recorded in the audit trail, with an account
+                of what each row became. See the{' '}
+                <Link href="/#import">portfolio import</Link> for the full workflow, read our guides to{' '}
+                <Link href="/blog/patent-spreadsheet-date-formats-migration/">date formats in patent spreadsheets</Link>{' '}
+                and the{' '}
+                <Link href="/blog/docketing-migration-first-14-days-checklist/">first 14 days after a migration</Link>,
+                and review{' '}
                 <Link href="/blog/patent-docketing-best-practices/">docketing best practices</Link> to understand how
                 clean migration enables better long-term docketing hygiene.
             </p>
@@ -166,6 +171,7 @@ export const post: BlogPost = {
     description:
         'A step-by-step guide to migrating patent portfolio data from spreadsheets and legacy docketing systems via CSV import. Covers field mapping, data cleaning, family relationships, and validation.',
     publishedAt: '2026-04-12',
+    updatedAt: '2026-12-19',
     author: { name: 'Design Your Invention Team', role: 'IP Management Specialists' },
     category: 'Data Migration',
     topic: 'filing-portfolio',

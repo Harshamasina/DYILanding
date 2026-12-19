@@ -1,43 +1,9 @@
 import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { FadeIn } from '@/components/motion/FadeIn';
-import { ImportConnectors } from '@/components/ui/ImportConnectors';
 import { BookDemoButton } from '@/components/ui/BookDemoModal';
 import { SectionMark } from '@/components/ui/SectionMark';
-import { SubsectionNumber } from '@/components/ui/SubsectionNumber';
-
-const STEPS = [
-    {
-        number: '01',
-        title: 'Upload',
-        subtitle: 'Drop your file',
-        details: [
-            'Download our template or use your spreadsheet',
-            'Supports XLSX and CSV formats',
-            'Import up to 5,000 filings per file',
-        ],
-    },
-    {
-        number: '02',
-        title: 'Preview',
-        subtitle: 'See what changes',
-        details: [
-            'Validate every row before import',
-            'See new families, provisionals, PCTs, and national entries',
-            'Flag duplicates and errors automatically',
-        ],
-    },
-    {
-        number: '03',
-        title: 'Confirm',
-        subtitle: 'One click. Done.',
-        details: [
-            'Create records in one atomic transaction',
-            'Log every import in the audit trail',
-            'Roll back safely if validation fails',
-        ],
-    },
-];
+import { ImportScreens } from '@/components/ui/ImportScreens';
 
 export function ImportSection() {
     return (
@@ -57,65 +23,45 @@ export function ImportSection() {
                             className="text-3xl font-bold tracking-tight text-text-primary sm:text-4xl lg:text-5xl"
                             style={{ fontFamily: 'var(--font-display)' }}
                         >
-                            Migrate your entire portfolio in{' '}
-                            <span className="accent-amend">hours, not months</span>
+                            Migrate your patent portfolio,{' '}
+                            <span className="accent-amend">checked row by row</span>
                         </h2>
                         <p
                             className="mt-4 max-w-[40rem] text-lg text-text-secondary leading-relaxed"
                             style={{ fontFamily: 'var(--font-body)' }}
                         >
-                            Upload your existing spreadsheet, preview exactly what will change,
-                            and confirm with one click. Validate every row before anything
-                            reaches your records, with no manual re-keying or reformatting.
+                            Upload the spreadsheet you already keep. DYI reads your own columns,
+                            shows you every row and what it will become, and writes nothing until
+                            you confirm. No re-keying, and no reformatting to fit a template. Or paste
+                            your USPTO numbers and build each case from its USPTO record.
                         </p>
                     </div>
                 </FadeIn>
 
-                {/* The three steps on one ruled line, numbered 3.1 to 3.3 under
-                    the section mark. Vertical on phones. */}
-                <ol className="relative grid gap-10 lg:grid-cols-3 lg:gap-0">
-                    <ImportConnectors />
+                {/* The three steps as tabs beside the app screen for each step.
+                    The screen changes only when the visitor chooses a step. */}
+                <FadeIn treeNode="tree-import" delay={0.1}>
+                    <ImportScreens />
+                </FadeIn>
 
-                    {STEPS.map((step, i) => (
-                        <li key={step.number} className="relative pl-9 lg:pt-10 lg:pr-10 lg:pl-0">
-                            <span
-                                aria-hidden="true"
-                                className="absolute top-1.5 left-0 h-2.5 w-2.5 rotate-45 border border-primary bg-page-bg lg:top-0 lg:-translate-y-1/2"
-                            />
-                            <FadeIn treeNode="tree-import" delay={i * 0.15}>
-                                <div className="flex items-baseline gap-3">
-                                    <SubsectionNumber />
-                                    <h3 className="text-xl font-bold text-text-primary sm:text-2xl [font-family:var(--font-display)]">
-                                        {step.title}
-                                    </h3>
-                                </div>
-                                <p className="mt-2 text-sm italic text-text-secondary [font-family:var(--font-body)]">
-                                    {step.subtitle}
-                                </p>
-                                <ul className="mt-5 flex flex-col gap-2">
-                                    {step.details.map((detail) => (
-                                        <li
-                                            key={detail}
-                                            className="text-[13px] leading-relaxed text-text-secondary [font-family:var(--font-body)]"
-                                        >
-                                            {detail}
-                                        </li>
-                                    ))}
-                                </ul>
-                            </FadeIn>
-                        </li>
-                    ))}
-                </ol>
-
-                {/* Mid-page call to action after the import flow: one line and a link. */}
+                {/* The migration offer: what an IP team asks first when it
+                    thinks about switching docketing systems. */}
                 <FadeIn treeNode="tree-import" delay={0.15}>
-                    <p className="mt-12 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-lg text-text-primary lg:mt-16 [font-family:var(--font-display)]">
-                        <span>Ready to migrate your patent portfolio?</span>
-                        <BookDemoButton topic="portfolio import" variant="link" size="md" className="-my-2.5 py-2.5!">
-                            Book a Demo
+                    <div className="mt-14 grid gap-6 rounded-2xl border border-card-border bg-page-bg-alt px-6 py-7 sm:px-8 lg:mt-20 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-10">
+                        <div className="max-w-[44rem]">
+                            <p className="text-xl font-bold text-text-primary sm:text-2xl [font-family:var(--font-display)]">
+                                Moving from another docketing system?
+                            </p>
+                            <p className="mt-2 text-base leading-relaxed text-text-secondary [font-family:var(--font-body)]">
+                                Send us an export from the system you use today. We help you map its
+                                columns, you review every row, and nothing is written until you confirm.
+                            </p>
+                        </div>
+                        <BookDemoButton topic="moving our docket to DYI" size="md" className="justify-self-start">
+                            Plan your migration
                             <ArrowRight className="h-4 w-4" aria-hidden="true" />
                         </BookDemoButton>
-                    </p>
+                    </div>
                 </FadeIn>
             </Container>
         </section>

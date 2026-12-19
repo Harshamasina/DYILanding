@@ -238,7 +238,7 @@ const PAGE_FAQ: FaqItem[] = [
     {
         question: 'How hard is it to migrate our existing docket from spreadsheets or another tool?',
         answer:
-            'Most teams start with a bulk CSV import. You upload your existing portfolio and the system validates every row before anything touches the database, then creates families with their PRV, PCT, and NPE child records and key dates in a single atomic transaction with a full audit trail. Supported dependent deadlines appear automatically when the required source dates are imported.',
+            'Most teams start with the portfolio import. You upload your existing spreadsheet, map its columns, and review every row before anything is written. The import then creates families with their PRV, PCT, and NPE records and key dates, and records the import in the audit trail. Supported dependent deadlines appear automatically when the required source dates are imported.',
     },
     {
         question: 'If we ever leave, can we take our data with us?',

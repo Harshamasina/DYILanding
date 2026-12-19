@@ -72,7 +72,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     {
         question: 'Can I import my existing patent portfolio from spreadsheets?',
         answer:
-            'Yes. You can upload your existing Excel or CSV file and the system validates every row before anything touches the database. You get a color-coded preview showing which families will be created, which filings will be merged, and which will be skipped. One click to confirm, and all records are created in a single atomic transaction with full audit trail. Up to 5,000 filings per import.',
+            'Yes. Upload your existing Excel or CSV file and map its columns to ours. Every row is checked before anything is written, and the review shows which families and filings will be created, which records are already in your docket and will be skipped, and which rows need a fix. Confirm, and the import writes the records and records every import in the audit trail. Up to 5,000 rows per import.',
     },
     {
         question: 'What integrations are available?',
