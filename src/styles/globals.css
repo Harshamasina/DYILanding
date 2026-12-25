@@ -1339,3 +1339,30 @@ html {
         animation: frame-wave-dots 6s ease-in-out infinite alternate;
     }
 }
+
+/* Trust Center print view ("Print or save PDF" on /trust/). The page prints
+   as a document: no site header, no footer or its trust card, every control
+   open, real tables. */
+@media print {
+    /* Sizes are in rem, so this scales the whole overview down for paper. At
+       11px the control directory fits on page one of both A4 and Letter. */
+    html:has(#trust-directory) {
+        font-size: 11px;
+    }
+
+    body:has(#trust-directory) :is(header[role="banner"], [data-site-footer], .skip-to-content) {
+        display: none;
+    }
+
+    /* Keep status dots, plan chips and tinted cells when the print dialog's
+       "Background graphics" box is off, which is its default. */
+    body:has(#trust-directory) main {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* A heading stays with the text that follows it. */
+    body:has(#trust-directory) main :is(h2, h3) {
+        break-after: avoid;
+    }
+}

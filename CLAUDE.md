@@ -52,7 +52,7 @@ Private beta, pre-seed, no paid customers. Part 11-**aligned** controls: not cer
 
 ### Scripts
 - `dev`: `next dev -p 3001` (port 3001) | `build`: `next build` | `start`: `next start` | `postbuild`: `next-sitemap`
-- `lint`: `next lint`. **Broken:** Next.js 16 removed `next lint` (no lint command in `node_modules/next/dist/cli`). Use `npx eslint .` with `eslint.config.mjs` until the script is fixed.
+- `lint`: `eslint .`, with the flat configs from `eslint-config-next` imported directly in `eslint.config.mjs` (the old `FlatCompat` wrapper crashed). It runs, but about 95 older errors remain: unescaped quotes in blog posts (`react/no-unescaped-entities`) and `react-hooks/set-state-in-effect` in the animated mockups. New and touched files should lint clean.
 - There are no tests and no CI workflows in this repo.
 
 ### Config
@@ -85,7 +85,7 @@ Private beta, pre-seed, no paid customers. Part 11-**aligned** controls: not cer
 1. **Semantic HTML.** Exactly ONE `<h1>` per page. Sequential heading hierarchy. Use `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`, not div soup.
 2. **Metadata on every page.** Unique title, description, OpenGraph, Twitter card, canonical, robots. Sub-pages use `buildMetadata()` from `src/lib/metadata.ts`; the root defaults are in `src/app/layout.tsx`.
 3. **OG images.** Generated at build by `src/app/og/[key]/image.png/route.tsx` (`force-static`). A new page needs a card in `src/lib/og-cards.ts` (blog and careers cards are derived automatically).
-4. **JSON-LD.** `src/components/seo/JsonLd.tsx` (in the root layout) emits Organization, WebSite and SoftwareApplication. Each page adds its own: `HomeJsonLd` (BreadcrumbList + FAQPage), `FaqPageJsonLd`, `DocketingJsonLd`, `PatentSearchJsonLd`, `AiDraftingJsonLd`, `OfficeActionJsonLd`, `CompareJsonLd`, `PricingJsonLd` (BreadcrumbList + FAQPage), `DemoVideoJsonLd`, `src/components/blog/BlogJsonLd.tsx`; careers pages inline ItemList / JobPosting.
+4. **JSON-LD.** `src/components/seo/JsonLd.tsx` (in the root layout) emits Organization, WebSite and SoftwareApplication. Each page adds its own: `HomeJsonLd` (BreadcrumbList + FAQPage), `FaqPageJsonLd`, `DocketingJsonLd`, `PatentSearchJsonLd`, `AiDraftingJsonLd`, `OfficeActionJsonLd`, `CompareJsonLd`, `PricingJsonLd` (BreadcrumbList + FAQPage), `TrustJsonLd` (BreadcrumbList + WebPage + FAQPage), `DemoVideoJsonLd`, `src/components/blog/BlogJsonLd.tsx`; careers pages inline ItemList / JobPosting.
 5. **Image SEO.** Descriptive keyword-aware `alt` text. SVG for icons, logos and illustrations (most visuals are TSX/SVG components). WebP for new raster images. Always set `width`/`height`.
 6. **Internal linking.** Anchor IDs on sections. Footer links to all pages. Descriptive link text. Breadcrumb JSON-LD on sub-pages.
 7. **Content quality.** Write for humans first. Primary keyword in the first 100 words. Unique content per page.
@@ -145,6 +145,7 @@ Homepage only, and only at viewport width >= 1360px (hidden below). It is a `div
 /office-actions/          Office action analysis and response
 /compare/                 DYI vs legacy IPMS
 /pricing/                 Plans (Starter, Compliance Pro) and the six Part 11-aligned controls
+/trust/                   Trust Center: security controls, AI data handling, subprocessors (data in src/lib/trust-data.ts)
 /faq/                     Full FAQ (data in src/lib/faq-data.ts)
 /blog/, /blog/[slug]/     Blog; posts are TSX in src/content/blog/ (29 today), indexed in index.ts
 /careers/, /careers/[slug]/  Roles from src/data/careers.json; apply is a mailto link
@@ -152,7 +153,7 @@ Homepage only, and only at viewport width >= 1360px (hidden below). It is a `div
 /og/[key]/image.png       Build-time OG images (excluded from sitemap)
 ```
 
-There is no `/contact/` page; contact is a homepage section. Pricing is its own page, `/pricing/`. Top nav (`NAV_LINKS` in `src/lib/constants.ts`): `/#security`, `/pricing/`, `/#contact`, plus a Features mega-menu and a Company menu (Blog, Support, Careers) in `Header.tsx`. Compliance is not a nav or footer link; the ribbon keeps its `#compliance` anchor for the support page and blog posts.
+There is no `/contact/` page; contact is a homepage section. Pricing is its own page, `/pricing/`. Top nav (`NAV_LINKS` in `src/lib/constants.ts`): `/#security`, `/pricing/`, `/#contact`, plus a Features mega-menu and a Company menu (Blog, Trust Center, Support, Careers) in `Header.tsx`. Compliance is not a nav or footer link; the ribbon keeps its `#compliance` anchor for the support page and blog posts.
 
 ### Project Structure
 `src/components/` has `sections/` (page sections), `ui/` (primitives, animated mockups, modals), `layout/` (Header, Footer), `seo/` (JSON-LD), `motion/` (FadeIn, TreeSpine, HashScroll, DeferredMount), `illustrations/`, `blog/`, `og/`. `src/lib/` holds constants, the API client, validation, metadata and OG helpers. Blog posts are code: adding one means a new `.tsx` in `src/content/blog/` plus an entry in `index.ts`.
@@ -176,6 +177,7 @@ Hero (with the stats strip), Patent Lifecycle, Demo Video, Features, Patent Sear
 - **Patent Search, AI Drafting, Office Actions:** each is one `FigureRow` (`src/components/ui/FigureRow.tsx`): an `<h3>`, five notes in a `ReferenceAccordion` (titles are `<h4>`), the section's two actions, and its animated screen on the dotted `FigureFrame`. New product rows should use `FigureRow`. The main animated screen on each of the four product pages sits on a `FigureFrame` too.
 - **Compliance:** a ribbon, not a section (`src/components/ui/ComplianceRibbon.tsx`). It keeps the `#compliance` anchor and an `<h2>` on "FDA 21 CFR Part 11-Aligned Controls", in a tinted rounded band the width of the content column (the same as the demo video frame); the "not a certification" line is on `/pricing/` only. The six controls (`src/lib/compliance-controls.ts`) are tabs on one ruled strip; choosing one shows its line, and all six lines stay in the markup. It links nowhere and has no `SectionMark` or tree spine node. `ComplianceControls` on `/pricing/` gives the full account.
 - **Pricing:** not on the homepage. `/pricing/` has a short hero, 2 tiers (`PricingPlans`, plan names are `<h2>`): Starter (free during private beta, "Request Beta Access" goes to the pre-filled contact form) and Compliance Pro (tailored, opens the demo modal), then `ComplianceControls` (six controls as a `ReferenceAccordion` beside the audit table on a `FigureFrame`, with the "not a certification" line), six pricing questions (`PRICING_FAQ_ITEMS`, with FAQPage schema in `PricingJsonLd`) and a closing demo button.
+- **Trust Center:** not on the homepage; the Security section links to it. `/trust/` is a reference page for security reviewers: a hero with an "At a glance" card, then five sections (security controls with a search box, AI governance, subprocessors, compliance and assurance, documents and contact) beside a sticky "On this page" list. All copy is in `src/lib/trust-data.ts` and was checked against `../DYIBackend/docs`; change it only when the product changes. It states what is not held (no audit, no SOC 2, no certification) and never claims more. It uses no `FadeIn`, so it prints whole: its "Print or save PDF" buttons rely on the print rules at the end of `globals.css` (11px root so the control directory fits page one on A4 and Letter, site header and the whole footer hidden, colours kept). Sizes on this page are in rem so they scale in print; after changing it, print it and read the PDF.
 - **FAQ:** curated subset of `FAQ_ITEMS`, with FAQPage schema.
 - **Header:** sticky, mobile menu, "Search Patents" button to the search app. A sticky "watch demo" pill (`StickyWatchDemo`) is mounted in the root layout.
 

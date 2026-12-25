@@ -1,11 +1,11 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ChevronDown, Search, FileSearch, PenLine, CalendarClock, BookOpen, LifeBuoy, Briefcase } from 'lucide-react';
+import { Menu, X, ChevronDown, Search, FileSearch, PenLine, CalendarClock, BookOpen, LifeBuoy, Briefcase, ShieldCheck } from 'lucide-react';
 import {
     NAV_LINKS,
     SITE_NAME,
@@ -59,6 +59,12 @@ const COMPANY_MENU = [
         icon: BookOpen,
     },
     {
+        label: 'Trust Center',
+        href: '/trust/',
+        description: 'Security controls, AI data handling, and subprocessors.',
+        icon: ShieldCheck,
+    },
+    {
         label: 'Support',
         href: '/support/',
         description: 'Help getting set up and answers to common questions.',
@@ -72,16 +78,18 @@ const COMPANY_MENU = [
     },
 ] as const;
 
+const subscribeNever = () => () => {};
+
 export function Header() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-    const [mounted, setMounted] = useState(false);
+    /* False in the exported HTML and during hydration, true after: gates the
+       parts that need the browser. */
+    const mounted = useSyncExternalStore(subscribeNever, () => true, () => false);
     const [featuresOpen, setFeaturesOpen] = useState(false);
     const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
     const [companyOpen, setCompanyOpen] = useState(false);
     const companyCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-    useEffect(() => setMounted(true), []);
 
     useEffect(() => {
         const handleScroll = () => setIsScrolled(window.scrollY > 20);

@@ -2435,7 +2435,7 @@ Yes. IP boutique law firms are one of the two core audiences, alongside pharma c
 
 Does the platform include AI patent drafting that legacy tools usually lack?
 
-Yes. AI-assisted drafting is built in and generates a first draft for attorney review across US, EP, IN, PCT (WO), JP, CN, GB, KR, CA, AU, and BR, each with jurisdiction-specific drafting rules. Every draft carries a mandatory disclaimer and a draft to in-review to approved workflow, so no AI-generated content can be exported or filed without human sign-off. It is a starting point for attorneys, not filing-ready output.
+Yes. AI-assisted drafting is built in and generates a first draft for attorney review across US, EP, IN, PCT (WO), JP, CN, GB, KR, CA, AU, and BR, each with jurisdiction-specific drafting rules. Every draft carries a mandatory disclaimer and a draft to in-review to approved workflow, and a filing export of an unapproved draft requires a documented override reason. It is a starting point for attorneys, not filing-ready output.
 
 Does the platform handle office action responses?
 
@@ -2590,6 +2590,152 @@ Book a walkthrough and we will share current pricing for your team.
 
 Book a Demo
 
+## Trust Center: Security and Data Handling
+[Skip to content](https://designyourinvention.com/trust/#main-content)
+
+- Home
+
+- Trust Center
+
+Design Your Invention
+
+Private beta
+
+# Trust Center
+
+See how Design Your Invention, IP management software for patent teams, protects unpublished inventions, handles AI requests and records changes to your patent portfolio.
+
+Last updated December 25, 2026
+
+## At a glance
+
+Patent workspace safeguards
+
+- Workspace access: Role-based permissions
+- Encryption: TLS and at-rest encryption
+- AI drafting: Attorney review workflow
+- Audit history: Basic or field-level
+
+No independent security audit has been completed. No SOC 2 report has been issued.
+
+## Security controls
+
+Explore access, encryption and audit controls. The Compliance Pro label identifies features exclusive to that plan.
+
+### Data protection
+
+- Workspace isolation: DYI checks membership before granting access to a workspace. Database row-level security restricts which records each workspace can retrieve. The service will not start on a database account that could bypass those rules.
+- Encryption: Connections to DYI use TLS. The database and stored documents are encrypted at rest.
+- Document access: Authorized users download stored documents through time-limited links. Uploads keep their version history.
+- Data export: A workspace administrator can export the whole workspace on any plan and must give a reason. The export holds records and document details, not the document files, and includes walled matters. DYI emails every administrator when it runs. DYI staff cannot run it.
+- Deletion: A deactivated workspace becomes eligible for deletion when its retention period ends (90 days by default). A DYI operator then starts the deletion, which erases its records and stored documents. Audit events are kept, with their recorded values and reasons removed.
+
+### Access control
+
+- Role-based permissions: The server checks a user's role before allowing actions such as editing filings, approving drafts or exporting audit logs.
+- Matter-level access: Users with the Inventor role need a matter assignment to access a patent family. A workspace can also wall a family so only people granted access can open it in day-to-day use. An administrator's whole-workspace export still includes walled families, and the audit trail records that it did.
+- Multi-factor authentication: Sign-in runs on Auth0. Inventor accounts must use multi-factor authentication. For staff accounts it is a sign-in setting, confirmed for your workspace during review.
+- Single sign-on (on request): Auth0 can connect to a company identity provider over SAML or OIDC. It is set up per customer, so ask before you rely on it.
+- Session handling: Access tokens are held in memory and are not written to browser storage.
+- Step-up authentication: For sensitive actions, DYI checks for recent authentication and prompts the user to sign in again when needed.
+
+### Audit controls
+
+- Audit history: DYI records who made a change and when. Starter includes a basic audit log, and authorized reviewers can export it.
+- Field-level audit trail (Compliance Pro): The audit trail records previous and new values for critical edits. Earlier entries cannot be edited or deleted: the database refuses it. The one exception is workspace deletion, which removes the recorded values and reasons.
+- Reason for change (Compliance Pro): Users must record a reason of at least 10 characters before saving changes to critical fields.
+- Electronic signatures (Compliance Pro): Approval needs recent authentication. The signature is tied to the version under review and records the signer's name, time, meaning and reason.
+
+## AI governance
+
+A drafting request sends selected patent material to an external AI provider. Your team retains responsibility for review and filing.
+
+1. Drafting request (your workspace): DYI checks workspace and matter policies and asks you to acknowledge the current AI data notice.
+2. AI processing (external provider): Anthropic's Claude API processes your invention details, instructions, selected prior art and any draft text needed for the task.
+3. Attorney review (your workspace): DYI saves the draft in your workspace for attorney review. A draft author cannot approve their own draft.
+
+Step 02 is the only step that sends draft material to the AI provider.
+
+### Will my draft train a model?
+
+Anthropic's commercial API policy excludes inputs and outputs from training by default. DYI uses the API to generate and review drafts.
+
+### How long does the provider keep the text?
+
+Standard API retention applies. Anthropic generally deletes inputs and outputs within 30 days, subject to its stated exceptions. DYI does not promise zero retention. Your saved workspace records follow DYI's own retention policy.
+
+### Can a draft be exported before approval?
+
+Yes. A review copy can be exported before approval. A filing export of an unapproved draft requires a documented override reason, and blocking legal issues still prevent export.
+
+### What can my team trace?
+
+For each generated draft, DYI records the selected prior art, model details and token counts. Your team can review draft revisions and see which version was approved.
+
+## Subprocessors
+
+These services may process workspace data. The providers involved depend on your configuration and the features you enable.
+
+- Amazon Web Services (core hosting, storage and email): workspace records, stored documents, database content and outgoing email. Location: Mumbai, India*
+- Auth0 (account sign-in): names, email addresses and sign-in events. Location: pending confirmation
+- Anthropic (AI drafting and analysis): invention details, instructions, draft text, prior art, claims, office action material and file history. Location: pending confirmation
+- Google BigQuery (search and novelty checks): search terms, filters and queries derived from invention briefs. Location: US multi-region*
+- European Patent Office (patent search and legal status): search terms when the EPO search engine is used, and publication numbers. Location: pending confirmation
+- AWS Textract (optional text recognition): page images from scanned office actions. Location: pending confirmation
+- Google Cloud Translation (optional translation): prior art titles, abstracts and claims. Location: pending confirmation
+
+* Locations reflect the documented architecture. Confirm the providers and regions for your workspace before sharing confidential material.
+
+### Public data services
+
+These services receive identifiers of published records, never your documents or draft text. A lookup can still show which record or compound you are working on. Some are off unless enabled for your workspace.
+
+- USPTO Open Data Portal (application status and office action documents): application, patent and publication numbers, and document identifiers
+- ChEMBL, EMBL-EBI (papers linked to a compound): a compound identifier (InChIKey)
+- PubChem (compound details, off by default): a compound identifier (InChIKey)
+- Crossref (resolving cited papers): citation text from published patents, and DOIs
+- Unpaywall and OpenAlex (open-access copies and paper details): public paper identifiers
+
+## Compliance and assurance
+
+DYI is in private beta. The testing below is internal. External evaluations are planned.
+
+21 CFR Part 11. The Compliance Pro controls support Part 11-aligned workflows. Your organization determines which records are in scope and validates its configuration, procedures and intended use. DYI does not claim regulatory certification.
+
+### Does DYI hold a security certification?
+
+DYI does not currently hold a security certification. An independent security audit has not been completed and no SOC 2 report has been issued.
+
+### Product assurance
+
+- Application security testing: DYI team, in progress
+- Performance and stress testing: DYI team, in progress
+- Patent attorney evaluation of AI output: outside patent attorneys, planned
+- Technical architecture review: outside engineer, planned
+
+Performance benchmarks have not been published. The planned attorney evaluation of AI outputs is separate from the approval of individual drafts.
+
+## Documents and contact
+
+- Privacy Policy: public
+- Terms of Service: public
+- Starter and Compliance Pro controls: public, on the pricing page
+- Subprocessor list: on this page
+- Trust Center overview (PDF): print or save this page
+- Security questionnaire responses: on request
+- Architecture walkthrough call: by arrangement
+
+### Updates
+
+Dec 25, 2026: Trust Center published: workspace controls, AI processing and service providers.
+
+### Have a security questionnaire?
+
+Send your requirements and name the workflows you want to assess. Please omit client names, invention details and confidential attachments.
+
+Security questions: support@designyourinvention.com
+Privacy and deletion requests: privacy@designyourinvention.com
+
 ## IP Management Software FAQ
 [Skip to content](https://designyourinvention.com/faq/#main-content)
 
@@ -2669,7 +2815,7 @@ Design Your Invention is a cloud-based web application that runs in your browser
 
 Is AI-generated patent drafting safe for filing?
 
-AI-generated drafts are a starting point, not a final filing. AI-generated content may be incomplete or inaccurate and is not legal advice, so every draft carries a mandatory disclaimer and requires attorney review. The platform enforces a status workflow (draft, in review, approved), so no AI-generated content can be exported or acted on without human sign-off. Prior art snapshots, model details, and token counts are preserved for every generation, giving you a complete record of what the assistant saw and produced.
+AI-generated drafts are a starting point, not a final filing. AI-generated content may be incomplete or inaccurate and is not legal advice, so every draft carries a mandatory disclaimer and requires attorney review. The platform enforces a status workflow (draft, in review, approved): approval is recorded against the version the approver reviewed, and a filing export of an unapproved draft requires a documented override reason. Prior art snapshots, model details, and token counts are preserved for every generation, giving you a complete record of what the assistant saw and produced.
 
 Which jurisdictions does AI patent drafting support?
 

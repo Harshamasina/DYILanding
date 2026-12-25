@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { FadeIn } from '@/components/motion/FadeIn';
 import { SecurityMoatDiagram } from '@/components/ui/SecurityMoatDiagram';
@@ -33,6 +35,14 @@ export function SecuritySection() {
                                     Every patent record, draft, fee event, and audit log sits
                                     behind six layered controls. Choose a layer to see what it does.
                                 </p>
+                                <Link
+                                    href="/trust/"
+                                    className="mt-5 inline-flex min-h-11 items-center gap-2 text-base font-semibold text-white underline decoration-white/35 underline-offset-[6px] transition-colors hover:decoration-white"
+                                    style={{ fontFamily: 'var(--font-body)' }}
+                                >
+                                    Visit the Trust Center
+                                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                                </Link>
                             </div>
                         }
                     />

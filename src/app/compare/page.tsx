@@ -129,7 +129,7 @@ const PAGE_FAQ: FaqItem[] = [
     {
         question: 'Does the platform include AI patent drafting that legacy tools usually lack?',
         answer:
-            'Yes. AI-assisted drafting is built in and generates a first draft for attorney review across US, EP, IN, PCT (WO), JP, CN, GB, KR, CA, AU, and BR, each with jurisdiction-specific drafting rules. Every draft carries a mandatory disclaimer and a draft to in-review to approved workflow, so no AI-generated content can be exported or filed without human sign-off. It is a starting point for attorneys, not filing-ready output.',
+            'Yes. AI-assisted drafting is built in and generates a first draft for attorney review across US, EP, IN, PCT (WO), JP, CN, GB, KR, CA, AU, and BR, each with jurisdiction-specific drafting rules. Every draft carries a mandatory disclaimer and a draft to in-review to approved workflow, and a filing export of an unapproved draft requires a documented override reason. It is a starting point for attorneys, not filing-ready output.',
     },
     {
         question: 'Does the platform handle office action responses?',

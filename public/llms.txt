@@ -17,6 +17,7 @@
 - [Office Action Analysis and Response](https://designyourinvention.com/office-actions/): USPTO office action analysis that maps each rejection to claims, limitations, and source-checked quotations, signed by an attorney, plus a response workspace with a claim listing computed to 37 CFR 1.121(c), two-attorney approval, and Word output. US only; other offices are planned. The product never files; model-assisted response drafting is enabled per capability after benchmark evaluation.
 - [DYI vs legacy IPMS](https://designyourinvention.com/compare/): Positioning against incumbent IP management platforms.
 - [Pricing](https://designyourinvention.com/pricing/): Two plans. Starter is free during private beta; Compliance Pro adds the Part 11-aligned controls and is priced to users, modules, and portfolio size.
+- [Trust Center](https://designyourinvention.com/trust/): Security controls, AI data handling, subprocessors and compliance scope, with what is and is not independently assured.
 - [FAQ](https://designyourinvention.com/faq/): Common questions about the platform, jurisdictions, and compliance.
 - [Blog](https://designyourinvention.com/blog/): Practical guides on patent search, docketing, office actions, AI drafting, pharma compliance, and portfolio management, filterable by topic.
 

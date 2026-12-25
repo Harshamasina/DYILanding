@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Sparkles } from 'lucide-react';
+import { Building2, FileCheck2, Fingerprint, KeyRound, Lock, Sparkles, UsersRound } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { BrandLogoLink } from '@/components/ui/BrandLogoLink';
 import { SectionMark } from '@/components/ui/SectionMark';
@@ -66,6 +66,19 @@ function GrokIcon({ className }: { className?: string }) {
     );
 }
 
+/* Badges describe controls that exist in the product today. No badge may
+   imply an independent audit or certification the company does not hold:
+   security assurance reports are not issued yet, so the strip carries a
+   plain-language qualifier underneath. */
+const TRUST_BADGES = [
+    { label: 'Tenant-Isolated Data', icon: Building2 },
+    { label: 'Part 11-Aligned Controls', icon: FileCheck2 },
+    { label: 'Enterprise SSO', icon: KeyRound },
+    { label: 'AES-256 Encryption', icon: Lock },
+    { label: 'MFA Support', icon: Fingerprint },
+    { label: 'Role-Based Access Control', icon: UsersRound },
+] as const;
+
 const STATIC_FOOTER_LINKS = {
     Product: [
         { label: 'Patent Search', href: '/patent-search/' },
@@ -80,6 +93,7 @@ const STATIC_FOOTER_LINKS = {
         { label: 'Careers', href: '/careers/' },
         { label: 'FAQ', href: '/faq/' },
         { label: 'Support', href: '/support/' },
+        { label: 'Trust Center', href: '/trust/' },
     ],
     Legal: [
         { label: 'Privacy Policy', href: '/privacy/' },
@@ -174,13 +188,13 @@ export function Footer() {
     ];
 
     return (
-        <div>
+        <div data-site-footer>
             {/* Trust card: sits on white bg, bottom half overlaps into footer */}
             <div className="relative z-10 pb-0">
                 <Container>
                     <div className="rounded-2xl border border-primary/15 bg-navy-light p-8 sm:p-10 lg:p-12 shadow-2xl shadow-primary/10 mb-12 sm:-mb-35">
                         <div className="flex flex-col lg:flex-row gap-10 lg:gap-16">
-                            {/* Left: heading and scope note */}
+                            {/* Left: Trust Badges */}
                             <div className="flex-[3]">
                                 <SectionMark id="tree-end" tone="compliance" dark numbered={false} className="mb-4">
                                     Enterprise Trust
@@ -191,14 +205,35 @@ export function Footer() {
                                 >
                                     Built for teams that can&apos;t afford to compromise on security
                                 </h3>
-                                {/* The scope note. The individual controls are set
-                                    out in the Compliance ribbon and the Security
-                                    section above, so they are not listed again. */}
-                                <p className="-mt-3 max-w-xl text-sm leading-relaxed text-white/70 [font-family:var(--font-body)]">
+                                {/* The scope note sits under the heading, before the
+                                    controls, so the card ends on the controls and the
+                                    signed statement rather than on a caveat. */}
+                                <p className="-mt-3 mb-6 max-w-xl text-xs leading-relaxed text-white/65 [font-family:var(--font-body)]">
                                     Controls shown reflect the current product
                                     architecture during private beta. Independent
                                     security assurance reports have not been issued yet.
                                 </p>
+                                {/* Each control carries its mark in a thin seal ring, as
+                                    in the Security section. On hover the tile's corners
+                                    take registration marks and the ring fills. */}
+                                <ul className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-3">
+                                    {TRUST_BADGES.map(({ label, icon: Icon }) => (
+                                        <li
+                                            key={label}
+                                            className="hover-crop crop-dark group flex items-center gap-3 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2.5 transition-colors duration-300 hover:border-primary-light/30 hover:bg-white/[0.06]"
+                                        >
+                                            <span
+                                                aria-hidden="true"
+                                                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 text-primary-light transition-colors duration-300 group-hover:border-primary-light/70 group-hover:bg-primary-light/15 group-hover:text-white"
+                                            >
+                                                <Icon className="h-4 w-4" strokeWidth={1.6} />
+                                            </span>
+                                            <span className="text-xs leading-snug text-white/85 [font-family:var(--font-body)] sm:text-[13px]">
+                                                {label}
+                                            </span>
+                                        </li>
+                                    ))}
+                                </ul>
                             </div>
 
                             {/* Right: Positioning statement */}
@@ -214,6 +249,9 @@ export function Footer() {
                                         Built for regulated patent teams handling
                                         confidential invention data, audit-sensitive
                                         workflows, and multi-jurisdiction portfolios.
+                                    </p>
+                                    <p className="mt-4 text-xs text-white/65 [font-family:var(--font-body)]">
+                                        Design Your Invention Team, IP Management Platform
                                     </p>
                                 </div>
                             </div>

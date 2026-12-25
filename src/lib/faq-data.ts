@@ -87,7 +87,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     {
         question: 'Is AI-generated patent drafting safe for filing?',
         answer:
-            'AI-generated drafts are a starting point, not a final filing. AI-generated content may be incomplete or inaccurate and is not legal advice, so every draft carries a mandatory disclaimer and requires attorney review. The platform enforces a status workflow (draft, in review, approved), so no AI-generated content can be exported or acted on without human sign-off. Prior art snapshots, model details, and token counts are preserved for every generation, giving you a complete record of what the assistant saw and produced.',
+            'AI-generated drafts are a starting point, not a final filing. AI-generated content may be incomplete or inaccurate and is not legal advice, so every draft carries a mandatory disclaimer and requires attorney review. The platform enforces a status workflow (draft, in review, approved): approval is recorded against the version the approver reviewed, and a filing export of an unapproved draft requires a documented override reason. Prior art snapshots, model details, and token counts are preserved for every generation, giving you a complete record of what the assistant saw and produced.',
     },
     {
         question: 'Which jurisdictions does AI patent drafting support?',

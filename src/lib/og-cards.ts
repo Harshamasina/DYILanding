@@ -99,6 +99,14 @@ const STATIC_CARDS: Record<string, OgCardContent> = {
         description:
             'Starter is free during private beta. Compliance Pro adds Part 11-aligned controls, with tailored pricing. Aligned controls, not a certification.',
     },
+    trust: {
+        variant: 'page',
+        visual: 'compliance',
+        eyebrow: 'Trust Center',
+        title: 'Security and Data Handling',
+        description:
+            'Security controls, AI data handling, subprocessors and compliance scope. Private beta: no independent audit or SOC 2 report yet.',
+    },
     support: {
         variant: 'page',
         visual: 'support',
