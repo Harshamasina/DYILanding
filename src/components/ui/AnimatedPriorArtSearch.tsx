@@ -178,7 +178,7 @@ function browserUrl(stage: VisibleStage) {
     }
 }
 
-export function AnimatedPriorArtSearch() {
+export function AnimatedPriorArtSearch({ heightClass = MOCKUP_HEIGHT }: { heightClass?: string } = {}) {
     const [frame, setFrame] = useState<Frame>({ stage: 'concepts', step: 0 });
     const [reducedMotion, setReducedMotion] = useState(false);
 
@@ -222,7 +222,7 @@ export function AnimatedPriorArtSearch() {
         <div
             aria-hidden="true"
             role="img"
-            className={`relative flex select-none flex-col overflow-hidden rounded-xl border border-card-border bg-[#f8f8fa] shadow-2xl shadow-black/10 [font-family:var(--font-dashboard)] ${MOCKUP_HEIGHT}`}
+            className={`relative flex select-none flex-col overflow-hidden rounded-xl border border-card-border bg-[#f8f8fa] shadow-2xl shadow-black/10 [font-family:var(--font-dashboard)] ${heightClass}`}
         >
             <BrowserMockupChrome url={browserUrl(shown)} record={RECORD} screen="Prior art search" />
 

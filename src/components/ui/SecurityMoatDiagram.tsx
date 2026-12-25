@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
     Shield,
     Database,
@@ -14,10 +14,15 @@ import {
 /* ──────────────────────────────────────────────────────────────────────
    SecurityMoatDiagram
    ──────────────────────────────────────────────────────────────────────
-   Auto-cycling architecture diagram. The hexagonal mark's six facets
-   each represent a security layer; every 4 seconds the active facet
-   advances, the matching card highlights, and a node line draws out
-   from the facet ending in the layer name.
+   Architecture diagram. The hexagonal mark's six facets each represent
+   a security layer. Pointing at, focusing or choosing a facet or its
+   card lights that facet, highlights the matching card, and draws a
+   node line out from the facet ending in the layer name. Nothing moves
+   on its own: the first layer is lit until the visitor picks another.
+
+   `lead` is the section's heading block. It sits above the mark in the
+   left column, so at xl the cards rise beside the heading and the
+   section has no empty half.
 
    Cards are ordered foundation → surface (RLS at the bedrock; AI at
    the visible top), reinforcing the architecture story. Each LAYERS
@@ -58,13 +63,13 @@ const LAYERS: readonly Layer[] = [
     {
         title: 'Enterprise SSO',
         description:
-            'Auth0 Organizations, SAML/OIDC, and tenant-level identity controls for enterprise teams.',
+            'Auth0 Organizations, SAML/OIDC single sign-on, multi-factor authentication, and tenant-level identity controls for enterprise teams.',
         Icon: UserCheck,
     },
     {
         title: 'Confidential AI Processing',
         description:
-            'AI drafting and office action drafting aids run on enterprise providers configured so invention data is processed only to produce the output you requested, under the applicable provider agreements.',
+            'AI drafting and office action aids run on enterprise providers configured to process invention data only for the output you request.',
         Icon: Brain,
     },
 ];
@@ -162,77 +167,18 @@ const FACETS: readonly FacetGeometry[] = [
     },
 ];
 
-const CYCLE_MS = 4000;
-const RESUME_AFTER_INTERACT_MS = 6000;
-
-function prefersReducedMotion(): boolean {
-    if (typeof window === 'undefined') return false;
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-
-export function SecurityMoatDiagram() {
+export function SecurityMoatDiagram({ lead }: { lead?: ReactNode }) {
     const [activeIdx, setActiveIdx] = useState(0);
-    const cycleRef = useRef<number | null>(null);
-    const resumeRef = useRef<number | null>(null);
-
-    const stopCycle = useCallback(() => {
-        if (cycleRef.current !== null) {
-            window.clearInterval(cycleRef.current);
-            cycleRef.current = null;
-        }
-        if (resumeRef.current !== null) {
-            window.clearTimeout(resumeRef.current);
-            resumeRef.current = null;
-        }
-    }, []);
-
-    const startCycle = useCallback(() => {
-        if (cycleRef.current !== null || prefersReducedMotion()) return;
-        cycleRef.current = window.setInterval(() => {
-            setActiveIdx((prev) => (prev + 1) % LAYERS.length);
-        }, CYCLE_MS);
-    }, []);
-
-    /* Kick off the auto-cycle on mount; clean up on unmount */
-    useEffect(() => {
-        startCycle();
-        return stopCycle;
-    }, [startCycle, stopCycle]);
-
-    const jumpTo = useCallback(
-        (i: number) => {
-            stopCycle();
-            setActiveIdx(i);
-            if (prefersReducedMotion()) return;
-            resumeRef.current = window.setTimeout(() => {
-                resumeRef.current = null;
-                startCycle();
-            }, RESUME_AFTER_INTERACT_MS);
-        },
-        [startCycle, stopCycle],
-    );
-
-    const handleZoneEnter = useCallback(() => {
-        stopCycle();
-    }, [stopCycle]);
-
-    const handleZoneLeave = useCallback(() => {
-        if (cycleRef.current === null && resumeRef.current === null) {
-            startCycle();
-        }
-    }, [startCycle]);
+    const jumpTo = setActiveIdx;
 
     return (
-        <div className="grid grid-cols-1 items-center gap-12 xl:grid-cols-[minmax(440px,1fr)_minmax(0,1.1fr)] xl:gap-16">
-            {/* ── Cube column ── */}
-            <div
-                className="flex w-full justify-center"
-                onMouseEnter={handleZoneEnter}
-                onMouseLeave={handleZoneLeave}
-            >
+        <div className="grid grid-cols-1 items-center gap-10 xl:grid-cols-[minmax(440px,1fr)_minmax(0,1.1fr)] xl:gap-16">
+            {/* ── Heading and cube column ── */}
+            <div className="flex w-full flex-col gap-8 lg:gap-10">
+                {lead}
                 <svg
                     viewBox="100 -10 480 380"
-                    className="w-full max-w-160 overflow-visible"
+                    className="mx-auto w-full max-w-140 overflow-visible"
                     role="img"
                     aria-label="Six-layer security architecture diagram. Cube facets represent: Enforced Row-Level Security, Strict Tenant Isolation, Append-Only Audit Trails, Granular RBAC, Enterprise SSO, and Confidential AI Processing."
                 >
@@ -307,6 +253,7 @@ export function SecurityMoatDiagram() {
                                 transition: 'opacity 400ms ease-out',
                             }}
                             onClick={() => jumpTo(i)}
+                            onMouseEnter={() => jumpTo(i)}
                         />
                     ))}
 
@@ -423,11 +370,7 @@ export function SecurityMoatDiagram() {
             </div>
 
             {/* ── Cards column ── */}
-            <div
-                className="grid w-full grid-cols-1 gap-3.5 sm:grid-cols-2"
-                onMouseEnter={handleZoneEnter}
-                onMouseLeave={handleZoneLeave}
-            >
+            <div className="grid w-full grid-cols-1 gap-3.5 sm:grid-cols-2">
                 {LAYERS.map((layer, i) => {
                     const isActive = i === activeIdx;
                     const Icon = layer.Icon;
@@ -440,15 +383,16 @@ export function SecurityMoatDiagram() {
                             onFocus={() => jumpTo(i)}
                             aria-pressed={isActive}
                             aria-label={`${layer.title}, layer ${i + 1} of ${LAYERS.length}`}
-                            className={`group relative cursor-pointer rounded-2xl border p-6 text-left transition-all duration-350 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light focus-visible:ring-offset-2 focus-visible:ring-offset-navy ${
+                            className={`group relative flex cursor-pointer flex-col justify-start rounded-2xl border p-6 text-left transition-all duration-350 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light focus-visible:ring-offset-2 focus-visible:ring-offset-navy ${
                                 isActive
                                     ? '-translate-y-0.5 border-primary-light/55 bg-primary/14 shadow-[0_14px_32px_-16px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.05)]'
                                     : 'border-white/10 bg-white/4 hover:border-primary-light/30 hover:bg-primary/7'
                             }`}
                         >
-                            {/* Subsection number (8.1 to 8.6) from the page's CSS
-                                counters, in the same style as SubsectionNumber,
-                                so the cards follow the house numbering under § 08. */}
+                            {/* Subsection number from the page's CSS counters,
+                                in the same style as SubsectionNumber, so the
+                                cards follow the house numbering under the
+                                section's own number. */}
                             <span
                                 aria-hidden="true"
                                 className="subsection-number absolute right-5 top-4 text-sm font-semibold leading-none tabular-nums text-compliance-on-dark [font-family:var(--font-display)]"
@@ -472,7 +416,7 @@ export function SecurityMoatDiagram() {
                                 </h3>
                             </span>
                             <p
-                                className="mt-3 text-[13px] leading-relaxed text-text-on-dark/55"
+                                className="mt-3 text-sm leading-relaxed text-text-on-dark/65"
                                 style={{ fontFamily: 'var(--font-body)' }}
                             >
                                 {layer.description}

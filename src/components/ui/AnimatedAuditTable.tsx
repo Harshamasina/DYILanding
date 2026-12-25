@@ -6,7 +6,7 @@ import { MockupRecordLabel } from './BrowserMockupChrome';
 
 /* ── Animated audit trail table ──
    Fixed-height container. When rows expand, detail panels appear inline
-   between table rows — bottom rows naturally disappear via overflow-hidden.
+   between table rows: bottom rows naturally disappear via overflow-hidden.
    2 rows auto-expand in sequence. Scroll-triggered, loops. */
 
 const EASE = [0.21, 0.47, 0.32, 0.98] as const;
@@ -182,7 +182,13 @@ const EXPAND_TIMES = [1500, 4000];
 const COLLAPSE_TIME = 7000;
 const LOOP_TIME = 8500;
 
-export function AnimatedAuditTable() {
+interface AnimatedAuditTableProps {
+    /** Height classes; the default is the unframed size. Inside a
+     *  FigureFrame pass the frame's inner height. */
+    heightClass?: string;
+}
+
+export function AnimatedAuditTable({ heightClass = 'h-120 sm:h-135 lg:h-150' }: AnimatedAuditTableProps = {}) {
     const containerRef = useRef<HTMLDivElement>(null);
     const inView = useInView(containerRef, { once: true, margin: '-80px' });
     const [expandedRows, setExpandedRows] = useState<Set<number>>(new Set());
@@ -216,7 +222,7 @@ export function AnimatedAuditTable() {
             ref={containerRef}
             aria-hidden="true"
             role="img"
-            className="relative rounded-xl border border-card-border bg-[#f8f8fa] shadow-2xl shadow-black/10 overflow-hidden flex flex-col select-none h-120 sm:h-135 lg:h-150"
+            className={`relative rounded-xl border border-card-border bg-[#f8f8fa] shadow-2xl shadow-black/10 overflow-hidden flex flex-col select-none ${heightClass}`}
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
@@ -232,7 +238,7 @@ export function AnimatedAuditTable() {
                 </div>
             </div>
 
-            {/* Filter Row — single row, all filters inline, matching audit.png */}
+            {/* Filter Row: single row, all filters inline, matching audit.png */}
             <motion.div
                 className="px-3 sm:px-4 py-2 sm:py-2.5 flex items-end gap-2 sm:gap-3 bg-white border-b border-card-border overflow-x-auto scrollbar-none shrink-0"
                 initial={{ opacity: 0 }}
@@ -261,7 +267,7 @@ export function AnimatedAuditTable() {
                 </span>
             </motion.div>
 
-            {/* Table area — white card on gray bg */}
+            {/* Table area: white card on gray bg */}
             <div className="flex-1 flex flex-col mx-2 sm:mx-3 mt-2 sm:mt-2.5 mb-2 rounded-lg border border-card-border bg-white overflow-hidden relative">
 
             {/* Table Header */}
@@ -277,7 +283,7 @@ export function AnimatedAuditTable() {
                 </div>
             </div>
 
-            {/* Scrollable table body — fixed height, overflow hidden */}
+            {/* Scrollable table body: fixed height, overflow hidden */}
             <div className="flex-1 overflow-hidden relative">
                 <div>
                     {AUDIT_ROWS.map((row, i) => {
@@ -326,7 +332,7 @@ export function AnimatedAuditTable() {
                                     </span>
                                 </motion.div>
 
-                                {/* Inline expand panel — pushes rows below it down, overflow hides them */}
+                                {/* Inline expand panel: pushes rows below it down, overflow hides them */}
                                 <AnimatePresence>
                                     {isExpanded && row.expand && (
                                         <motion.div

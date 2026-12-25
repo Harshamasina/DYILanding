@@ -91,6 +91,14 @@ const STATIC_CARDS: Record<string, OgCardContent> = {
         title: careers.hero.title,
         description: careers.hero.description,
     },
+    pricing: {
+        variant: 'page',
+        visual: 'compliance',
+        eyebrow: 'Pricing',
+        title: 'Plans That Scale With Your Portfolio',
+        description:
+            'Starter is free during private beta. Compliance Pro adds Part 11-aligned controls, with tailored pricing. Aligned controls, not a certification.',
+    },
     support: {
         variant: 'page',
         visual: 'support',

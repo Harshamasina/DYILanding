@@ -18,12 +18,13 @@ import { PATENT_SEARCH_PAGE_URL } from '@/lib/constants';
 import type { FaqItem } from '@/lib/faq-data';
 import { SectionMark } from '@/components/ui/SectionMark';
 import { SubsectionNumber } from '@/components/ui/SubsectionNumber';
-import { CompareStackSvg } from '@/components/illustrations/CompareStackSvg';
+import { HeroHubVisual } from '@/components/ui/HeroHubVisual';
+import { DeferredMount } from '@/components/motion/DeferredMount';
 
 export const metadata: Metadata = buildMetadata({
     title: 'Design Your Invention vs Legacy IPMS',
     description:
-        'How Design Your Invention compares to legacy IP management software. One platform for multi-jurisdiction patent docketing, prior art search, AI-assisted drafting, office action analysis and response, and chemistry enrichment, built for pharma companies and IP boutique law firms.',
+        'How Design Your Invention compares to legacy IP management software: docketing, prior art search, AI drafting and office action response in one platform.',
     path: '/compare/',
     ogKey: 'compare',
 });
@@ -62,7 +63,7 @@ const COMPARE_ROWS: CompareRow[] = [
         href: '/patent-search/',
         legacy: 'Usually a separate search subscription or Espacenet, with results copied back into the docket by hand',
         legacyIncluded: false,
-        dyi: 'Built in, querying the EPO global database across 100+ patent authorities without leaving the family view',
+        dyi: 'Built in across 100+ patent authorities, searched seven ways, with patents and papers saved to the patent family as prior art',
     },
     {
         capability: 'Novelty search',
@@ -94,7 +95,7 @@ const COMPARE_ROWS: CompareRow[] = [
     },
     {
         capability: 'Part 11-aligned architecture',
-        href: '/#compliance',
+        href: '/pricing/#compliance-controls',
         legacy: 'Audit trails are common; Part 11-aligned controls such as reason-for-change and e-signature vary by product and configuration',
         legacyIncluded: false,
         accent: true,
@@ -113,17 +114,12 @@ const PAGE_FAQ: FaqItem[] = [
     {
         question: 'What are the alternatives to legacy IPMS tools like Clarivate, Anaqua, or AppColl for pharma IP?',
         answer:
-            'Teams evaluating alternatives to established IP management platforms typically want fewer disconnected tools. Design Your Invention is a modern option built for pharma companies and IP boutique law firms that unifies multi-jurisdiction patent docketing, prior art search, AI-assisted drafting, office action analysis and response, and chemistry enrichment in one connected, audit-trailed platform, rather than stitching a docketing tool together with separate search and drafting subscriptions.',
-    },
-    {
-        question: 'How is Design Your Invention different from legacy IP management software?',
-        answer:
-            'The main difference is consolidation. Many IP teams run a docketing system, a separate prior art search tool, a drafting tool, and spreadsheets for chemistry and fees. Design Your Invention brings docketing, prior art search across 100+ patent authorities, AI-assisted drafting for US, EP, IN, PCT, JP, CN, GB, KR, CA, AU, and BR, USPTO office action analysis and response, and chemistry enrichment into one connected, audit-trailed platform with a Part 11-aligned architecture and tenant-scoped data isolation.',
+            'Teams evaluating alternatives to established IP management platforms typically want fewer disconnected tools: many run a docketing system, a separate prior art search tool, a drafting tool, and spreadsheets for chemistry and fees. Design Your Invention is a modern option built for pharma companies and IP boutique law firms, and the main difference is consolidation. It brings docketing, prior art search across 100+ patent authorities, AI-assisted drafting for US, EP, IN, PCT, JP, CN, GB, KR, CA, AU, and BR, USPTO office action analysis and response, and chemistry enrichment into one connected, audit-trailed platform with a Part 11-aligned architecture and tenant-scoped data isolation.',
     },
     {
         question: 'Does the platform replace a separate prior art search tool?',
         answer:
-            'For most prior art work, yes. The platform queries the EPO global patent database covering 100+ patent authorities directly inside the patent family view, with keyword, inventor, applicant, and patent-number search modes. Results save to the family with relevance scoring and attorney notes, creating an auditable prior art record without a second subscription.',
+            'For most prior art work, yes. Prior art search is built into the platform and covers 100+ patent authorities. Patents can be searched seven ways: title and abstract, title, abstract and claims, claims, inventor, applicant, publication number, and compound. Results save to the patent family with relevance scoring and attorney notes, creating an auditable prior art record without a second subscription.',
     },
     {
         question: 'Is the platform a good fit for IP boutique law firms?',
@@ -171,7 +167,7 @@ export default function ComparePage() {
                         </ol>
                     </nav>
 
-                    <div className="lg:grid lg:grid-cols-[minmax(0,0.95fr)_minmax(420px,1.05fr)] lg:items-center lg:gap-8 xl:gap-12">
+                    <div className="lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(460px,1.15fr)] lg:items-center lg:gap-8 xl:gap-12">
                     <div className="max-w-3xl">
                         <SectionMark numbered={false}>vs legacy IP management systems</SectionMark>
                         <h1
@@ -199,14 +195,24 @@ export default function ComparePage() {
                         </div>
                     </div>
 
-                    {/* FIG. 1: the four tools of the usual stack converging on
-                        one family record. The drawing shows from md up; phones
-                        get the same figure as ruled text, so it stays readable.
-                        Only one of the two is displayed, so the figure counter
-                        counts it once. */}
-                    <figure className="figure-group mx-auto mt-10 hidden w-full max-w-[560px] md:block lg:mx-0 lg:mt-0 lg:ml-auto">
-                        <CompareStackSvg className="h-auto w-full" />
-                        <figcaption className="sr-only">The usual stack, and one record</figcaption>
+                    {/* FIG. 1: the animated hub that used to sit in the home page
+                        hero. The scattered tools flow into one hub, which
+                        fans out to every jurisdiction. It is authored at a
+                        fixed 964 x 612 size and scaled to its box, so it
+                        shows from md up; phones get the same idea as ruled
+                        text, so it stays readable. Only one of the two is
+                        displayed, so the figure counter counts it once. The
+                        drawing is decorative: the caption carries its
+                        meaning. DeferredMount reserves the final box. */}
+                    <figure className="figure-group mx-auto mt-10 hidden w-full max-w-3xl md:block lg:mx-0 lg:mt-0 lg:ml-auto lg:max-w-none">
+                        <DeferredMount className="aspect-[964/612] w-full">
+                            <HeroHubVisual />
+                        </DeferredMount>
+                        <figcaption className="sr-only">
+                            Spreadsheets and calendars, prior art search tools, Word documents and
+                            templates, and office action email flow into the Patent Operations Hub,
+                            which connects to the US, EP, and JP filings of one patent family.
+                        </figcaption>
                     </figure>
                     <figure className="figure-group mt-10 md:hidden">
                         <div aria-hidden="true" className="rounded-2xl border border-card-border bg-card-bg px-5 py-4 shadow-sm">
@@ -235,8 +241,10 @@ export default function ComparePage() {
             {/* ── 2. Comparison table ── */}
             {/* Paired with the hero's edge="bottom" ambience: this section's
                 edge="top" quarter-circles complete the half-circles across the
-                boundary, and the shared bg-page-bg-alt removes the seam. */}
-            <section className="relative overflow-hidden bg-page-bg-alt py-20 sm:py-24 lg:py-28">
+                boundary, and the shared bg-page-bg-alt removes the seam. Do
+                not put this section on white: the colour step cuts a visible
+                line through the ambience. */}
+            <section className="relative overflow-hidden bg-page-bg-alt py-20 lg:py-24">
                 <HeroAmbience edge="top" />
                 <Container className="relative z-10">
                     <FadeIn>
@@ -300,64 +308,56 @@ export default function ComparePage() {
                         <p className="mt-3 max-w-[40rem] text-sm italic leading-relaxed text-text-secondary [font-family:var(--font-body)]">
                             Legacy IP management products vary widely by vendor and product generation. This
                             comparison describes the common multi-tool setup, not any single named platform.
-                            Pricing is not published; contact us for current pricing.
+                            Starter is free during private beta; see{' '}
+                            <Link href="/pricing/" className="font-semibold not-italic text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary">
+                                pricing and plans
+                            </Link>
+                            .
                         </p>
                     </FadeIn>
                 </Container>
             </section>
 
-            {/* ── 3. FAQ ── */}
-            <section className="bg-page-bg-alt py-20 sm:py-24 lg:py-28">
+            {/* ── 3. Questions and the closing invitation, one white section ── */}
+            <section id="compare-faq" className="bg-page-bg py-20 lg:py-24">
                 <Container>
                     <FadeIn>
-                        <div className="mx-auto mb-12 max-w-2xl text-center lg:mb-16">
-                            <h2
-                                className="text-3xl font-bold tracking-tight text-text-primary sm:text-4xl lg:text-5xl"
-                                style={{ fontFamily: 'var(--font-display)' }}
-                            >
+                        <div className="mx-auto max-w-3xl text-center">
+                            <h2 className="text-3xl font-bold tracking-tight text-text-primary [font-family:var(--font-display)] sm:text-4xl">
                                 Comparison Questions
                             </h2>
-                            <p
-                                className="mt-4 text-lg leading-relaxed text-text-secondary"
-                                style={{ fontFamily: 'var(--font-body)' }}
+                            <Link
+                                href="/faq/"
+                                className="group mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary-dark [font-family:var(--font-body)]"
                             >
-                                How Design Your Invention fits next to the IP management tools teams already know.
-                            </p>
+                                View all frequently asked questions
+                                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                            </Link>
                         </div>
                     </FadeIn>
-                    <FadeIn delay={0.1}>
+                    <FadeIn delay={0.1} className="mt-8 min-w-0 lg:mt-10">
                         <FaqAccordion items={PAGE_FAQ} />
                     </FadeIn>
-                </Container>
-            </section>
 
-            {/* ── 4. Final CTA ── */}
-            <section className="py-16 sm:py-20 lg:py-24">
-                <Container>
-                    <div className="mx-auto max-w-2xl text-center">
-                        <h2
-                            className="text-2xl font-bold tracking-tight text-text-primary sm:text-3xl lg:text-4xl"
-                            style={{ fontFamily: 'var(--font-display)' }}
-                        >
-                            See the Whole Stack in One Platform
-                        </h2>
-                        <p
-                            className="mt-4 text-base leading-relaxed text-text-secondary sm:text-lg"
-                            style={{ fontFamily: 'var(--font-body)' }}
-                        >
-                            Book a walkthrough to see docketing, prior art search, AI-assisted drafting, office
-                            action response, and chemistry enrichment working together on a sample portfolio.
-                        </p>
-                        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-                            <BookDemoButton size="lg" topic="a comparison with our current IP management tools" className="w-full justify-center sm:w-auto">
-                                Book a Demo
-                            </BookDemoButton>
-                            <Button href="/docketing/" variant="link" size="lg" className="justify-center">
-                                View Patent Docketing
-                                <ArrowRight className="h-5 w-5" aria-hidden="true" />
-                            </Button>
+                    <FadeIn delay={0.1}>
+                        <div className="mx-auto mt-16 max-w-2xl text-center lg:mt-20">
+                            <h2 className="text-2xl font-bold tracking-tight text-text-primary [font-family:var(--font-display)] sm:text-3xl lg:text-4xl">
+                                See the Whole Stack in One Platform
+                            </h2>
+                            <p className="mt-4 text-base leading-relaxed text-text-secondary [font-family:var(--font-body)] sm:text-lg">
+                                Book a walkthrough on a sample portfolio.
+                            </p>
+                            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+                                <BookDemoButton size="lg" topic="a comparison with our current IP management tools" className="w-full justify-center sm:w-auto">
+                                    Book a Demo
+                                </BookDemoButton>
+                                <Button href="/pricing/" variant="link" size="lg" className="justify-center">
+                                    See Pricing and Plans
+                                    <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                                </Button>
+                            </div>
                         </div>
-                    </div>
+                    </FadeIn>
                 </Container>
             </section>
 

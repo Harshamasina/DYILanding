@@ -3,51 +3,33 @@
 ## Design Your Invention | IP Management Software for Law Firms & Pharma
 [Skip to content](https://designyourinvention.com/#main-content)
 
-# Patent Operations That Replace Your Spreadsheets, Scattered Searches, and Drafting Tools
+For IP law firms and pharma patent teams
 
-Patent docketing, prior art search, AI-assisted drafting, and office action response in one connected, audit-trailed workspace, built for law firms and IP teams. Manage provisional, PCT, and national-phase cases, track fees and deadlines, and run Part 11-aligned workflow controls for regulated teams.
+# IP Management Software for the Whole Patent Lifecycle
 
-Try Patent Search Free
+Patent docketing, prior art search, AI-assisted drafting, and office action response in one connected, audit-trailed workspace, built for law firms and IP teams.
 
 Book a Product Demo
 
-The Patent Lifecycle, In One App
+Try Patent Search Free
 
-## Take every invention from first search to final archive.
+120 M+
 
-One record follows each invention from prior art search and AI drafting through filing, prosecution, and maintenance fees. No re-keying between tools, and every change is audit-trailed.
+Patent Records Searchable
 
-Scroll to follow one record through the app.
+across 100+ patent authorities
 
-Discover
+11
 
-01 / 05
+Drafting Jurisdictions
 
-Prior art search
+from the USPTO to INPI Brazil
 
-Search patents seven ways, build the query as concepts, add papers and trials, then save the references that matter.
+42 +
 
-- Discover Prior art search Search patents seven ways, build the query as concepts, add papers and trials, then save the references that matter.
+Fee Types Tracked
 
-- Define AI-assisted drafting Turn your selected prior art and invention notes into a draft specification and claims with templates for eleven offices, from US, EP, IN, and PCT/WO to JP, CN, GB, KR, CA, AU, and BR.
-
-- File PRV, PCT, and national phase Docket provisional, PCT, and national phase cases in one family tree, with every jurisdiction and its deadlines in view. US EP IN PCT JP CN and more patent offices
-
-- Protect Office actions through grant Log office actions, track response deadlines computed from cited rules where supported, and record the grant on the same family. Office Action Grant
-
-- Maintain Maintenance fees through expiry Track US maintenance fees, foreign annuities, and grace periods in any currency, then archive the family with its full audit history. Maintenance fees Expire & Archive
-
-7
-
-Core Patent Modules
-
-Families, provisionals, PCT, national phase & more
-
-5
-
-User Roles
-
-granular RBAC built in
+across 8 categories
 
 Part 11
 
@@ -55,113 +37,77 @@ Part 11
 
 Reason-for-change, e-signature, audit history
 
-100 %
+The Patent Lifecycle, In One App
 
-Critical Actions Logged
+## Take every invention from first search to final archive.
 
-append-only change history
+No re-keying between tools, and every change is audit-trailed.
 
-Features
+Scroll to follow one record through the app.
 
-## Everything Your Patent Team Needs, From Filing to Grant
+- Discover Prior art search Search patents, papers, and trials, then save the references that matter. Explore prior art search (/patent-search/)
 
-Design Your Invention covers the full patent lifecycle: docketing, application family management, provisional (PRV), PCT, and national-phase (NPE) case management, fee and deadline tracking, prior art search, and AI-assisted drafting. Patent attorneys, IP managers, and pharma teams run their entire patent portfolio in one place, from filing to grant.
+- Define AI-assisted drafting Turn saved prior art and your invention notes into draft claims and a specification for attorney review. Explore AI patent drafting (/ai-patent-drafting/)
 
-### See Every Patent Family, From Provisional to National Phase
+- File PRV, PCT, and national phase Docket provisional, PCT, and national phase cases in one family tree, deadlines included. US EP IN PCT JP CN and more patent offices Explore patent docketing (/docketing/)
 
-- Patent Docketing Track every application, deadline, status, and jurisdiction across PRV, PCT, NPE, and national phase cases in one audit-first docket.
+- Protect Office actions through grant Log office actions, track response deadlines, and record the grant on the same family. Office Action Grant Explore office action response (/office-actions/)
 
-- Family Management See how provisionals, PCTs, continuations, and national phases connect in one visual family tree.
+- Maintain Maintenance fees through expiry Track maintenance fees, annuities, and grace periods, then archive the family with its audit history. Maintenance fees Expire & Archive See patent fee and deadline tracking (/docketing/)
 
-- Branded PDF Reports Turn the live docket into a client-ready PDF with your branding, stamped with a report ID and SHA-256 checksum verifiable against the audit log.
+Product demo video
 
-- Loss of Exclusivity Timeline Link drug products to their patent wall and regulatory floor, and see the combined protection horizon with a live what-if for annuity decisions.
+- 00:28 Patent Docketing
 
-View patent docketing features
+- 00:50 Prior Art Search
 
-### See Every Patent Family, From Provisional to National Phase
+- 01:08 AI Drafting
 
-- Patent Docketing Track every application, deadline, status, and jurisdiction across PRV, PCT, NPE, and national phase cases in one audit-first docket.
-
-- Family Management See how provisionals, PCTs, continuations, and national phases connect in one visual family tree.
-
-- Branded PDF Reports Turn the live docket into a client-ready PDF with your branding, stamped with a report ID and SHA-256 checksum verifiable against the audit log.
-
-- Loss of Exclusivity Timeline Link drug products to their patent wall and regulatory floor, and see the combined protection horizon with a live what-if for annuity decisions.
-
-View patent docketing features
-
-### Surface Every Patent Deadline Before It Becomes Urgent
-
-- Computed Deadlines Supported PCT and U.S. office-action deadlines are calculated from recorded case events under versioned, cited rules, and every date shows its work.
-
-- Office Action Tracking Track response deadlines with urgency color coding: green for on track, amber for due soon, red for overdue.
-
-- Fee Management Multi-currency annuity and patent fee tracking with grace periods and date-accurate FX rollups across the whole portfolio.
-
-- Proactive Digests and Calendar Feeds Risk-sorted daily deadline digests, a weekly stale-alert hygiene report, and private read-only feeds for Outlook, Google, and Apple Calendar.
-
-View deadline and fee tracking
-
-### Surface Every Patent Deadline Before It Becomes Urgent
-
-- Computed Deadlines Supported PCT and U.S. office-action deadlines are calculated from recorded case events under versioned, cited rules, and every date shows its work.
-
-- Office Action Tracking Track response deadlines with urgency color coding: green for on track, amber for due soon, red for overdue.
-
-- Fee Management Multi-currency annuity and patent fee tracking with grace periods and date-accurate FX rollups across the whole portfolio.
-
-- Proactive Digests and Calendar Feeds Risk-sorted daily deadline digests, a weekly stale-alert hygiene report, and private read-only feeds for Outlook, Google, and Apple Calendar.
-
-View deadline and fee tracking
-
-Live Demo
-
-## From Docketing to Office Action Response
-
-See docketing, prior art search, AI drafting, and office action response run end to end in one connected, audit-trailed workspace. Recorded with synthetic demo data.
-
-What is inside the demo
-
-- 01 Patent Docketing 00:28 Track every filing, fee, and deadline on one audit-trailed timeline.
-
-- 02 Prior Art Search 00:50 Search 100+ jurisdictions and save references to a patent family.
-
-- 03 AI Drafting 01:08 Turn selected prior art into a structured first draft for attorney review.
-
-- 04 Office Actions 01:39 Map every USPTO rejection to your claims, sign the analysis, and have the response approved by an attorney who did not last revise it.
-
-Watch Full Demo
-
-Book a Product Demo
+- 01:39 Office Actions
 
 02:35
 
-Portfolio Import
+Docketing
 
-## Migrate your patent portfolio, checked row by row
+## Everything Your Patent Team Needs, From Filing to Grant
 
-Upload the spreadsheet you already keep. DYI reads your own columns, shows you every row and what it will become, and writes nothing until you confirm. No re-keying, and no reformatting to fit a template. Or paste your USPTO numbers and build each case from its USPTO record.
+Patent docketing, family management, and fee and deadline tracking in one place, for patent attorneys, IP managers, and pharma teams.
 
-- 3.1 Upload and map: Your columns, your format. Filings, office actions and annuity fees, from XLSX or CSV, up to 5,000 rows per file. Your own column names matched to ours, and the mapping saved for next time. Dates read the way your file writes them: 31/01/2026 can only be day first.
+### See Every Patent Family, From Provisional to National Phase
 
-- 3.2 Review: See every row before anything is written. New families, provisionals, PCT filings and national cases counted first. Records already in your docket are skipped, never copied. Anything unclear, such as a date order or a status word we do not know, asked once.
+- Patent Docketing Track every application, deadline, status, and jurisdiction across PRV, PCT, NPE, and national phase cases in one audit-first docket.
 
-- 3.3 Confirm and track: A full record of what happened. Deadline emails held for up to 14 days while you check the result. Rows with a problem returned to you in a file to fix. A reason for change on every case whose status moves, and an account of the import in the audit trail.
+- Family Management See how provisionals, PCTs, continuations, and national phases connect in one visual family tree.
 
-- 3.4 Bulk USPTO import: Or start from your USPTO numbers. Paste up to 500 US application or patent numbers. See what each number will do before anything runs. Each case built from its USPTO record, with office actions added from the record afterwards.
+- Family Completeness Scoring Each family gets a 0 to 100 data-completeness score across family fields, child coverage, and child quality, so you can see which records still need work.
 
-Moving from another docketing system? Send us an export from the system you use today. We help you map its columns, you review every row, and nothing is written until you confirm. Plan your migration
+- Branded PDF Reports Turn the live docket into a client-ready PDF with your branding, stamped with a report ID and SHA-256 checksum verifiable against the audit log.
+
+- Loss of Exclusivity Timeline Link drug products to their patent wall and regulatory floor, and see the combined protection horizon with a live what-if for annuity decisions.
+
+View patent docketing features
+
+### Surface Every Patent Deadline Before It Becomes Urgent
+
+- Computed Deadlines Supported PCT and U.S. office-action deadlines are calculated from recorded case events under versioned, cited rules, and every date shows its work.
+
+- Deadline Risk Scoring Every deadline gets a 0 to 100 score from time pressure, type severity, overdue cascade, and assignment gap: red at 70 or higher, amber at 40 or higher.
+
+- Office Action Tracking Track response deadlines with urgency color coding: green for on track, amber for due soon, red for overdue.
+
+- Fee Management Multi-currency annuity and patent fee tracking with grace periods and date-accurate FX rollups across the whole portfolio.
+
+- Proactive Digests and Calendar Feeds Risk-sorted daily deadline digests, a weekly stale-alert hygiene report, and private read-only feeds for Outlook, Google, and Apple Calendar.
+
+View deadline and fee tracking
 
 Prior Art Search
 
 ## Prior Art Search, Connected to Your Patent Families
 
-Search patents across 100+ patent authorities, scientific papers and clinical trials from one search screen, then save the references that matter straight to the patent family. Need a quick lookup first? Our free public patent search needs no account.
+Search patents across 100+ patent authorities, scientific papers and clinical trials from one screen, then save what matters to the patent family.
 
 ### Search Prior Art the Way Your Team Works
-
-The prior art search inside Design Your Invention sits in the same workflow as your portfolio: build the query, read every record in place, and carry what you find into drafting.
 
 - Seven Search Modes Title and abstract, claims, inventor, applicant, publication number and compound, across 100+ patent authorities.
 
@@ -171,13 +117,15 @@ The prior art search inside Design Your Invention sits in the same workflow as y
 
 - Papers and Clinical Trials 320M+ scholarly works from OpenAlex and, in drug-discovery workspaces, 600,000+ studies from ClinicalTrials.gov.
 
+- Saved to the Patent Family Save a patent from the results or from any tab of its record. It joins the family with a relevance score, beside the family's other references.
+
 Try Patent Search Free Explore Prior Art Search
 
 AI Drafting
 
 ## AI-Powered Patent Drafting
 
-Turn the prior art you have selected into a structured first draft for attorney review in under 5 minutes. Every draft is configured for the drafting conventions of the target jurisdiction, requires attorney review before it can be exported or filed, and is captured in a complete audit trail.
+Turn the prior art you have selected into a structured first draft for attorney review in under 5 minutes.
 
 ### From Prior Art to First Draft, With Attorney Review Built In
 
@@ -189,77 +137,7 @@ Turn the prior art you have selected into a structured first draft for attorney 
 
 - Version Control & Append-Only Snapshots Generate V1, review, add instructions, regenerate V2. Each version is kept as a separate, non-editable record.
 
-Jurisdictions
-
-- US USPTO
-
-- EP EPO
-
-- IN IPO
-
-- WO WIPO
-
-- JP JPO
-
-- CN CNIPA
-
-- GB UKIPO
-
-- KR MOIP
-
-- CA CIPO
-
-- AU IP Australia
-
-- BR INPI
-
-All eleven offices are the production set today.
-
-### From Prior Art to First Draft, With Attorney Review Built In
-
-- First Draft in Under 5 Minutes Select prior art references, describe your invention, and generate a full patent specification.
-
-- Jurisdiction-Specific Drafting Guidance Configurable drafting guidance and templates for the production set (US, EP, IN, PCT/WO, JP, CN, GB, KR, CA, AU, and BR) are applied to every generation.
-
-- Mandatory Attorney Review Every AI-generated draft includes a disclaimer and requires human sign-off before filing.
-
-- Version Control & Append-Only Snapshots Generate V1, review, add instructions, regenerate V2. Each version is kept as a separate, non-editable record.
-
-Jurisdictions
-
-- US USPTO
-
-- EP EPO
-
-- IN IPO
-
-- WO WIPO
-
-- JP JPO
-
-- CN CNIPA
-
-- GB UKIPO
-
-- KR MOIP
-
-- CA CIPO
-
-- AU IP Australia
-
-- BR INPI
-
-All eleven offices are the production set today.
-
-Safeguards
-
-- Confidential AI Processing
-
-- Layered Prompt-Injection Defense
-
-- Attorney Review Required
-
-- Audit Trail per Draft
+- Confidential AI Processing Generation runs on enterprise Claude models from Anthropic, configured for confidential business workflows, with layered prompt-injection defense and an audit trail on every draft.
 
 Book a Drafting Demo
 
@@ -269,7 +147,7 @@ Office Actions
 
 ## Office Action Analysis and Response Drafting
 
-Map every rejection in a USPTO office action to the claims, limitations, and cited passages behind it, then build the response on the signed analysis. Quotations are checked against the source text, amendments are linked to support in the application as filed, and the response is approved by an attorney before it is exported for filing.
+Map every rejection in a USPTO office action to the claims, limitations, and cited passages behind it, then build the response on the signed analysis.
 
 ### From Examiner Rejection to an Attorney-Approved Response
 
@@ -281,37 +159,31 @@ Map every rejection in a USPTO office action to the claims, limitations, and cit
 
 - Attorney Sign-Off and Approval An attorney signs the analysis, and the response is approved by an attorney who did not last revise it, then locked.
 
-Coverage
-
-- US USPTO
-
-- 1.111 Non-final reply
-
-- 1.116 After-final amendment
-
-- EP EPO (planned)
-
-Built for USPTO office actions today, with EP planned next. AI drafting aids depend on capability availability and workspace policy.
-
-Safeguards
-
-- Signed Analysis
-
-- Independent Attorney Approval
-
-- Locked Approved Content
-
-- Audit Trail per Response
+- USPTO Coverage Today Built for USPTO office actions today: replies under 37 CFR 1.111 and amendments after final under 37 CFR 1.116, with EP planned next. AI drafting aids depend on capability availability and workspace policy.
 
 Book an Office Action Demo
 
 View Office Action Features
 
-Compliance
+Portfolio Import
 
-## FDA 21 CFR Part 11‑Aligned Controls, Built In, Not Bolted On
+## Migrate your patent portfolio, checked row by row
 
-Every regulated workflow is built around traceability, approval control, and immutable records. Capture reasons for change, preserve audit history, require review checkpoints, and keep every edit tied to a user, timestamp, and record.
+Upload the spreadsheet you already keep. DYI shows you every row and writes nothing until you confirm.
+
+- 5.1 Upload and map: Your columns, your format. Filings, office actions and annuity fees, from XLSX or CSV, up to 5,000 rows per file. Your own column names matched to ours, and the mapping saved for next time. Dates read the way your file writes them: 31/01/2026 can only be day first.
+
+- 5.2 Review: See every row before anything is written. New families, provisionals, PCT filings and national cases counted first. Records already in your docket are skipped, never copied. Anything unclear, such as a date order or a status word we do not know, asked once.
+
+- 5.3 Confirm and track: A full record of what happened. Deadline emails held for up to 14 days while you check the result. Rows with a problem returned to you in a file to fix. A reason for change on every case whose status moves, and an account of the import in the audit trail.
+
+- 5.4 Bulk USPTO import: Or start from your USPTO numbers. Paste up to 500 US application or patent numbers. See what each number will do before anything runs. Each case built from its USPTO record, with office actions added from the record afterwards.
+
+Plan your migration
+
+Read the patent portfolio migration guide (/blog/patent-data-migration-csv-import/)
+
+## FDA 21 CFR Part 11‑Aligned Controls, Built In
 
 - Reason-for-Change on Every Edit Critical field edits require a documented reason before saving. No silent changes.
 
@@ -324,48 +196,12 @@ Every regulated workflow is built around traceability, approval control, and imm
 - Role-Based Access Control Admin, Attorney, Paralegal, Viewer, Inventor: granular permissions enforced server-side.
 
 - Secure Document Management Version-controlled uploads with presigned downloads and full delete audit trail.
-
-- Reason-for-Change on Every Edit Critical field edits require a documented reason before saving. No silent changes.
-
-- Full Audit Trail Every change logged: who, what, when, and the before/after diff.
-
-- Electronic Signatures Re-authentication prompt before approval actions and high-risk operations.
-
-- Append-Only Audit Records Audit history is append-only. The application exposes no edit or delete path, so records stay read-only.
-
-- Role-Based Access Control Admin, Attorney, Paralegal, Viewer, Inventor: granular permissions enforced server-side.
-
-- Secure Document Management Version-controlled uploads with presigned downloads and full delete audit trail.
-
-120 M+
-
-Patent Records Searchable
-
-across 100+ patent authorities
-
-42 +
-
-Fee Types Tracked
-
-across 8 categories
-
-11
-
-Drafting Jurisdictions
-
-from the USPTO to INPI Brazil
-
-100 %
-
-Critical Edits with a Reason
-
-reason-for-change required before saving
 
 Security
 
-## Six Layers of Compliance-Native Defense
+## Six Layers of Security for Confidential Patent Work
 
-Every patent record, draft, fee event, and audit log is protected through layered controls, from confidential AI processing to tenant-scoped queries and enforced row-level security.
+Every patent record, draft, fee event, and audit log sits behind six layered controls. Choose a layer to see what it does.
 
 Enforced Row-Level Security Database-level access policies help prevent cross-tenant exposure, even from accidental or rogue queries.
 
@@ -375,99 +211,19 @@ Append-Only Audit Trails Every critical mutation records actor, timestamp, reaso
 
 Granular RBAC Admin, Attorney, Paralegal, Viewer, and Inventor roles control access by module and action.
 
-Enterprise SSO Auth0 Organizations, SAML/OIDC, and tenant-level identity controls for enterprise teams.
+Enterprise SSO Auth0 Organizations, SAML/OIDC single sign-on, multi-factor authentication, and tenant-level identity controls for enterprise teams.
 
-Confidential AI Processing AI drafting and office action drafting aids run on enterprise providers configured so invention data is processed only to produce the output you requested, under the applicable provider agreements.
-
-Plans
-
-## Pricing that scales with your portfolio
-
-Two plans built for different team sizes. Choose a self-serve start or book a guided demo for compliance-focused teams.
-
-### Starter
-
-Free during private beta
-
-Self-serve sign-up, no credit card required
-
-Best for: Solo attorneys & small IP teams
-
-Everything you need to move off spreadsheets and manage patent operations digitally.
-
-Start Free
-
-- Unlimited patent families
-
-- Provisional, PCT & national-phase modules
-
-- Office action & deadline tracking
-
-- Annuity & maintenance fees
-
-- Email deadline reminders
-
-- CSV / Excel export
-
-- Document attachments
-
-- RBAC up to 5 users
-
-- Basic audit log
-
-Advanced compliance controls available in Compliance Pro.
-
-For Regulated Teams
-
-### Compliance Pro
-
-Tailored pricing
-
-Based on users, modules, and portfolio size
-
-Best for: Pharma IP teams, biotech companies & specialty law firms
-
-Workflow controls and enterprise features for confidential, high-stakes patent work in regulated environments.
-
-Book a Compliance Demo
-
-- Everything in Starter Included
-
-- Unlimited users & roles
-
-- Append-only field-level audit trail Part 11-aligned
-
-- 21 CFR Part 11-aligned workflow controls Part 11-aligned
-
-- Electronic signatures + re-auth
-
-- Office action analysis & response USPTO
-
-- SSO / SAML integration
-
-- Foreign associate portal
-
-- Orange Book / EMA auto-sync
-
-- Portfolio import tool
-
-- Dedicated onboarding
-
-- Priority support
-
-Part 11-aligned controls are product capabilities, not a compliance certification. Validation and regulatory compliance depend on each organization’s intended use, configuration, procedures, and quality system.
-
-Need a custom enterprise plan? Contact us
+Confidential AI Processing AI drafting and office action aids run on enterprise providers configured to process invention data only for the output you request.
 
 FAQ
 
 ## Frequently Asked Questions
 
-Everything you need to know about Design Your Invention. Can't find what you're looking for? Contact our team.
+View all frequently asked questions
 
 What is Design Your Invention?
 
-Design Your Invention (DYI) is an intellectual property management software (IPMS) platform for pharma companies and IP boutique law firms. It brings multi-jurisdiction patent docketing, prior art search across 100+ patent authorities via the EPO, and AI-assisted patent drafting for US, EP, IN, PCT (WO), JP, CN, GB, KR, CA, AU, and BR into one connected, audit-trailed workspace. The architecture follows FDA 21 CFR Part 11 patterns, with tenant-scoped data isolation so each organization keeps its portfolio separate.
+Design Your Invention (DYI) is an intellectual property management software (IPMS) platform for pharma companies and IP boutique law firms. It brings multi-jurisdiction patent docketing, prior art search across 100+ patent authorities, and AI-assisted patent drafting for US, EP, IN, PCT (WO), JP, CN, GB, KR, CA, AU, and BR into one connected, audit-trailed workspace. The architecture follows FDA 21 CFR Part 11 patterns, with tenant-scoped data isolation so each organization keeps its portfolio separate.
 
 Is the platform generally available or in private beta?
 
@@ -477,33 +233,23 @@ Who is Design Your Invention for?
 
 DYI is built for pharma companies and IP boutique law firms that manage patent portfolios across multiple jurisdictions. Typical users include IP attorneys, patent paralegals, IP directors, and legal operations teams who need patent docketing, prior art search, fee and deadline tracking, and a defensible audit trail in one place, instead of spreadsheets and email.
 
-What is IP management software?
+How much does Design Your Invention cost?
 
-IP management software is a specialized platform that helps law firms, corporations, and patent teams manage their intellectual property portfolios, including patent applications, PCT filings, office actions, deadlines, fees, and compliance requirements. It replaces spreadsheets and email-based tracking with a structured, searchable, and auditable system.
+Starter is free during private beta, with self-serve sign-up and no credit card required. Compliance Pro pricing is not published yet and is tailored to your users, modules, and portfolio size. Book a demo or use the contact form and we will share current pricing for your situation. We keep Compliance Pro pricing out of marketing until it is final and public, so a quote reflects what actually applies to your team.
 
-Which controls support an FDA 21 CFR Part 11-aligned workflow?
+Is my content used to train AI models?
 
-Every edit to a critical field requires a documented reason-for-change. The audit trail logs who made each change, what changed, and when, and is append-only: the application exposes no edit or delete path on audit history. Electronic approvals require re-authentication, and role-based access control limits who can perform sensitive actions. These are product capabilities, not a compliance certification. Validation and Part 11 compliance depend on each customer intended use, configuration, procedures, training, and quality system.
+No. Invention details and prior art are sent to the model provider only to generate the draft you asked for, under an enterprise API agreement that does not permit training on customer content. Prompts carry no personal data unless an attorney puts it there, every generation is recorded against a frozen prior-art snapshot, and the retention terms, provider, and processing regions in force are shared as part of security review.
 
-Can I manage PCT and PRV filings in one place?
+What security certifications does Design Your Invention hold?
 
-Yes. The platform links PRV (provisional), PCT (international), and NPE (national phase entry) cases to their parent patent families. You can see the entire filing hierarchy in a visual family tree, track deadlines across all filing types, and manage office actions and fees from a single dashboard.
-
-Can the platform manage patents across multiple jurisdictions?
-
-Yes. Multi-jurisdiction portfolios are the core use case. Docketing covers US, PCT, EP, JP, CN, and IN, with PRV, PCT, and NPE cases linked to their parent application families so the full filing hierarchy is visible in one place. Deadlines, fees, and office actions are tracked across every jurisdiction in your portfolio, and fee analytics roll up spend with date-accurate multi-currency conversion into one reporting currency.
-
-How does the platform help reduce deadline risk?
-
-Supported statutory and procedural deadlines are derived from your case data rather than entered by hand, so they do not depend on someone remembering to add them to a calendar. Every deadline gets a 0 to 100 risk score with green, amber, and red levels, and automated email digests push what is due to the responsible owner before the date. A weekly stale-alert report also surfaces cases that are quietly going wrong without generating a hard deadline. Calculated dates are workflow aids: coverage depends on the case data you record, and a qualified patent professional remains responsible for verifying every date.
-
-View all frequently asked questions
+None yet, and we will not imply otherwise. The security program is being built around the AICPA Trust Services Criteria, but no SOC 2 Type I or Type II report has been issued and no independent security audit has been completed. What exists today is architectural: tenant-scoped authorization with database row-level security, role-based access control, encryption in transit and at rest, append-only audit history, and step-up authentication on high-risk actions.
 
 Contact
 
 ## Modernize Patent Operations With a Guided Demo
 
-See how Design Your Invention helps patent teams manage docketing, prior art search, AI-assisted drafting, compliance controls, and portfolio workflows in one connected, audit-trailed workspace.
+Tell us about your portfolio and we will walk you through Design Your Invention on a sample patent family.
 
 Prefer to watch first? See the short demo (2:35)
 
@@ -516,10 +262,6 @@ The demo
 Email
 
 sales@designyourinvention.com
-
-Headquarters
-
-United States
 
 Response Time
 
@@ -534,10 +276,6 @@ Company
 Role
 
 Select your role
-
-Portfolio Size
-
-Select portfolio size
 
 Inquiry Type
 
@@ -2595,6 +2333,8 @@ Book a Demo
 
 Explore Patent Search
 
+Spreadsheets and calendars, prior art search tools, Word documents and templates, and office action email flow into the Patent Operations Hub, which connects to the US, EP, and JP filings of one patent family.
+
 The usual stack, and one record
 
 Capability by capability
@@ -2605,7 +2345,7 @@ Legacy IP management systems (IPMS) are strong at docketing but usually stop the
 
 - Multi-jurisdiction docketing Typical legacy setup: A core strength: mature docketing, often with annuity payment services and established integrations Design Your Invention: US, PCT, EU, JP, CN, and IN docketing with provisional, PCT, and national-phase case linkage in a visual family tree
 
-- Prior art search Typical legacy setup: Usually a separate search subscription or Espacenet, with results copied back into the docket by hand Design Your Invention: Built in, querying the EPO global database across 100+ patent authorities without leaving the family view
+- Prior art search Typical legacy setup: Usually a separate search subscription or Espacenet, with results copied back into the docket by hand Design Your Invention: Built in across 100+ patent authorities, searched seven ways, with patents and papers saved to the patent family as prior art
 
 - Novelty search Typical legacy setup: A separate search vendor or a manual search, with findings summarized by hand Design Your Invention: Automated from the invention brief: references ranked and read feature by feature, each finding backed by a quoted passage
 
@@ -2635,7 +2375,7 @@ Prior art search
 
 Usually a separate search subscription or Espacenet, with results copied back into the docket by hand
 
-Built in, querying the EPO global database across 100+ patent authorities without leaving the family view
+Built in across 100+ patent authorities, searched seven ways, with patents and papers saved to the patent family as prior art
 
 Novelty search
 
@@ -2675,23 +2415,19 @@ Each organization's data kept separate at the database level, enforced by Postgr
 
 Amber marks the Part 11 compliance row. Each capability links to the page that shows it in detail.
 
-Legacy IP management products vary widely by vendor and product generation. This comparison describes the common multi-tool setup, not any single named platform. Pricing is not published; contact us for current pricing.
+Legacy IP management products vary widely by vendor and product generation. This comparison describes the common multi-tool setup, not any single named platform. Starter is free during private beta; see pricing and plans.
 
 ## Comparison Questions
 
-How Design Your Invention fits next to the IP management tools teams already know.
+View all frequently asked questions
 
 What are the alternatives to legacy IPMS tools like Clarivate, Anaqua, or AppColl for pharma IP?
 
-Teams evaluating alternatives to established IP management platforms typically want fewer disconnected tools. Design Your Invention is a modern option built for pharma companies and IP boutique law firms that unifies multi-jurisdiction patent docketing, prior art search, AI-assisted drafting, office action analysis and response, and chemistry enrichment in one connected, audit-trailed platform, rather than stitching a docketing tool together with separate search and drafting subscriptions.
-
-How is Design Your Invention different from legacy IP management software?
-
-The main difference is consolidation. Many IP teams run a docketing system, a separate prior art search tool, a drafting tool, and spreadsheets for chemistry and fees. Design Your Invention brings docketing, prior art search across 100+ patent authorities, AI-assisted drafting for US, EP, IN, PCT, JP, CN, GB, KR, CA, AU, and BR, USPTO office action analysis and response, and chemistry enrichment into one connected, audit-trailed platform with a Part 11-aligned architecture and tenant-scoped data isolation.
+Teams evaluating alternatives to established IP management platforms typically want fewer disconnected tools: many run a docketing system, a separate prior art search tool, a drafting tool, and spreadsheets for chemistry and fees. Design Your Invention is a modern option built for pharma companies and IP boutique law firms, and the main difference is consolidation. It brings docketing, prior art search across 100+ patent authorities, AI-assisted drafting for US, EP, IN, PCT, JP, CN, GB, KR, CA, AU, and BR, USPTO office action analysis and response, and chemistry enrichment into one connected, audit-trailed platform with a Part 11-aligned architecture and tenant-scoped data isolation.
 
 Does the platform replace a separate prior art search tool?
 
-For most prior art work, yes. The platform queries the EPO global patent database covering 100+ patent authorities directly inside the patent family view, with keyword, inventor, applicant, and patent-number search modes. Results save to the family with relevance scoring and attorney notes, creating an auditable prior art record without a second subscription.
+For most prior art work, yes. Prior art search is built into the platform and covers 100+ patent authorities. Patents can be searched seven ways: title and abstract, title, abstract and claims, claims, inventor, applicant, publication number, and compound. Results save to the patent family with relevance scoring and attorney notes, creating an auditable prior art record without a second subscription.
 
 Is the platform a good fit for IP boutique law firms?
 
@@ -2711,11 +2447,148 @@ With the portfolio import. Upload your own spreadsheet, in XLSX or CSV, with up 
 
 ## See the Whole Stack in One Platform
 
-Book a walkthrough to see docketing, prior art search, AI-assisted drafting, office action response, and chemistry enrichment working together on a sample portfolio.
+Book a walkthrough on a sample portfolio.
 
 Book a Demo
 
-View Patent Docketing
+See Pricing and Plans
+
+## IP Management Software Pricing and Plans
+[Skip to content](https://designyourinvention.com/pricing/#main-content)
+
+- Home
+
+- Pricing
+
+Plans
+
+# IP Management Software Pricing That Scales With Your Portfolio
+
+Starter is free during private beta. Compliance Pro adds FDA 21 CFR Part 11-aligned controls for regulated teams, with tailored pricing.
+
+## Starter
+
+Free during private beta
+
+Self-serve sign-up, no credit card required
+
+Best for: Solo attorneys & small IP teams
+
+Everything you need to move off spreadsheets and manage patent operations digitally.
+
+Start Free
+
+- Unlimited patent families
+
+- Provisional, PCT & national-phase modules
+
+- Office action & deadline tracking
+
+- Annuity & maintenance fees
+
+- Email deadline reminders
+
+- CSV / Excel export
+
+- Document attachments
+
+- RBAC up to 5 users
+
+- Basic audit log
+
+Advanced compliance controls available in Compliance Pro.
+
+For Regulated Teams
+
+## Compliance Pro
+
+Tailored pricing
+
+Based on users, modules, and portfolio size
+
+Best for: Pharma IP teams, biotech companies & specialty law firms
+
+Workflow controls and enterprise features for confidential, high-stakes patent work in regulated environments.
+
+Book a Compliance Demo
+
+- Everything in Starter Included
+
+- Unlimited users & roles
+
+- Append-only field-level audit trail Part 11-aligned
+
+- 21 CFR Part 11-aligned workflow controls Part 11-aligned
+
+- Electronic signatures + re-auth
+
+- Office action analysis & response USPTO
+
+- SSO / SAML integration
+
+- Foreign associate portal
+
+- Orange Book / EMA auto-sync
+
+- Portfolio import tool
+
+- Dedicated onboarding
+
+- Priority support
+
+Included in Compliance Pro
+
+## FDA 21 CFR Part 11‑Aligned Controls, Built In, Not Bolted On
+
+Capture reasons for change, preserve audit history, require review checkpoints, and keep every edit tied to a user, timestamp, and record.
+
+- Reason-for-Change on Every Edit Critical field edits require a documented reason before saving. No silent changes.
+
+- Full Audit Trail Every change logged: who, what, when, and the before/after diff.
+
+- Electronic Signatures Re-authentication prompt before approval actions and high-risk operations.
+
+- Append-Only Audit Records Audit history is append-only. The application exposes no edit or delete path, so records stay read-only.
+
+- Role-Based Access Control Admin, Attorney, Paralegal, Viewer, Inventor: granular permissions enforced server-side.
+
+- Secure Document Management Version-controlled uploads with presigned downloads and full delete audit trail.
+
+Part 11-aligned controls are product capabilities, not a compliance certification. They have not been independently audited, and no SOC 2 report has been issued. Validation and regulatory compliance depend on each organization’s intended use, configuration, procedures, and quality system.
+
+## Pricing and Plan Questions
+
+View all frequently asked questions
+
+How much does Design Your Invention cost?
+
+Starter is free during private beta, with self-serve sign-up and no credit card required. Compliance Pro pricing is not published yet and is tailored to your users, modules, and portfolio size. Book a demo or use the contact form and we will share current pricing for your situation. We keep Compliance Pro pricing out of marketing until it is final and public, so a quote reflects what actually applies to your team.
+
+Is the Starter plan really free?
+
+Yes, during private beta. Sign-up is self-serve and no credit card is required. Starter covers unlimited patent families, the provisional, PCT, and national-phase modules, office action and deadline tracking, annuity and maintenance fees, email deadline reminders, CSV and Excel export, document attachments, role-based access for up to 5 users, and a basic audit log.
+
+How is Compliance Pro priced?
+
+Compliance Pro pricing is tailored to the number of users, the modules you need, and the size of your portfolio. It is not published yet. Book a compliance demo and we will walk through your workflow and share current pricing for your team.
+
+Which plan includes the FDA 21 CFR Part 11-aligned controls?
+
+Compliance Pro. It adds reason-for-change on critical edits, an append-only field-level audit trail, and electronic signatures with re-authentication, alongside unlimited users and roles and SSO. Starter includes a basic audit log and role-based access for up to 5 users. Part 11-aligned controls are product capabilities, not a compliance certification: they have not been independently audited, and no SOC 2 report has been issued.
+
+Is the platform generally available or in private beta?
+
+The full IP management platform is in private beta and under active development, so features can change during the beta. The public patent search tool is live and free to use today. If you want early access to the platform, book a demo or use the contact form and we will talk through your workflow and the current beta scope.
+
+What security certifications does Design Your Invention hold?
+
+None yet, and we will not imply otherwise. The security program is being built around the AICPA Trust Services Criteria, but no SOC 2 Type I or Type II report has been issued and no independent security audit has been completed. What exists today is architectural: tenant-scoped authorization with database row-level security, role-based access control, encryption in transit and at rest, append-only audit history, and step-up authentication on high-risk actions.
+
+## Not Sure Which Plan Fits?
+
+Book a walkthrough and we will share current pricing for your team.
+
+Book a Demo
 
 ## IP Management Software FAQ
 [Skip to content](https://designyourinvention.com/faq/#main-content)
@@ -2732,7 +2605,7 @@ What Design Your Invention is, who it is for, the jurisdictions it covers, and h
 
 What is Design Your Invention?
 
-Design Your Invention (DYI) is an intellectual property management software (IPMS) platform for pharma companies and IP boutique law firms. It brings multi-jurisdiction patent docketing, prior art search across 100+ patent authorities via the EPO, and AI-assisted patent drafting for US, EP, IN, PCT (WO), JP, CN, GB, KR, CA, AU, and BR into one connected, audit-trailed workspace. The architecture follows FDA 21 CFR Part 11 patterns, with tenant-scoped data isolation so each organization keeps its portfolio separate.
+Design Your Invention (DYI) is an intellectual property management software (IPMS) platform for pharma companies and IP boutique law firms. It brings multi-jurisdiction patent docketing, prior art search across 100+ patent authorities, and AI-assisted patent drafting for US, EP, IN, PCT (WO), JP, CN, GB, KR, CA, AU, and BR into one connected, audit-trailed workspace. The architecture follows FDA 21 CFR Part 11 patterns, with tenant-scoped data isolation so each organization keeps its portfolio separate.
 
 Is the platform generally available or in private beta?
 
@@ -2820,7 +2693,19 @@ Look for a platform that covers your whole workflow in one place rather than a d
 
 How much does Design Your Invention cost?
 
-Pricing is not published yet and is tailored to your team size and portfolio. Book a demo or use the contact form and we will share current pricing for your situation. We keep pricing out of marketing until it is final and public, so a quote reflects what actually applies to your team.
+Starter is free during private beta, with self-serve sign-up and no credit card required. Compliance Pro pricing is not published yet and is tailored to your users, modules, and portfolio size. Book a demo or use the contact form and we will share current pricing for your situation. We keep Compliance Pro pricing out of marketing until it is final and public, so a quote reflects what actually applies to your team.
+
+Is the Starter plan really free?
+
+Yes, during private beta. Sign-up is self-serve and no credit card is required. Starter covers unlimited patent families, the provisional, PCT, and national-phase modules, office action and deadline tracking, annuity and maintenance fees, email deadline reminders, CSV and Excel export, document attachments, role-based access for up to 5 users, and a basic audit log.
+
+How is Compliance Pro priced?
+
+Compliance Pro pricing is tailored to the number of users, the modules you need, and the size of your portfolio. It is not published yet. Book a compliance demo and we will walk through your workflow and share current pricing for your team.
+
+Which plan includes the FDA 21 CFR Part 11-aligned controls?
+
+Compliance Pro. It adds reason-for-change on critical edits, an append-only field-level audit trail, and electronic signatures with re-authentication, alongside unlimited users and roles and SSO. Starter includes a basic audit log and role-based access for up to 5 users. Part 11-aligned controls are product capabilities, not a compliance certification: they have not been independently audited, and no SOC 2 report has been issued.
 
 How does Design Your Invention compare to legacy tools like Anaqua, Clarivate, or AppColl?
 
@@ -2859,11 +2744,35 @@ Topics
 
 - Compliance
 
-26 articles across every topic
+29 articles across every topic
 
 Filter by topic
 
-All topics (26)
+All topics (29)
+
+Data Migration
+
+## DD/MM or MM/DD? How Date Formats in Patent Spreadsheets Move Your Deadlines
+
+Why 03/04/2025 is the most common silent error in a patent data migration, which date formats are safe, and an evidence-based method for reading ambiguous dates without guessing.
+
+Dec 19, 2026 8 min read
+
+Data Migration
+
+## Bringing Office Action and Annuity History Into a New Docket Without False Alarms
+
+The five decisions that keep a history import from flooding attorneys with false overdue alerts: open versus finished office actions, past-due items, assignees, deadline emails and case status changes.
+
+Dec 19, 2026 9 min read
+
+Data Migration
+
+## The First 14 Days After a Docketing Migration: A Verification Checklist
+
+A day-by-day checklist for the two weeks after you move a patent docket: reconcile the counts, work the rows that did not import, check deadlines and families, then run both dockets before you switch.
+
+Dec 19, 2026 8 min read
 
 Patent Search
 

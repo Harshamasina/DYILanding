@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Building2, FileCheck2, Fingerprint, KeyRound, Lock, Sparkles, UsersRound } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { BrandLogoLink } from '@/components/ui/BrandLogoLink';
 import { SectionMark } from '@/components/ui/SectionMark';
@@ -11,14 +11,6 @@ function LinkedInIcon({ className }: { className?: string }) {
     return (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className}>
             <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-        </svg>
-    );
-}
-
-function XSocialIcon({ className }: { className?: string }) {
-    return (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className}>
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
         </svg>
     );
 }
@@ -74,29 +66,15 @@ function GrokIcon({ className }: { className?: string }) {
     );
 }
 
-/* Badges describe controls that exist in the product today. No badge may
-   imply an independent audit or certification the company does not hold:
-   security assurance reports are not issued yet, so the strip carries a
-   plain-language qualifier underneath. */
-const TRUST_BADGES = [
-    { label: 'Tenant-Isolated Data', icon: Building2 },
-    { label: 'Part 11-Aligned Controls', icon: FileCheck2 },
-    { label: 'Enterprise SSO', icon: KeyRound },
-    { label: 'AES-256 Encryption', icon: Lock },
-    { label: 'MFA Support', icon: Fingerprint },
-    { label: 'Role-Based Access Control', icon: UsersRound },
-] as const;
-
 const STATIC_FOOTER_LINKS = {
     Product: [
-        { label: 'Features', href: '/#features' },
         { label: 'Patent Search', href: '/patent-search/' },
         { label: 'AI Patent Drafting', href: '/ai-patent-drafting/' },
         { label: 'Office Action Analysis & Response', href: '/office-actions/' },
         { label: 'Patent Docketing', href: '/docketing/' },
         { label: 'Compare vs Legacy IPMS', href: '/compare/' },
         { label: 'Compliance', href: '/#compliance' },
-        { label: 'Pricing', href: '/#pricing' },
+        { label: 'Pricing', href: '/pricing/' },
     ],
     Company: [
         { label: 'Contact', href: '/#contact' },
@@ -112,7 +90,6 @@ const STATIC_FOOTER_LINKS = {
 
 const SOCIAL_LINKS = [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/company/design-your-invention/', icon: LinkedInIcon },
-    { label: 'X', href: '#', icon: XSocialIcon },
     { label: 'YouTube', href: 'https://www.youtube.com/@designyourinventionllc', icon: YouTubeIcon },
 ] as const;
 
@@ -204,7 +181,7 @@ export function Footer() {
                 <Container>
                     <div className="rounded-2xl border border-primary/15 bg-navy-light p-8 sm:p-10 lg:p-12 shadow-2xl shadow-primary/10 mb-12 sm:-mb-35">
                         <div className="flex flex-col lg:flex-row gap-10 lg:gap-16">
-                            {/* Left: Trust Badges */}
+                            {/* Left: heading and scope note */}
                             <div className="flex-[3]">
                                 <SectionMark id="tree-end" tone="compliance" dark numbered={false} className="mb-4">
                                     Enterprise Trust
@@ -215,35 +192,14 @@ export function Footer() {
                                 >
                                     Built for teams that can&apos;t afford to compromise on security
                                 </h3>
-                                {/* The scope note sits under the heading, before the
-                                    controls, so the card ends on the controls and the
-                                    signed statement rather than on a caveat. */}
-                                <p className="-mt-3 mb-6 max-w-xl text-xs leading-relaxed text-white/65 [font-family:var(--font-body)]">
+                                {/* The scope note. The individual controls are set
+                                    out in the Compliance ribbon and the Security
+                                    section above, so they are not listed again. */}
+                                <p className="-mt-3 max-w-xl text-sm leading-relaxed text-white/70 [font-family:var(--font-body)]">
                                     Controls shown reflect the current product
                                     architecture during private beta. Independent
                                     security assurance reports have not been issued yet.
                                 </p>
-                                {/* Each control carries its mark in a thin seal ring, as
-                                    in the Security section. On hover the tile's corners
-                                    take registration marks and the ring fills. */}
-                                <ul className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-3">
-                                    {TRUST_BADGES.map(({ label, icon: Icon }) => (
-                                        <li
-                                            key={label}
-                                            className="hover-crop crop-dark group flex items-center gap-3 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2.5 transition-colors duration-300 hover:border-primary-light/30 hover:bg-white/[0.06]"
-                                        >
-                                            <span
-                                                aria-hidden="true"
-                                                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 text-primary-light transition-colors duration-300 group-hover:border-primary-light/70 group-hover:bg-primary-light/15 group-hover:text-white"
-                                            >
-                                                <Icon className="h-4 w-4" strokeWidth={1.6} />
-                                            </span>
-                                            <span className="text-xs leading-snug text-white/85 [font-family:var(--font-body)] sm:text-[13px]">
-                                                {label}
-                                            </span>
-                                        </li>
-                                    ))}
-                                </ul>
                             </div>
 
                             {/* Right: Positioning statement */}
@@ -259,9 +215,6 @@ export function Footer() {
                                         Built for regulated patent teams handling
                                         confidential invention data, audit-sensitive
                                         workflows, and multi-jurisdiction portfolios.
-                                    </p>
-                                    <p className="mt-4 text-xs text-white/65 [font-family:var(--font-body)]">
-                                        Design Your Invention Team, IP Management Platform
                                     </p>
                                 </div>
                             </div>
@@ -302,11 +255,10 @@ export function Footer() {
                                 className="mt-5 text-[15px] leading-relaxed text-text-on-dark/60 max-w-md"
                                 style={{ fontFamily: 'var(--font-body)' }}
                             >
-                                Compliance-native patent operations software for law
-                                firms, pharma teams, and biotech companies
-                                combining docketing, portfolio management, AI-assisted
-                                drafting, and audit-ready workflows in one secure
-                                platform.
+                                IP management software for law firms, pharma
+                                teams, and biotech companies: patent docketing,
+                                prior art search, AI-assisted drafting, and office
+                                action response in one audit-trailed workspace.
                             </p>
 
                             {/* Social Icons */}
@@ -384,8 +336,19 @@ export function Footer() {
                         ))}
                     </div>
 
+                    <picture>
+                        <source media="(prefers-reduced-motion: reduce)" srcSet="/jurisdiction-map.svg#still" />
+                        <Image
+                            src="/jurisdiction-map.svg"
+                            alt=""
+                            width={1260}
+                            height={375}
+                            className="pointer-events-none mx-auto mt-4 h-auto w-full max-w-[930px] select-none xl:relative xl:left-[3.5%] xl:-mt-16"
+                        />
+                    </picture>
+
                     {/* Copyright Bar */}
-                    <div className="border-t border-white/10 mt-16 py-8">
+                    <div className="border-t border-white/10 py-8">
                         <p
                             className="text-xs text-text-on-dark/60 text-center"
                             style={{ fontFamily: 'var(--font-body)' }}

@@ -17,7 +17,7 @@ const breadcrumbSchema = {
         { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
         { '@type': 'ListItem', position: 2, name: 'Features', item: `${SITE_URL}/#features` },
         { '@type': 'ListItem', position: 3, name: 'Compliance', item: `${SITE_URL}/#compliance` },
-        { '@type': 'ListItem', position: 4, name: 'Pricing', item: `${SITE_URL}/#pricing` },
+        { '@type': 'ListItem', position: 4, name: 'Pricing', item: `${SITE_URL}/pricing/` },
         { '@type': 'ListItem', position: 5, name: 'FAQ', item: `${SITE_URL}/#faq` },
     ],
 };

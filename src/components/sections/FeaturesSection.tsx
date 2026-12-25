@@ -3,13 +3,24 @@ import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { AnimatedFamiliesTable } from '@/components/ui/AnimatedFamiliesTable';
 import { AnimatedCalendar } from '@/components/ui/AnimatedCalendar';
-import { MockupHalo } from '@/components/ui/MockupHalo';
+import { FigureFrame } from '@/components/ui/FigureFrame';
 import { DeferredMount } from '@/components/motion/DeferredMount';
 import { FadeIn } from '@/components/motion/FadeIn';
 import { SectionMark } from '@/components/ui/SectionMark';
-import { ReferenceList, type ReferenceItem } from '@/components/ui/ReferenceList';
+import { type ReferenceItem } from '@/components/ui/ReferenceList';
+import { ReferenceAccordion } from '@/components/ui/ReferenceAccordion';
 
 type MockupType = 'families' | 'calendar';
+
+/* Each screen sits on the same dotted frame as the hero's product window.
+   The frame's margin (12, 16, 20px) comes out of the screen's own height,
+   so a framed figure is exactly as tall as the bare screen was (families
+   440/480/520, calendar 520/540/560) and still lines up with its notes. */
+const FRAME_PADDING = 'p-3 sm:p-4 lg:p-5';
+const SCREEN_HEIGHT: Record<MockupType, string> = {
+    families: 'h-[416px] sm:h-[448px] lg:h-[480px]',
+    calendar: 'h-[496px] sm:h-[508px] lg:h-[520px]',
+};
 
 interface FeatureRow {
     heading: string;
@@ -22,6 +33,10 @@ interface FeatureRow {
     ctaHref: string;
 }
 
+/* Two figures, five notes each, which makes a column of notes as tall as
+   the figure beside it. The notes are an accordion: all five titles
+   show, one description is open at a time, and every description stays in
+   the markup for crawlers. */
 const FEATURE_ROWS: FeatureRow[] = [
     {
         mockupSide: 'right',
@@ -41,6 +56,11 @@ const FEATURE_ROWS: FeatureRow[] = [
                 title: 'Family Management',
                 description:
                     'See how provisionals, PCTs, continuations, and national phases connect in one visual family tree.',
+            },
+            {
+                title: 'Family Completeness Scoring',
+                description:
+                    'Each family gets a 0 to 100 data-completeness score across family fields, child coverage, and child quality, so you can see which records still need work.',
             },
             {
                 title: 'Branded PDF Reports',
@@ -67,6 +87,11 @@ const FEATURE_ROWS: FeatureRow[] = [
                 title: 'Computed Deadlines',
                 description:
                     'Supported PCT and U.S. office-action deadlines are calculated from recorded case events under versioned, cited rules, and every date shows its work.',
+            },
+            {
+                title: 'Deadline Risk Scoring',
+                description:
+                    'Every deadline gets a 0 to 100 score from time pressure, type severity, overdue cascade, and assignment gap: red at 70 or higher, amber at 40 or higher.',
             },
             {
                 title: 'Office Action Tracking',
@@ -100,9 +125,9 @@ function FeatureRowBlock({ row, index }: { row: FeatureRow; index: number }) {
     );
 
     const cardsColumn = (
-        <div className="flex flex-col h-full">
+        <div className="flex h-full min-w-0 flex-col lg:justify-center">
             {heading}
-            <ReferenceList items={row.features} baseDelay={index * 0.15} />
+            <ReferenceAccordion items={row.features} titleAs="h4" baseDelay={index * 0.15} />
             <FadeIn delay={index * 0.15 + row.features.length * 0.08}>
                 <div className="mt-6 pl-15">
                     <Button
@@ -120,47 +145,27 @@ function FeatureRowBlock({ row, index }: { row: FeatureRow; index: number }) {
     );
 
     const mockup = (
-        <FadeIn delay={index * 0.15 + 0.1} className="h-full">
+        <FadeIn delay={index * 0.15 + 0.1} className={`h-full min-w-0 ${row.mockupSide === 'left' ? 'lg:order-first' : ''}`}>
             <div className="flex flex-col items-center justify-center h-full">
-                <DeferredMount
-                    className={
-                        row.mockup === 'families'
-                            ? 'relative w-full h-[440px] sm:h-[480px] lg:h-[520px]'
-                            : 'relative w-full h-[520px] sm:h-[540px] lg:h-[560px]'
-                    }
-                >
-                    <MockupHalo>
-                        {row.mockup === 'families' ? <AnimatedFamiliesTable /> : <AnimatedCalendar />}
-                    </MockupHalo>
-                </DeferredMount>
+                <FigureFrame className={FRAME_PADDING}>
+                    <DeferredMount className={`relative w-full ${SCREEN_HEIGHT[row.mockup]}`}>
+                        {row.mockup === 'families'
+                            ? <AnimatedFamiliesTable heightClass={SCREEN_HEIGHT.families} />
+                            : <AnimatedCalendar heightClass={SCREEN_HEIGHT.calendar} />}
+                    </DeferredMount>
+                </FigureFrame>
             </div>
         </FadeIn>
     );
 
-    const isMockupRight = row.mockupSide === 'right';
-
     return (
-        <div className="figure-group">
-            {/* Desktop layout - items-stretch so the mockup column matches
-                the (heading + cards) height on the other side. */}
-            <div className="hidden lg:grid lg:grid-cols-2 gap-12 items-stretch">
-                {isMockupRight ? (
-                    <>
-                        {cardsColumn}
-                        {mockup}
-                    </>
-                ) : (
-                    <>
-                        {mockup}
-                        {cardsColumn}
-                    </>
-                )}
-            </div>
-            {/* Mobile layout - heading + cards, then mockup */}
-            <div className="lg:hidden space-y-8">
-                {cardsColumn}
-                {mockup}
-            </div>
+        /* One grid for every width, so the heading, notes and figure are in
+           the page once: notes then figure on phones, two columns on
+           desktop with the figure on the side the row asks for. Stretch
+           keeps the notes centred against the figure's height. */
+        <div className="figure-group grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-12">
+            {cardsColumn}
+            {mockup}
         </div>
     );
 }
@@ -169,12 +174,12 @@ export function FeaturesSection() {
     return (
         <section
             id="features"
-            className="relative overflow-hidden py-24 lg:py-32"
+            className="relative overflow-hidden pt-16 pb-24 lg:pt-20 lg:pb-32"
         >
             <Container>
                 {/* Section Heading */}
                 <SectionMark id="tree-features" className="mb-6">
-                    Features
+                    Docketing
                 </SectionMark>
                 <FadeIn treeNode="tree-features">
                     <div className="max-w-2xl mb-16 lg:mb-20">
@@ -191,12 +196,9 @@ export function FeaturesSection() {
                             className="mt-4 max-w-[40rem] text-lg text-text-secondary leading-relaxed"
                             style={{ fontFamily: 'var(--font-body)' }}
                         >
-                            Design Your Invention covers the full patent lifecycle:
-                            docketing, application family management, provisional (PRV), PCT, and national-phase (NPE) case
-                            management, fee and deadline tracking, prior art search, and
-                            AI-assisted drafting. Patent attorneys, IP managers, and
-                            pharma teams run their entire patent portfolio in one place,
-                            from filing to grant.
+                            Patent docketing, family management, and fee and deadline
+                            tracking in one place, for patent attorneys, IP managers,
+                            and pharma teams.
                         </p>
                     </div>
                 </FadeIn>

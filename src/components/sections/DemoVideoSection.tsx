@@ -1,25 +1,25 @@
 import { Container } from '@/components/ui/Container';
-import { FadeIn } from '@/components/motion/FadeIn';
 import { DemoVideoJsonLd } from '@/components/seo/DemoVideoJsonLd';
 import { DemoVideoShowcase } from '@/components/ui/DemoVideoShowcase';
-import { SectionMark } from '@/components/ui/SectionMark';
 
 /**
- * Inline product-demo section. Sits between Features and the per-pillar
- * deep-dives (Import / Search / AI Drafting): Features tells, this section
- * shows the pillars working together (docketing, search, drafting, office
- * actions, security), then each section drills in.
+ * Inline product demo. It sits directly under the patent lifecycle and reads
+ * as its second half: the lifecycle names the five stages, the film shows
+ * them working together. For that reason it carries no heading, no section
+ * mark and no node on the tree spine, and the spine itself starts below it;
+ * Features is the first numbered section.
  *
- * The video itself only loads when a trigger opens the shared modal, so this
- * section ships a poster and chapter list (cheap markup) plus VideoObject
- * JSON-LD, keeping it within the page's performance budget.
+ * The id stays: the VideoObject JSON-LD and the sticky watch-demo pill both
+ * point at #demo-video. The video itself only loads when a trigger opens the
+ * shared modal, so this ships a poster and four chapter buttons (cheap
+ * markup) plus the JSON-LD, within the page's performance budget.
  */
 export function DemoVideoSection() {
     return (
         <section
             id="demo-video"
             aria-label="Product demo"
-            className="relative overflow-hidden py-24 lg:py-32 bg-page-bg"
+            className="relative overflow-hidden bg-page-bg pt-6 pb-16 lg:pt-8 lg:pb-20"
         >
             {/* Subtle background pattern, matches ImportSection */}
             <div
@@ -34,31 +34,6 @@ export function DemoVideoSection() {
             <DemoVideoJsonLd />
 
             <Container className="relative">
-                {/* Section heading — tree branch anchor */}
-                <SectionMark id="tree-demo" className="mb-6">
-                    Live Demo
-                </SectionMark>
-
-                <FadeIn treeNode="tree-demo">
-                    <div className="max-w-3xl mb-12 lg:mb-16">
-                        <h2
-                            className="text-3xl font-bold tracking-tight text-text-primary sm:text-4xl lg:text-5xl"
-                            style={{ fontFamily: 'var(--font-display)' }}
-                        >
-                            From Docketing to{' '}
-                            <span className="accent-amend">Office Action Response</span>
-                        </h2>
-                        <p
-                            className="mt-4 max-w-[40rem] text-lg text-text-secondary leading-relaxed"
-                            style={{ fontFamily: 'var(--font-body)' }}
-                        >
-                            See docketing, prior art search, AI drafting, and office
-                            action response run end to end in one connected,
-                            audit-trailed workspace. Recorded with synthetic demo data.
-                        </p>
-                    </div>
-                </FadeIn>
-
                 <DemoVideoShowcase />
             </Container>
         </section>

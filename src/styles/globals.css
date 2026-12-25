@@ -191,50 +191,6 @@ html {
     color: white;
 }
 
-/* Branded route loading indicator */
-.loading-glyph {
-    overflow: visible;
-}
-
-.loading-glyph__orbit,
-.loading-glyph__spark {
-    transform-box: fill-box;
-    transform-origin: center;
-}
-
-.loading-glyph__spark {
-    opacity: 0.72;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .loading-glyph__orbit {
-        animation: loading-glyph-orbit 1.25s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-    }
-
-    .loading-glyph__spark {
-        animation: loading-glyph-spark 1.25s ease-in-out infinite;
-    }
-}
-
-@keyframes loading-glyph-orbit {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-@keyframes loading-glyph-spark {
-    0%,
-    100% {
-        opacity: 0.48;
-        transform: scale(0.82) rotate(0deg);
-    }
-
-    50% {
-        opacity: 1;
-        transform: scale(1) rotate(45deg);
-    }
-}
-
 /* Patent lifecycle
    On desktop, PatentLifecycleSection sets data-state on each stage group and
    data-reveal on each milestone group from its animation loop. Without JS
@@ -1312,5 +1268,74 @@ html {
 
     .mockup-caret {
         animation: mockup-caret 0.8s step-end infinite;
+    }
+}
+
+/* Hero figure frame: a band of brighter dots that crosses the dotted ground
+   from left to right and back (FigureFrame, wave). The band is 40% of the
+   frame wide and travels from just off the left edge to just off the right.
+   The dot layer inside it is as wide as the frame (250% of the band) and
+   moves the opposite way by the same distance, so its dots stay on the
+   frame's 16px grid while the band's soft edges pass over them. Flat on
+   purpose: a raised, shadowed version was tried and did not read as real.
+   Transforms only. */
+.frame-wave {
+    display: none;
+}
+
+.frame-wave-band {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 40%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 50%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 50%, transparent);
+    transform: translateX(-100%);
+    will-change: transform;
+}
+
+.frame-wave-dots {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 250%;
+    background-image: radial-gradient(rgba(79, 70, 229, 0.62) 1.5px, transparent 1.8px);
+    background-size: 16px 16px;
+    transform: translateX(40%);
+    will-change: transform;
+}
+
+@keyframes frame-wave-band {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(250%);
+    }
+}
+
+@keyframes frame-wave-dots {
+    from {
+        transform: translateX(40%);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .frame-wave {
+        display: block;
+    }
+
+    .frame-wave-band {
+        animation: frame-wave-band 6s ease-in-out infinite alternate;
+    }
+
+    .frame-wave-dots {
+        animation: frame-wave-dots 6s ease-in-out infinite alternate;
     }
 }

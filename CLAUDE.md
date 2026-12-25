@@ -21,7 +21,7 @@ The npm package name in `package.json` is `Design Your Invention-landing`. On th
 - Ranks on Google and AI search engines for IP management keywords (primary goal)
 - Converts visitors into demo requests and contact messages (forms post to the Search API)
 - Sends traffic to the free public patent search tool at `https://search.designyourinvention.com` (`SEARCH_APP_URL` in `src/lib/constants.ts`)
-- Links the Starter pricing tier to `https://app.designyourinvention.com/auth/sign-in` (`src/components/sections/PricingSection.tsx`)
+- Links the Starter pricing tier to `https://app.designyourinvention.com/auth/sign-in` (`src/components/sections/PricingPlans.tsx`, on `/pricing/`)
 
 ### What the Site Does NOT Do
 - No authentication, no protected routes, no user sessions
@@ -85,7 +85,7 @@ Private beta, pre-seed, no paid customers. Part 11-**aligned** controls: not cer
 1. **Semantic HTML.** Exactly ONE `<h1>` per page. Sequential heading hierarchy. Use `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`, not div soup.
 2. **Metadata on every page.** Unique title, description, OpenGraph, Twitter card, canonical, robots. Sub-pages use `buildMetadata()` from `src/lib/metadata.ts`; the root defaults are in `src/app/layout.tsx`.
 3. **OG images.** Generated at build by `src/app/og/[key]/image.png/route.tsx` (`force-static`). A new page needs a card in `src/lib/og-cards.ts` (blog and careers cards are derived automatically).
-4. **JSON-LD.** `src/components/seo/JsonLd.tsx` (in the root layout) emits Organization, WebSite and SoftwareApplication. Each page adds its own: `HomeJsonLd` (BreadcrumbList + FAQPage), `FaqPageJsonLd`, `DocketingJsonLd`, `PatentSearchJsonLd`, `AiDraftingJsonLd`, `OfficeActionJsonLd`, `CompareJsonLd`, `DemoVideoJsonLd`, `src/components/blog/BlogJsonLd.tsx`; careers pages inline ItemList / JobPosting.
+4. **JSON-LD.** `src/components/seo/JsonLd.tsx` (in the root layout) emits Organization, WebSite and SoftwareApplication. Each page adds its own: `HomeJsonLd` (BreadcrumbList + FAQPage), `FaqPageJsonLd`, `DocketingJsonLd`, `PatentSearchJsonLd`, `AiDraftingJsonLd`, `OfficeActionJsonLd`, `CompareJsonLd`, `PricingJsonLd` (BreadcrumbList + FAQPage), `DemoVideoJsonLd`, `src/components/blog/BlogJsonLd.tsx`; careers pages inline ItemList / JobPosting.
 5. **Image SEO.** Descriptive keyword-aware `alt` text. SVG for icons, logos and illustrations (most visuals are TSX/SVG components). WebP for new raster images. Always set `width`/`height`.
 6. **Internal linking.** Anchor IDs on sections. Footer links to all pages. Descriptive link text. Breadcrumb JSON-LD on sub-pages.
 7. **Content quality.** Write for humans first. Primary keyword in the first 100 words. Unique content per page.
@@ -144,21 +144,22 @@ Homepage only, and only at viewport width >= 1360px (hidden below). It is a `div
 /ai-patent-drafting/      AI patent drafting product page
 /office-actions/          Office action analysis and response
 /compare/                 DYI vs legacy IPMS
+/pricing/                 Plans (Starter, Compliance Pro) and the six Part 11-aligned controls
 /faq/                     Full FAQ (data in src/lib/faq-data.ts)
-/blog/, /blog/[slug]/     Blog; posts are TSX in src/content/blog/ (26 today), indexed in index.ts
+/blog/, /blog/[slug]/     Blog; posts are TSX in src/content/blog/ (29 today), indexed in index.ts
 /careers/, /careers/[slug]/  Roles from src/data/careers.json; apply is a mailto link
 /support/, /privacy/, /terms/
 /og/[key]/image.png       Build-time OG images (excluded from sitemap)
 ```
 
-There are no `/pricing/` or `/contact/` pages; pricing and contact are homepage sections. Top nav (`NAV_LINKS` in `src/lib/constants.ts`): `/#compliance`, `/#security`, `/#pricing`, `/#contact`, plus a Features mega-menu and a Company menu (Blog, Support, Careers) in `Header.tsx`.
+There is no `/contact/` page; contact is a homepage section. Pricing is its own page, `/pricing/`. Top nav (`NAV_LINKS` in `src/lib/constants.ts`): `/#compliance`, `/#security`, `/#contact`, plus a Features mega-menu and a Company menu (Pricing, Blog, Support, Careers) in `Header.tsx`.
 
 ### Project Structure
 `src/components/` has `sections/` (page sections), `ui/` (primitives, animated mockups, modals), `layout/` (Header, Footer), `seo/` (JSON-LD), `motion/` (FadeIn, TreeSpine, HashScroll, DeferredMount), `illustrations/`, `blog/`, `og/`. `src/lib/` holds constants, the API client, validation, metadata and OG helpers. Blog posts are code: adding one means a new `.tsx` in `src/content/blog/` plus an entry in `index.ts`.
 
 ### Forms and lead handoff
 - **Contact form:** `src/components/sections/ContactForm.tsx` (in `CtaSection`, `#contact`) calls `submitContactMessage`, POST `{NEXT_PUBLIC_API_URL}/public/contact-messages`.
-- **Book a demo:** `src/components/ui/BookDemoModal.tsx` (opened from Header, Hero, Pricing and product pages) calls `submitDemoRequest`, POST `{NEXT_PUBLIC_API_URL}/public/demo-requests`.
+- **Book a demo:** `src/components/ui/BookDemoModal.tsx` (opened from Header, Hero, the pricing page and product pages) calls `submitDemoRequest`, POST `{NEXT_PUBLIC_API_URL}/public/demo-requests`.
 - Both send JSON with an `Idempotency-Key` header (`crypto.randomUUID()`), a Turnstile token (`TurnstileWidget.tsx`) and a `_hp_field` honeypot. Client checks are in `src/lib/validation.ts`.
 - The receiver is the Search API (`../DYISearchBackend`). `ROLE_OPTIONS`, `INQUIRY_TYPE_OPTIONS` and `PORTFOLIO_SIZE_OPTIONS` values in `src/lib/constants.ts` must match the enums in `DYISearchBackend/src/schemas/contactMessage.ts` and `demoRequest.ts`, or submissions fail with `validation_error`. Staff read the leads in SuperAdmin through the DYI backend.
 
@@ -166,12 +167,15 @@ There are no `/pricing/` or `/contact/` pages; pricing and contact are homepage 
 
 ## Homepage Sections (`src/app/page.tsx`)
 
-Hero, Stats, Features, Demo Video, Import, Patent Search, AI Drafting, Office Actions, Compliance, Stats, Security, Pricing, FAQ, Contact (CTA + form), then the footer trust card.
+Hero (with the stats strip), Patent Lifecycle, Demo Video, Features, Patent Search, AI Drafting, Office Actions, Import, the Compliance ribbon, Security, FAQ, Contact (CTA + form), then the footer trust card.
 
-- **Hero:** `<h1>` "Patent Operations That Replace Your Spreadsheets, Scattered Searches, and Drafting Tools". CTAs: "Try Patent Search Free" (search app) and "Book a Product Demo" (modal). "IP Management Software" is carried by the page title.
-- **Features:** 8 cards (`FeaturesSection.tsx`), each an `<article>` with `<h3>`.
-- **Compliance:** `<h2>` on "FDA 21 CFR Part 11-Aligned Controls". Targets pharma.
-- **Pricing:** 2 tiers: Starter (free during private beta, links to app sign-in) and Compliance Pro (tailored, opens the demo modal).
+- **Hero:** `<h1>` "IP Management Software for the Whole Patent Lifecycle". CTAs: "Book a Product Demo" (modal, primary) and "Try Patent Search Free" (search app), in one centred column. Under them, `HeroProductFigure` (in `HeroProductWindow.tsx`) is a product window on a dotted figure frame, with live popup cards at its corners on large screens; a switch in its title bar shows the animated dashboard (default) or one patent family record. The hub animation (`HeroHubVisual`) is now the hero figure on `/compare/`. One stats strip (`HOME_STATS`, `StatsSection embedded`) sits under the figure, inside the hero section. The hero's dotted frame carries a slow left-to-right wave (`FigureFrame wave`, CSS only, off under reduced motion); no other frame uses it.
+- **Patent Lifecycle:** `PatentLifecycleSection` (rendered by `HeroSection.tsx`). `<h2>` "Take every invention from first search to final archive." Five stages (Discover, Define, File, Protect, Maintain), each a link to its product page. On desktop the route plays once and then holds; hovering or focusing a stage replays that stage and keeps its card.
+- **Demo Video:** `DemoVideoSection` sits directly under the lifecycle with no `SectionMark` and no tree spine node (`#demo-video` stays for the VideoObject schema and the sticky pill). A full-width framed poster with four chapter buttons, no heading; the tree spine starts at this section's bottom edge.
+- **Features:** labelled "Docketing" on the page and the tree spine (the anchor is still `#features`). Two rows (`FeaturesSection.tsx`), each an `<h3>`, five notes in a `ReferenceAccordion` (one open at a time, all in the markup) and an animated screen (family table, deadline calendar), linking to `/docketing/`. A `ReferenceAccordion` always has one item open: the open item shows a filled dot and the closed ones a plus.
+- **Patent Search, AI Drafting, Office Actions:** each is one `FigureRow` (`src/components/ui/FigureRow.tsx`): an `<h3>`, five notes in a `ReferenceAccordion` (titles are `<h4>`), the section's two actions, and its animated screen on the dotted `FigureFrame`. New product rows should use `FigureRow`. The main animated screen on each of the four product pages sits on a `FigureFrame` too.
+- **Compliance:** a ribbon, not a section (`src/components/ui/ComplianceRibbon.tsx`). It keeps the `#compliance` anchor and an `<h2>` on "FDA 21 CFR Part 11-Aligned Controls", in a tinted rounded band the width of the content column (the same as the demo video frame); the "not a certification" line is on `/pricing/` only. The six controls (`src/lib/compliance-controls.ts`) are tabs on one ruled strip; choosing one shows its line, and all six lines stay in the markup. It links nowhere and has no `SectionMark` or tree spine node. `ComplianceControls` on `/pricing/` gives the full account.
+- **Pricing:** not on the homepage. `/pricing/` has a short hero, 2 tiers (`PricingPlans`, plan names are `<h2>`): Starter (free during private beta, links to app sign-in) and Compliance Pro (tailored, opens the demo modal), then `ComplianceControls` (six controls as a `ReferenceAccordion` beside the audit table on a `FigureFrame`, with the "not a certification" line), six pricing questions (`PRICING_FAQ_ITEMS`, with FAQPage schema in `PricingJsonLd`) and a closing demo button.
 - **FAQ:** curated subset of `FAQ_ITEMS`, with FAQPage schema.
 - **Header:** sticky, mobile menu, "Search Patents" button to the search app. A sticky "watch demo" pill (`StickyWatchDemo`) is mounted in the root layout.
 
@@ -197,6 +201,8 @@ Hero, Stats, Features, Demo Video, Import, Patent Search, AI Drafting, Office Ac
 13. No render-blocking resources; no external scripts in `<head>` (Turnstile loads on demand)
 14. Lazy load below-fold media and heavy mockups (`DeferredMount`)
 15. Server Components by default; `"use client"` only for interactive parts
+
+There is no `src/app/loading.tsx`, on purpose: with a static export it puts a spinner in every page's HTML ahead of the content. On the homepage the hero is rendered directly and each section below it has its own `<Suspense>` boundary in `src/app/page.tsx`, which splits hydration; do not wrap the hero
 
 ### Code Quality (16-20)
 16. No `any` types (TypeScript strict)

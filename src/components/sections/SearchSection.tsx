@@ -1,25 +1,21 @@
 import { FileSearch, ArrowRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { AnimatedPriorArtSearch } from '@/components/ui/AnimatedPriorArtSearch';
-import { MockupHalo } from '@/components/ui/MockupHalo';
-import { DeferredMount } from '@/components/motion/DeferredMount';
 import { Button } from '@/components/ui/Button';
 import { FadeIn } from '@/components/motion/FadeIn';
 import { SEARCH_APP_URL, PATENT_SEARCH_PAGE_URL } from '@/lib/constants';
 import { SectionMark } from '@/components/ui/SectionMark';
-import { ReferenceList, type ReferenceItem } from '@/components/ui/ReferenceList';
+import { FigureRow, FIGURE_SCREEN_HEIGHT } from '@/components/ui/FigureRow';
+import type { ReferenceItem } from '@/components/ui/ReferenceList';
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   Patent Search section.
+/* Patent Search section, set like a Features row: a one-line lead, then the
+   notes as an accordion beside the animated screen on the dotted frame.
 
-   Narrative: "This is the prior art search built into our platform, across
-   patents, papers and trials, saved straight to the family. Need a quick
-   lookup? The free public tool needs no account." The mockup depicts the
-   in-platform search (its chrome reads app.designyourinvention.com). The
-   free public tool the primary button opens is a separate surface with its
-   own data source, so the copy keeps the two apart. Points follow the
-   /patent-search/ page, which holds the confirmed scope.
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+   The mockup depicts the in-platform search (its chrome reads
+   app.designyourinvention.com). The free public tool the primary button
+   opens is a separate surface with its own data source, so the copy keeps
+   the two apart. Points follow the /patent-search/ page, which holds the
+   confirmed scope. */
 
 const CAPABILITY_POINTS: ReferenceItem[] = [
     {
@@ -38,6 +34,10 @@ const CAPABILITY_POINTS: ReferenceItem[] = [
         title: 'Papers and Clinical Trials',
         description: '320M+ scholarly works from OpenAlex and, in drug-discovery workspaces, 600,000+ studies from ClinicalTrials.gov.',
     },
+    {
+        title: 'Saved to the Patent Family',
+        description: "Save a patent from the results or from any tab of its record. It joins the family with a relevance score, beside the family's other references.",
+    },
 ];
 
 export function SearchSection() {
@@ -48,86 +48,44 @@ export function SearchSection() {
             className="relative overflow-hidden py-24 lg:py-32"
         >
             <Container>
-                {/* ── Section Heading ── */}
                 <SectionMark id="tree-search" className="mb-6">
                     Prior Art Search
                 </SectionMark>
                 <FadeIn treeNode="tree-search">
-                    <div className="max-w-3xl mb-12 lg:mb-16">
-                        <h2
-                            className="text-3xl font-bold tracking-tight text-text-primary sm:text-4xl lg:text-5xl"
-                            style={{ fontFamily: 'var(--font-display)' }}
-                        >
+                    <div className="mb-12 max-w-3xl lg:mb-16">
+                        <h2 className="text-3xl font-bold tracking-tight text-text-primary [font-family:var(--font-display)] sm:text-4xl lg:text-5xl">
                             Prior Art Search, Connected to{' '}
                             <span className="accent-amend">Your Patent Families</span>
                         </h2>
-                        <p
-                            className="mt-4 max-w-[40rem] text-lg text-text-secondary leading-relaxed"
-                            style={{ fontFamily: 'var(--font-body)' }}
-                        >
+                        <p className="mt-4 max-w-[40rem] text-lg leading-relaxed text-text-secondary [font-family:var(--font-body)]">
                             Search patents across 100+ patent authorities, scientific papers and
-                            clinical trials from one search screen, then save the references that
-                            matter straight to the patent family. Need a quick lookup first? Our free
-                            public patent search needs no account.
+                            clinical trials from one screen, then save what matters to the patent
+                            family.
                         </p>
                     </div>
                 </FadeIn>
 
-                {/* ── Mockup (left) + Copy (right) ── */}
-                <div className="figure-group grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                    <FadeIn delay={0.1}>
-                        <DeferredMount className="relative w-full h-[440px] sm:h-[480px] lg:h-[520px]">
-                            <MockupHalo>
-                                <AnimatedPriorArtSearch />
-                            </MockupHalo>
-                            {/* 302 the search bar, 304 the search mode menu, 306 the result list. */}
-                        </DeferredMount>
-                        {/* Honesty label: the mockup is the in-app search
-                            (its chrome reads app.designyourinvention.com),
-                            not the free public tool the CTA opens. */}
-                    </FadeIn>
-                    <FadeIn delay={0.2}>
-                        <div>
-                            <h3
-                                className="text-2xl font-bold text-text-primary sm:text-3xl"
-                                style={{ fontFamily: 'var(--font-display)' }}
-                            >
-                                Search Prior Art the Way Your Team Works
-                            </h3>
-                            <p
-                                className="mt-3 text-text-secondary leading-relaxed"
-                                style={{ fontFamily: 'var(--font-body)' }}
-                            >
-                                The prior art search inside Design Your Invention sits in the same
-                                workflow as your portfolio: build the query, read every record in
-                                place, and carry what you find into drafting.
-                            </p>
-
-                            <ReferenceList items={CAPABILITY_POINTS} titleAs="p" className="mt-4" />
-
-                            <div className="mt-8 flex flex-col sm:flex-row gap-3">
-                                <Button
-                                    href={SEARCH_APP_URL}
-                                    newTab
-                                    size="md"
-                                    className="justify-center"
-                                >
-                                    <FileSearch className="w-4 h-4" />
-                                    Try Patent Search Free
-                                </Button>
-                                <Button
-                                    href={PATENT_SEARCH_PAGE_URL}
-                                    variant="link"
-                                    size="md"
-                                    className="justify-center"
-                                >
-                                    Explore Prior Art Search
-                                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                                </Button>
-                            </div>
-                        </div>
-                    </FadeIn>
-                </div>
+                <FigureRow
+                    heading="Search Prior Art the Way Your Team Works"
+                    items={CAPABILITY_POINTS}
+                    figureSide="left"
+                    actions={
+                        <>
+                            <Button href={SEARCH_APP_URL} newTab size="sm">
+                                <FileSearch className="h-4 w-4" aria-hidden="true" />
+                                Try Patent Search Free
+                            </Button>
+                            <Button href={PATENT_SEARCH_PAGE_URL} variant="link" size="sm">
+                                Explore Prior Art Search
+                                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                            </Button>
+                        </>
+                    }
+                >
+                    {/* The in-app search, not the free public tool the first
+                        button opens. */}
+                    <AnimatedPriorArtSearch heightClass={FIGURE_SCREEN_HEIGHT} />
+                </FigureRow>
             </Container>
         </section>
     );

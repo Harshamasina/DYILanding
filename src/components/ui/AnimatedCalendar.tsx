@@ -88,7 +88,14 @@ const DAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
 const SWITCH_TIME = 3500;
 const LOOP_TIME = 7500;
 
-export function AnimatedCalendar() {
+const CALENDAR_HEIGHT = 'h-[520px] sm:h-[540px] lg:h-[560px]';
+
+interface AnimatedCalendarProps {
+    /** Height classes for the screen; the default is its height when it stands alone. */
+    heightClass?: string;
+}
+
+export function AnimatedCalendar({ heightClass = CALENDAR_HEIGHT }: AnimatedCalendarProps = {}) {
     const [activeIndex, setActiveIndex] = useState(0);
 
     // Build months dynamically from current date
@@ -122,13 +129,13 @@ export function AnimatedCalendar() {
     const month = months[activeIndex];
     const blanks = Array.from({ length: month.startDay }, (_, i) => i);
     const days = Array.from({ length: month.totalDays }, (_, i) => i + 1);
-    // Row count — varies 4-6 depending on start day + total days. Used to
+    // Row count: varies 4-6 depending on start day + total days. Used to
     // build an evenly-distributed grid that fills the container regardless
     // of month length, so there's no trailing whitespace.
     const rowCount = Math.ceil((month.startDay + month.totalDays) / 7);
 
     return (
-        <div aria-hidden="true" role="img" className="relative rounded-xl border border-card-border bg-white shadow-2xl shadow-black/10 overflow-hidden select-none h-[520px] sm:h-[540px] lg:h-[560px] flex flex-col">
+        <div aria-hidden="true" role="img" className={`relative rounded-xl border border-card-border bg-white shadow-2xl shadow-black/10 overflow-hidden select-none flex flex-col ${heightClass}`}>
             {/* Chrome Bar */}
             <div className="shrink-0 flex items-center gap-2 px-3 py-2 bg-page-bg-alt border-b border-card-border">
                 <MockupRecordLabel record="DEMO-DKT-001" screen="Deadline calendar" />
@@ -200,7 +207,7 @@ export function AnimatedCalendar() {
                 </div>
             </div>
 
-            {/* Calendar Grid — fills remaining vertical space so cells
+            {/* Calendar Grid: fills remaining vertical space so cells
                 stretch to fit and there's no trailing whitespace. */}
             <div className="flex-1 min-h-0 px-3 pb-2 flex flex-col">
                 <AnimatePresence mode="wait">
@@ -222,7 +229,7 @@ export function AnimatedCalendar() {
                             ))}
                         </div>
 
-                        {/* Day Cells — fill remaining height; rows distribute evenly */}
+                        {/* Day Cells: fill remaining height; rows distribute evenly */}
                         <div
                             className="flex-1 grid grid-cols-7"
                             style={{ gridTemplateRows: `repeat(${rowCount}, minmax(0, 1fr))` }}

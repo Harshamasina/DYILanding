@@ -3,134 +3,72 @@ import { FadeIn } from '@/components/motion/FadeIn';
 import { AnimatedAuditTable } from '@/components/ui/AnimatedAuditTable';
 import { DeferredMount } from '@/components/motion/DeferredMount';
 import { SectionMark } from '@/components/ui/SectionMark';
-import { ReferenceList, type ReferenceItem } from '@/components/ui/ReferenceList';
+import { FigureFrame } from '@/components/ui/FigureFrame';
+import { ReferenceAccordion } from '@/components/ui/ReferenceAccordion';
+import { COMPLIANCE_ITEMS } from '@/lib/compliance-controls';
 
-const COMPLIANCE_ITEMS: ReferenceItem[] = [
-    {
-        title: 'Reason-for-Change on Every Edit',
-        description:
-            'Critical field edits require a documented reason before saving. No silent changes.',
-    },
-    {
-        title: 'Full Audit Trail',
-        description:
-            'Every change logged: who, what, when, and the before/after diff.',
-    },
-    {
-        title: 'Electronic Signatures',
-        description:
-            'Re-authentication prompt before approval actions and high-risk operations.',
-    },
-    {
-        title: 'Append-Only Audit Records',
-        description:
-            'Audit history is append-only. The application exposes no edit or delete path, so records stay read-only.',
-    },
-    {
-        title: 'Role-Based Access Control',
-        description:
-            'Admin, Attorney, Paralegal, Viewer, Inventor: granular permissions enforced server-side.',
-    },
-    {
-        title: 'Secure Document Management',
-        description:
-            'Version-controlled uploads with presigned downloads and full delete audit trail.',
-    },
-];
+/* The audit table inside the dotted frame. The frame's margin (12, 16,
+   20px) comes out of it, so the framed figure is 480, 540, then 600px. */
+const AUDIT_HEIGHT = 'h-114 sm:h-127 lg:h-140';
 
-
-export function ComplianceSection() {
+/* /pricing/ page: the full account that was the home page's Compliance
+   section. The home page carries a ribbon in its place
+   (components/ui/ComplianceRibbon.tsx), fed by the same list. Laid out like
+   a home page product row: heading and the six controls as an accordion in
+   one column, the audit table on the dotted figure frame in the other. One
+   grid for every width, so each part is in the page once. */
+export function ComplianceControls() {
     return (
         <section
-            id="compliance"
-            className="relative overflow-hidden py-24 lg:py-32 bg-page-bg-alt"
+            id="compliance-controls"
+            className="relative scroll-mt-20 overflow-hidden bg-page-bg py-20 lg:py-24"
         >
-            {/* Amber aurora: this is the site's compliance section, and amber
-                is the compliance accent (globals.css). Warm hues read stronger
-                than indigo, so watch the alpha if this is tuned. Two
-                positions because the layout stacks on mobile vs side-by-
-                side on desktop:
-                  - Mobile/tablet: centered horizontally, positioned in
-                    the lower portion of the section where the audit
-                    mockup stacks below the items list.
-                  - Desktop (lg+): mirrored to the right edge so it sits
-                    behind the mockup column, clear of the items text
-                    on the left. */}
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 overflow-hidden"
-            >
-                {/* Mobile / tablet — follows stacked mockup down the page */}
-                <div
-                    className="lg:hidden absolute top-[68%] left-1/2 -translate-x-1/2 -translate-y-1/2 h-110 w-150 sm:h-130 sm:w-180"
-                    style={{
-                        background:
-                            'radial-gradient(ellipse at center, rgba(217,119,6,0.24) 0%, rgba(245,158,11,0.12) 35%, transparent 65%)',
-                        filter: 'blur(60px)',
-                    }}
-                />
-                {/* Desktop — anchors the right column behind the mockup */}
-                <div
-                    className="hidden lg:block absolute top-1/2 -right-[8%] -translate-y-1/2 lg:h-160 lg:w-220"
-                    style={{
-                        background:
-                            'radial-gradient(ellipse at center, rgba(217,119,6,0.24) 0%, rgba(245,158,11,0.12) 35%, transparent 65%)',
-                        filter: 'blur(60px)',
-                    }}
-                />
+            {/* Amber aurora: amber is the compliance accent (globals.css).
+                Centred low on phones, where the audit table stacks under the
+                list; behind the table's column from lg. */}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+                <div className="absolute top-[68%] left-1/2 h-110 w-150 -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(ellipse_at_center,rgba(217,119,6,0.24)_0%,rgba(245,158,11,0.12)_35%,transparent_65%)] blur-[60px] sm:h-130 sm:w-180 lg:hidden" />
+                <div className="absolute top-1/2 -right-[8%] hidden -translate-y-1/2 bg-[radial-gradient(ellipse_at_center,rgba(217,119,6,0.24)_0%,rgba(245,158,11,0.12)_35%,transparent_65%)] blur-[60px] lg:block lg:h-160 lg:w-220" />
             </div>
             <Container className="relative">
-                {/* Section Heading */}
-                <SectionMark id="tree-compliance" tone="compliance" className="mb-6">
-                    Compliance
-                </SectionMark>
-                <FadeIn treeNode="tree-compliance">
-                    <div className="max-w-2xl mb-12 lg:mb-16">
-                        <h2
-                            className="text-3xl font-bold tracking-tight text-text-primary sm:text-4xl lg:text-5xl"
-                            style={{ fontFamily: 'var(--font-display)' }}
-                        >
-                            FDA 21 CFR Part 11‑Aligned Controls,{' '}
-                            <span className="accent-amend">Built In, Not Bolted On</span>
-                        </h2>
-                        <p
-                            className="mt-4 max-w-[40rem] text-lg text-text-secondary leading-relaxed"
-                            style={{ fontFamily: 'var(--font-body)' }}
-                        >
-                            Every regulated workflow is built around traceability, approval control, and immutable records. Capture reasons for change, preserve audit history, require review checkpoints, and keep every edit tied to a user, timestamp, and record.
-                        </p>
-                    </div>
-                </FadeIn>
-
-                {/* Alternating layout: items left, audit table right */}
-                <div className="figure-group">
-                    {/* Desktop */}
-                    <div className="hidden lg:grid lg:grid-cols-2 gap-12 items-start">
-                        {/* Left: Compliance items */}
-                        <ReferenceList items={COMPLIANCE_ITEMS} tone="compliance" treeNode="tree-compliance" />
-
-                        {/* Right: Animated Audit Table */}
-                        <FadeIn treeNode="tree-compliance" delay={0.1}>
-                            <DeferredMount className="relative w-full h-120 sm:h-135 lg:h-150">
-                                <AnimatedAuditTable />
-                                {/* 602 the Reason column, 604 the Timestamp column, 608 the
-                                    log itself, 610 the Actor column. Rows expand and move,
-                                    so the numerals point at the fixed header. */}
-                            </DeferredMount>
+                <div className="figure-group grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-stretch lg:gap-12">
+                    <div className="flex h-full min-w-0 flex-col lg:justify-center">
+                        <SectionMark tone="compliance" numbered={false} className="mb-6">
+                            Included in Compliance Pro
+                        </SectionMark>
+                        <FadeIn>
+                            <h2 className="text-3xl font-bold tracking-tight text-text-primary [font-family:var(--font-display)] sm:text-4xl">
+                                FDA 21 CFR Part 11‑Aligned Controls,{' '}
+                                <span className="accent-amend">Built In, Not Bolted On</span>
+                            </h2>
+                            <p className="mt-4 mb-6 max-w-[40rem] text-base leading-relaxed text-text-secondary [font-family:var(--font-body)] sm:text-lg">
+                                Capture reasons for change, preserve audit history, require review
+                                checkpoints, and keep every edit tied to a user, timestamp, and record.
+                            </p>
                         </FadeIn>
+                        <ReferenceAccordion items={COMPLIANCE_ITEMS} tone="compliance" titleAs="h3" />
                     </div>
 
-                    {/* Mobile */}
-                    <div className="lg:hidden space-y-8">
-                        <ReferenceList items={COMPLIANCE_ITEMS} tone="compliance" />
-                        <FadeIn delay={0.2}>
-                            <DeferredMount className="w-full h-120 sm:h-135 lg:h-150">
-                                <AnimatedAuditTable />
-                            </DeferredMount>
-                        </FadeIn>
-                    </div>
+                    <FadeIn delay={0.1} className="h-full min-w-0">
+                        <div className="flex h-full flex-col items-center justify-center">
+                            <FigureFrame className="p-3 sm:p-4 lg:p-5">
+                                <DeferredMount className={`relative w-full ${AUDIT_HEIGHT}`}>
+                                    <AnimatedAuditTable heightClass={AUDIT_HEIGHT} />
+                                </DeferredMount>
+                            </FigureFrame>
+                        </div>
+                    </FadeIn>
                 </div>
 
+                <FadeIn delay={0.1}>
+                    <p className="mt-10 max-w-3xl text-[13px] italic leading-relaxed text-text-muted [font-family:var(--font-body)]">
+                        Part 11-aligned controls are product capabilities, not a compliance
+                        certification. They have not been independently audited, and no SOC 2 report
+                        has been issued. Validation and regulatory compliance depend on each
+                        organization&rsquo;s intended use, configuration, procedures, and quality
+                        system.
+                    </p>
+                </FadeIn>
             </Container>
         </section>
     );

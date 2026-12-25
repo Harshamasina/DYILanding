@@ -7,7 +7,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     {
         question: 'What is Design Your Invention?',
         answer:
-            'Design Your Invention (DYI) is an intellectual property management software (IPMS) platform for pharma companies and IP boutique law firms. It brings multi-jurisdiction patent docketing, prior art search across 100+ patent authorities via the EPO, and AI-assisted patent drafting for US, EP, IN, PCT (WO), JP, CN, GB, KR, CA, AU, and BR into one connected, audit-trailed workspace. The architecture follows FDA 21 CFR Part 11 patterns, with tenant-scoped data isolation so each organization keeps its portfolio separate.',
+            'Design Your Invention (DYI) is an intellectual property management software (IPMS) platform for pharma companies and IP boutique law firms. It brings multi-jurisdiction patent docketing, prior art search across 100+ patent authorities, and AI-assisted patent drafting for US, EP, IN, PCT (WO), JP, CN, GB, KR, CA, AU, and BR into one connected, audit-trailed workspace. The architecture follows FDA 21 CFR Part 11 patterns, with tenant-scoped data isolation so each organization keeps its portfolio separate.',
     },
     {
         question: 'Is the platform generally available or in private beta?',
@@ -117,7 +117,22 @@ export const FAQ_ITEMS: FaqItem[] = [
     {
         question: 'How much does Design Your Invention cost?',
         answer:
-            'Pricing is not published yet and is tailored to your team size and portfolio. Book a demo or use the contact form and we will share current pricing for your situation. We keep pricing out of marketing until it is final and public, so a quote reflects what actually applies to your team.',
+            'Starter is free during private beta, with self-serve sign-up and no credit card required. Compliance Pro pricing is not published yet and is tailored to your users, modules, and portfolio size. Book a demo or use the contact form and we will share current pricing for your situation. We keep Compliance Pro pricing out of marketing until it is final and public, so a quote reflects what actually applies to your team.',
+    },
+    {
+        question: 'Is the Starter plan really free?',
+        answer:
+            'Yes, during private beta. Sign-up is self-serve and no credit card is required. Starter covers unlimited patent families, the provisional, PCT, and national-phase modules, office action and deadline tracking, annuity and maintenance fees, email deadline reminders, CSV and Excel export, document attachments, role-based access for up to 5 users, and a basic audit log.',
+    },
+    {
+        question: 'How is Compliance Pro priced?',
+        answer:
+            'Compliance Pro pricing is tailored to the number of users, the modules you need, and the size of your portfolio. It is not published yet. Book a compliance demo and we will walk through your workflow and share current pricing for your team.',
+    },
+    {
+        question: 'Which plan includes the FDA 21 CFR Part 11-aligned controls?',
+        answer:
+            'Compliance Pro. It adds reason-for-change on critical edits, an append-only field-level audit trail, and electronic signatures with re-authentication, alongside unlimited users and roles and SSO. Starter includes a basic audit log and role-based access for up to 5 users. Part 11-aligned controls are product capabilities, not a compliance certification: they have not been independently audited, and no SOC 2 report has been issued.',
     },
     {
         question: 'How does Design Your Invention compare to legacy tools like Anaqua, Clarivate, or AppColl?',
@@ -139,7 +154,36 @@ export const FAQ_ITEMS: FaqItem[] = [
 /**
  * Curated subset shown in the homepage FAQ section (and mirrored in the
  * homepage FAQPage JSON-LD). The full list lives on the dedicated /faq/ page;
- * the homepage links there via a "view all" link. Keep these to the highest
- * intent questions so the homepage section stays tight.
+ * the homepage links there via a "view all" link. These are the questions a
+ * buyer asks before a demo (what it is, its status, who it is for, cost, AI
+ * data use, certifications), not ones the page's sections already answer.
  */
-export const HOME_FAQ_ITEMS = FAQ_ITEMS.slice(0, 8);
+const HOME_FAQ_QUESTIONS: readonly string[] = [
+    'What is Design Your Invention?',
+    'Is the platform generally available or in private beta?',
+    'Who is Design Your Invention for?',
+    'How much does Design Your Invention cost?',
+    'Is my content used to train AI models?',
+    'What security certifications does Design Your Invention hold?',
+];
+
+export const HOME_FAQ_ITEMS: FaqItem[] = HOME_FAQ_QUESTIONS.flatMap((question) =>
+    FAQ_ITEMS.filter((item) => item.question === question),
+);
+
+/**
+ * The questions shown on /pricing/ (and mirrored in that page's FAQPage
+ * JSON-LD): what each plan costs, what is in it, and the product's status.
+ */
+const PRICING_FAQ_QUESTIONS: readonly string[] = [
+    'How much does Design Your Invention cost?',
+    'Is the Starter plan really free?',
+    'How is Compliance Pro priced?',
+    'Which plan includes the FDA 21 CFR Part 11-aligned controls?',
+    'Is the platform generally available or in private beta?',
+    'What security certifications does Design Your Invention hold?',
+];
+
+export const PRICING_FAQ_ITEMS: FaqItem[] = PRICING_FAQ_QUESTIONS.flatMap((question) =>
+    FAQ_ITEMS.filter((item) => item.question === question),
+);

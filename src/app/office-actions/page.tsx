@@ -7,7 +7,7 @@ import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { BookDemoButton } from '@/components/ui/BookDemoModal';
 import { WatchDemoButton } from '@/components/ui/WatchDemoModal';
-import { MockupHalo } from '@/components/ui/MockupHalo';
+import { FigureFrame } from '@/components/ui/FigureFrame';
 import { HeroAmbience } from '@/components/ui/HeroAmbience';
 import { FadeIn } from '@/components/motion/FadeIn';
 import { SectionMark } from '@/components/ui/SectionMark';
@@ -154,7 +154,7 @@ export default function OfficeActionsPage() {
                     </div>
                 </Container>
                 <Container className="relative z-10 mt-12 sm:mt-16">
-                    <MockupHalo><AnimatedOfficeActionWorkflow /></MockupHalo>
+                    <FigureFrame className="p-3 sm:p-6 lg:p-8"><AnimatedOfficeActionWorkflow /></FigureFrame>
                 </Container>
                 <Container className="relative z-10 mt-8 sm:mt-10">
                     {/* A quiet caption under the walkthrough, so the player's own stage

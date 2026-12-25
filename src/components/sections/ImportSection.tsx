@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { FadeIn } from '@/components/motion/FadeIn';
@@ -7,7 +8,7 @@ import { ImportScreens } from '@/components/ui/ImportScreens';
 
 export function ImportSection() {
     return (
-        <section id="import" className="pt-8 pb-24 lg:pt-12 lg:pb-32 bg-page-bg relative overflow-hidden">
+        <section id="import" className="relative overflow-hidden bg-page-bg py-24 lg:py-32">
             {/* Subtle background pattern */}
             <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,var(--primary)_1px,transparent_0)] bg-size-[32px_32px] opacity-[0.02]" />
 
@@ -30,15 +31,13 @@ export function ImportSection() {
                             className="mt-4 max-w-[40rem] text-lg text-text-secondary leading-relaxed"
                             style={{ fontFamily: 'var(--font-body)' }}
                         >
-                            Upload the spreadsheet you already keep. DYI reads your own columns,
-                            shows you every row and what it will become, and writes nothing until
-                            you confirm. No re-keying, and no reformatting to fit a template. Or paste
-                            your USPTO numbers and build each case from its USPTO record.
+                            Upload the spreadsheet you already keep. DYI shows you every row
+                            and writes nothing until you confirm.
                         </p>
                     </div>
                 </FadeIn>
 
-                {/* The three steps as tabs beside the app screen for each step.
+                {/* The four steps as tabs beside the app screen for each step.
                     The screen changes only when the visitor chooses a step. */}
                 <FadeIn treeNode="tree-import" delay={0.1}>
                     <ImportScreens />
@@ -47,20 +46,18 @@ export function ImportSection() {
                 {/* The migration offer: what an IP team asks first when it
                     thinks about switching docketing systems. */}
                 <FadeIn treeNode="tree-import" delay={0.15}>
-                    <div className="mt-14 grid gap-6 rounded-2xl border border-card-border bg-page-bg-alt px-6 py-7 sm:px-8 lg:mt-20 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-10">
-                        <div className="max-w-[44rem]">
-                            <p className="text-xl font-bold text-text-primary sm:text-2xl [font-family:var(--font-display)]">
-                                Moving from another docketing system?
-                            </p>
-                            <p className="mt-2 text-base leading-relaxed text-text-secondary [font-family:var(--font-body)]">
-                                Send us an export from the system you use today. We help you map its
-                                columns, you review every row, and nothing is written until you confirm.
-                            </p>
-                        </div>
-                        <BookDemoButton topic="moving our docket to DYI" size="md" className="justify-self-start">
+                    <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 lg:mt-12">
+                        <BookDemoButton topic="moving our docket to DYI" size="md">
                             Plan your migration
                             <ArrowRight className="h-4 w-4" aria-hidden="true" />
                         </BookDemoButton>
+                        <Link
+                            href="/blog/patent-data-migration-csv-import/"
+                            className="inline-block text-sm font-semibold text-primary underline-offset-4 hover:underline [font-family:var(--font-body)]"
+                        >
+                            Read the patent portfolio migration guide
+                            <ArrowRight aria-hidden="true" className="ml-1.5 inline h-3.5 w-3.5 align-[-2px]" />
+                        </Link>
                     </div>
                 </FadeIn>
             </Container>

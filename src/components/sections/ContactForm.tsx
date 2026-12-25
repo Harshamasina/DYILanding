@@ -4,11 +4,7 @@ import { useState, useRef } from 'react';
 import { ArrowRight, CheckCircle, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { SelectField } from '@/components/ui/SelectField';
-import {
-    ROLE_OPTIONS,
-    INQUIRY_TYPE_OPTIONS,
-    PORTFOLIO_SIZE_OPTIONS,
-} from '@/lib/constants';
+import { ROLE_OPTIONS, INQUIRY_TYPE_OPTIONS } from '@/lib/constants';
 import { submitContactMessage, type ApiError } from '@/lib/api';
 import { validateContactForm, hasErrors } from '@/lib/validation';
 import {
@@ -22,7 +18,6 @@ interface FormData {
     email: string;
     company: string;
     role: string;
-    portfolioSize: string;
     inquiryType: string;
     message: string;
 }
@@ -34,7 +29,6 @@ const INITIAL_FORM: FormData = {
     email: '',
     company: '',
     role: '',
-    portfolioSize: '',
     inquiryType: '',
     message: '',
 };
@@ -55,7 +49,6 @@ export function ContactForm() {
         email: 'work_email',
         company: 'company',
         role: 'role',
-        portfolioSize: 'portfolio_size',
         inquiryType: 'inquiry_type',
         message: 'message',
     };
@@ -117,15 +110,6 @@ export function ContactForm() {
         setErrorMessage('');
         setFieldErrors({});
 
-        // Contact messages have no structured `portfolio_size` column upstream,
-        // so we fold the human-readable label into the message body to surface
-        // the value to the recipient. (The option `value` is a terse enum code
-        // shared with the demo form, so resolve its display label here.)
-        const portfolioLabel =
-            PORTFOLIO_SIZE_OPTIONS.find((o) => o.value === form.portfolioSize)?.label ??
-            form.portfolioSize;
-        const messageWithContext = `Portfolio size: ${portfolioLabel}\n\n${form.message}`;
-
         try {
             await submitContactMessage(
                 {
@@ -134,7 +118,7 @@ export function ContactForm() {
                     company: form.company,
                     role: form.role,
                     inquiry_type: form.inquiryType,
-                    message: messageWithContext,
+                    message: form.message,
                     turnstileToken: turnstileToken ?? undefined,
                     _hp_field: hpRef.current?.value || undefined,
                 },
@@ -268,18 +252,8 @@ export function ContactForm() {
                 />
             </div>
 
-            {/* Portfolio Size + Inquiry Type row */}
-            <div className="grid gap-6 sm:grid-cols-2">
-                <SelectField
-                    label="Portfolio Size"
-                    name="portfolioSize"
-                    value={form.portfolioSize}
-                    onChange={(v) => setField('portfolioSize', v)}
-                    onBlur={() => handleBlur('portfolioSize')}
-                    required
-                    options={PORTFOLIO_SIZE_OPTIONS}
-                    error={getFieldError('portfolio_size')}
-                />
+            {/* Inquiry Type */}
+            <div>
                 <SelectField
                     label="Inquiry Type"
                     name="inquiryType"
@@ -292,7 +266,7 @@ export function ContactForm() {
                 />
             </div>
 
-            {/* Message — grows to fill the card so there is no empty space
+            {/* Message: grows to fill the card so there is no empty space
                 below the submit button on lg (the card is stretched to the
                 taller left column). */}
             <div className="lg:flex lg:flex-1 lg:flex-col lg:min-h-0">

@@ -160,8 +160,6 @@ const DESC_SECTIONS: DescSection[] = [
     },
 ];
 
-const ON_THIS_SECTION = ['Technical Field', 'Background', 'Summary', 'Detailed Description', 'Drawings'];
-
 interface MenuItem {
     label: string;
     icon: 'edit' | 'refresh' | 'badge' | 'clock' | 'trash';
@@ -219,7 +217,7 @@ function SidebarIcon({ id, active }: { id: string; active: boolean }) {
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-export function AnimatedAiDraftGeneration() {
+export function AnimatedAiDraftGeneration({ heightClass = MOCKUP_HEIGHT }: { heightClass?: string } = {}) {
     /* Opens on the populated claims view; with reduced motion it stays there. */
     const [phase, setPhase] = useState<Phase>('claims');
     const reduceMotion = useReducedMotion();
@@ -256,7 +254,7 @@ export function AnimatedAiDraftGeneration() {
         <div
             aria-hidden="true"
             role="img"
-            className={`relative rounded-xl border border-card-border bg-[#f8f8fa] shadow-2xl shadow-black/10 overflow-hidden flex flex-col select-none ${MOCKUP_HEIGHT}`}
+            className={`relative rounded-xl border border-card-border bg-[#f8f8fa] shadow-2xl shadow-black/10 overflow-hidden flex flex-col select-none ${heightClass}`}
         >
             {/* ── Chrome Bar ── */}
             <div className="flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-white border-b border-card-border shrink-0">
@@ -269,7 +267,7 @@ export function AnimatedAiDraftGeneration() {
                 </div>
             </div>
 
-            {/* ── Workspace Header — single row with full action set ── */}
+            {/* ── Workspace Header: single row with full action set ── */}
             <div className="px-2.5 sm:px-3 py-1.5 sm:py-2 bg-white border-b border-card-border shrink-0 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1 min-w-0 flex-1">
                     <svg className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-text-muted shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -315,7 +313,7 @@ export function AnimatedAiDraftGeneration() {
             {/* ── Three-card body ── */}
             <div className="flex flex-row flex-1 min-h-0 overflow-hidden gap-2 sm:gap-2.5 p-2 sm:p-2.5 bg-[#e9ecf1]">
 
-                {/* ─── Left Card — Draft Workspace ─── */}
+                {/* ─── Left Card: Draft Workspace ─── */}
                 {/* Hidden on phones so the main panel gets the width and its
                     text can stay readable; the unit list returns from sm. */}
                 <div className="hidden sm:flex flex-col bg-white border border-card-border rounded-lg shadow-md shadow-black/8 shrink-0 overflow-hidden w-20 sm:w-26 lg:w-32">
@@ -383,7 +381,7 @@ export function AnimatedAiDraftGeneration() {
                 {/* ─── Main Card ─── */}
                 <div className="flex-1 flex flex-col overflow-hidden relative bg-white border border-card-border rounded-lg shadow-md shadow-black/8 min-w-0">
 
-                    {/* ── Idle placeholder — AI sparkles cluster ── */}
+                    {/* ── Idle placeholder: AI sparkles cluster ── */}
                     <div
                         className="absolute inset-0 flex flex-col items-center justify-center px-4 pointer-events-none transition-opacity duration-500 z-10"
                         style={{ opacity: phase === 'idle' ? 1 : 0 }}
@@ -399,7 +397,7 @@ export function AnimatedAiDraftGeneration() {
                         </p>
                     </div>
 
-                    {/* ── Claims View — always rendered, opacity controlled for crossfade ── */}
+                    {/* ── Claims View: always rendered, opacity controlled for crossfade ── */}
                     {phase !== 'idle' && (
                         <div
                             className="flex-1 overflow-hidden flex flex-col transition-opacity duration-500"
@@ -423,7 +421,7 @@ export function AnimatedAiDraftGeneration() {
                                 </span>
                             </div>
 
-                            {/* Claim groups — independent parents with their dependent children */}
+                            {/* Claim groups: independent parents with their dependent children */}
                             <div className="flex-1 overflow-hidden px-2.5 sm:px-3 pb-2 space-y-2">
                                 {(() => {
                                     let renderIdx = 0;
@@ -441,7 +439,7 @@ export function AnimatedAiDraftGeneration() {
                                                     {isFirstGroup && showMenu && <KebabMenu />}
                                                 </div>
 
-                                                {/* Tree spine + dependents — per-child decoration so spine stops at last connector */}
+                                                {/* Tree spine + dependents: per-child decoration so spine stops at last connector */}
                                                 {group.children.length > 0 && (
                                                     <div>
                                                         {group.children.map((claim, ci) => {
@@ -455,7 +453,7 @@ export function AnimatedAiDraftGeneration() {
                                                                 >
                                                                     {/* Tree column */}
                                                                     <div className="relative w-4 sm:w-5 shrink-0">
-                                                                        {/* Vertical segment — extends into pb-1.5 gap for non-last so it joins next sibling */}
+                                                                        {/* Vertical segment: extends into pb-1.5 gap for non-last so it joins next sibling */}
                                                                         <div
                                                                             className="absolute top-0 left-2 sm:left-2.5 w-px"
                                                                             style={{
@@ -486,7 +484,7 @@ export function AnimatedAiDraftGeneration() {
                         </div>
                     )}
 
-                    {/* ── Description View — always rendered, opacity controlled for crossfade ── */}
+                    {/* ── Description View: always rendered, opacity controlled for crossfade ── */}
                     {phase !== 'idle' && (
                         <div
                             className="absolute inset-0 flex flex-col overflow-hidden transition-opacity duration-500"
@@ -542,25 +540,12 @@ export function AnimatedAiDraftGeneration() {
                                         </div>
                                     ))}
                                 </div>
-                                {/* On This Section */}
-                                <div className="hidden lg:block w-22 shrink-0 pt-1">
-                                    <p className="text-[10px] sm:text-[7px] font-bold uppercase tracking-wider text-text-muted mb-1" style={{ fontFamily: 'var(--font-dashboard)' }}>On This Section</p>
-                                    <div className="space-y-1">
-                                        {ON_THIS_SECTION.map((s, i) => (
-                                            <p
-                                                key={s}
-                                                className={`text-[10px] sm:text-[8px] leading-tight ${i < 2 ? 'text-primary font-medium' : 'text-text-muted'}`}
-                                                style={{ fontFamily: 'var(--font-dashboard)' }}
-                                            >{s}</p>
-                                        ))}
-                                    </div>
-                                </div>
                             </div>
                         </div>
                     )}
                 </div>
 
-                {/* ─── Right Card — Review/History ─── */}
+                {/* ─── Right Card: Review/History ─── */}
                 <div
                     className="hidden md:flex flex-col bg-white border border-card-border rounded-lg shadow-md shadow-black/8 shrink-0 overflow-hidden w-28 lg:w-36"
                 >

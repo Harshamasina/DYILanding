@@ -100,7 +100,7 @@ function recordDone({ stage, step }: Frame) {
     }
 }
 
-export function AnimatedOfficeActionFlow() {
+export function AnimatedOfficeActionFlow({ heightClass = MOCKUP_HEIGHT }: { heightClass?: string } = {}) {
     const [frame, setFrame] = useState<Frame>({ stage: 'issues', step: 0 });
     const [reducedMotion, setReducedMotion] = useState(false);
     const dates = useDemoDates();
@@ -145,7 +145,7 @@ export function AnimatedOfficeActionFlow() {
         <div
             aria-hidden="true"
             role="img"
-            className={`relative flex select-none flex-col overflow-hidden rounded-xl border border-card-border bg-[#f8f8fa] shadow-2xl shadow-black/10 [font-family:var(--font-dashboard)] ${MOCKUP_HEIGHT}`}
+            className={`relative flex select-none flex-col overflow-hidden rounded-xl border border-card-border bg-[#f8f8fa] shadow-2xl shadow-black/10 [font-family:var(--font-dashboard)] ${heightClass}`}
         >
             <BrowserMockupChrome url={`app.designyourinvention.com/office-actions/${MATTER}`} record={MATTER} screen="Office action" />
 

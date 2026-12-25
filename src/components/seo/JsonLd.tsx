@@ -116,7 +116,7 @@ const softwareSchema = {
         'Loss of Exclusivity Timeline with Protection-Horizon What-If',
         'Fee Analytics Dashboard',
         'Bulk Portfolio Import (XLSX/CSV)',
-        'AI-Assisted Prior Art Search (100+ patent authorities via EPO)',
+        'AI-Assisted Prior Art Search (100+ patent authorities)',
         'AI Patent Draft Generation for Attorney Review (US, EP, IN, PCT, JP, CN, GB, KR, CA, AU, BR)',
         'Jurisdiction-Specific Drafting Guidance',
         'Prior Art Snapshot & Version Control',

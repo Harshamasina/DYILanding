@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { MockupRecordLabel } from './BrowserMockupChrome';
 
-/* ── Animated dashboard mockup — pixel-accurate replica of dashboard screenshot ──
+/* ── Animated dashboard mockup: pixel-accurate replica of dashboard screenshot ──
    Responsive: stacks vertically on mobile, full layout on desktop.
    Desktop: 2:1 aspect ratio matching screenshot layout.
    Mobile: natural height with stacked layout. */
@@ -30,10 +30,10 @@ const ACTION_BUTTONS = [
 ];
 
 const STATS = [
-    { label: 'Total Families', value: 22, sub: `As of ${dateFromNow(0)}`, subColor: '#94a3b8', icon: 'folder' as const, iconColor: '#6366f1', iconBg: '#ede9fe' },
-    { label: 'Pending Deadlines', value: 32, sub: 'Next 30 days', subColor: '#3b82f6', icon: 'calendar' as const, iconColor: '#3b82f6', iconBg: '#dbeafe' },
+    { label: 'Total Families', value: 22, sub: `As of ${dateFromNow(0)}`, subColor: '#64748b', icon: 'folder' as const, iconColor: '#6366f1', iconBg: '#ede9fe' },
+    { label: 'Pending Deadlines', value: 32, sub: 'Next 30 days', subColor: '#2563eb', icon: 'calendar' as const, iconColor: '#3b82f6', iconBg: '#dbeafe' },
     { label: 'Overdue Items', value: 15, sub: 'Requires immediate attention', subColor: '#dc2626', icon: 'alert' as const, iconColor: '#dc2626', iconBg: '#fee2e2' },
-    { label: 'Fees Due', value: 66, sub: 'Current cycle', subColor: '#059669', icon: 'dollar' as const, iconColor: '#059669', iconBg: '#d1fae5' },
+    { label: 'Fees Due', value: 66, sub: 'Current cycle', subColor: '#047857', icon: 'dollar' as const, iconColor: '#059669', iconBg: '#d1fae5' },
 ];
 
 const ACTIVITY_ITEMS = [
@@ -50,9 +50,9 @@ const ACTIVITY_ITEMS = [
 ];
 
 const ACTION_COLORS: Record<string, { bg: string; text: string }> = {
-    CREATE: { bg: '#dcfce7', text: '#16a34a' },
-    UPDATE: { bg: '#dbeafe', text: '#2563eb' },
-    EXPORT: { bg: '#f1f5f9', text: '#64748b' },
+    CREATE: { bg: '#dcfce7', text: '#166534' },
+    UPDATE: { bg: '#dbeafe', text: '#1d4ed8' },
+    EXPORT: { bg: '#f1f5f9', text: '#475569' },
 };
 
 const DONUT_DATA = [
@@ -81,25 +81,34 @@ interface NotifItem {
 
 const ANNUITY_FEES: NotifItem[] = [
     { title: 'Annuity Fee Due - 18/567,890', meta: `18/567,890 · ${dateFromNow(0)}`, badge: 70, badgeColor: '#dc2626', days: '0 days' },
-    { title: 'Annuity Fee Due - 18/567,891', meta: `18/567,891 · ${dateFromNow(5)}`, badge: 65, badgeColor: '#f59e0b', days: '5 days' },
-    { title: 'Annuity Fee Due - FR2025/012345', meta: `FR2025/012345 · ${dateFromNow(5)}`, badge: 65, badgeColor: '#f59e0b', days: '5 days' },
+    { title: 'Annuity Fee Due - 18/567,891', meta: `18/567,891 · ${dateFromNow(5)}`, badge: 65, badgeColor: '#b45309', days: '5 days' },
+    { title: 'Annuity Fee Due - FR2025/012345', meta: `FR2025/012345 · ${dateFromNow(5)}`, badge: 65, badgeColor: '#b45309', days: '5 days' },
 ];
 
 const OA_ITEMS: NotifItem[] = [
-    { title: 'OA Response Due - EP25801111.1', meta: `EP25801111.1 · ${dateFromNow(15)}`, badge: 47, badgeColor: '#f59e0b', days: '15 days' },
-    { title: 'OA Response Due - EP25809876.3', meta: `EP25809876.3 · ${dateFromNow(18)}`, badge: 45, badgeColor: '#f59e0b', days: '18 days' },
+    { title: 'OA Response Due - EP25801111.1', meta: `EP25801111.1 · ${dateFromNow(15)}`, badge: 47, badgeColor: '#b45309', days: '15 days' },
+    { title: 'OA Response Due - EP25809876.3', meta: `EP25809876.3 · ${dateFromNow(18)}`, badge: 45, badgeColor: '#b45309', days: '18 days' },
 ];
 
 const REMINDER_ITEMS: NotifItem[] = [
-    { title: 'BIO-002 US Restriction Requirement response deadline', meta: `002 US Restriction Requirement response deadline · ${dateFromNow(2)}`, badge: 46, badgeColor: '#f59e0b', days: '2 days' },
-    { title: 'CVD-011 CE mark application follow-up', meta: `up · ${dateFromNow(5)}`, badge: 42, badgeColor: '#f59e0b', days: '5 days' },
-    { title: 'MAB-001 EPO annuity fee payment, year 3', meta: `001 EPO annuity fee payment, year 3 · ${dateFromNow(8)}`, badge: 34, badgeColor: '#22c55e', days: '8 days' },
-    { title: 'ADC-004 IND safety update, review IP implications', meta: `004 IND safety update, review IP implications · ${dateFromNow(12)}`, badge: 29, badgeColor: '#22c55e', days: '12 days' },
+    { title: 'BIO-002 US Restriction Requirement response deadline', meta: `002 US Restriction Requirement response deadline · ${dateFromNow(2)}`, badge: 46, badgeColor: '#b45309', days: '2 days' },
+    { title: 'CVD-011 CE mark application follow-up', meta: `up · ${dateFromNow(5)}`, badge: 42, badgeColor: '#b45309', days: '5 days' },
+    { title: 'MAB-001 EPO annuity fee payment, year 3', meta: `001 EPO annuity fee payment, year 3 · ${dateFromNow(8)}`, badge: 34, badgeColor: '#15803d', days: '8 days' },
+    { title: 'ADC-004 IND safety update, review IP implications', meta: `004 IND safety update, review IP implications · ${dateFromNow(12)}`, badge: 29, badgeColor: '#15803d', days: '12 days' },
 ];
 
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
-export function AnimatedDashboard() {
+interface AnimatedDashboardProps {
+    /** Inside another window (the home page hero): no frame, title bar,
+        quick actions or entrance of its own. It fills the height it is given
+        and is drawn larger (zoom), so its text reads at a glance; rows that
+        no longer fit clip under the bottom fade. On phones the activity
+        table is five rows at its own height, and the chart takes the rest. */
+    embedded?: boolean;
+}
+
+export function AnimatedDashboard({ embedded = false }: AnimatedDashboardProps) {
     const containerRef = useRef<HTMLDivElement>(null);
     // Starts as soon as the top edge is on screen: the hero now ends above the
     // fold, so the dashboard must reveal without the visitor scrolling.
@@ -110,12 +119,15 @@ export function AnimatedDashboard() {
             ref={containerRef}
             aria-hidden="true"
             role="img"
-            className="relative rounded-xl border border-card-border bg-[#f8f8fa] shadow-2xl shadow-black/10 overflow-hidden flex flex-col lg:aspect-[2/1] select-none"
-            initial={{ opacity: 0, y: 24 }}
-            animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+            className={embedded
+                ? 'relative flex h-full flex-col overflow-hidden bg-[#f8f8fa] select-none sm:[zoom:1.1] xl:[zoom:1.25]'
+                : 'relative rounded-xl border border-card-border bg-[#f8f8fa] shadow-2xl shadow-black/10 overflow-hidden flex flex-col lg:aspect-[2/1] select-none'}
+            initial={embedded ? false : { opacity: 0, y: 24 }}
+            animate={embedded ? undefined : inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
             transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
         >
             {/* ── Chrome Bar ── */}
+            {!embedded && (
             <div className="flex items-center gap-2 px-3 sm:px-5 py-2 sm:py-2.5 bg-white border-b border-card-border">
                 <MockupRecordLabel record="DEMO-WS-001" screen="Portfolio dashboard" />
                 <div className="hidden sm:flex flex-1 min-w-0 justify-end">
@@ -128,8 +140,10 @@ export function AnimatedDashboard() {
                     </div>
                 </div>
             </div>
+            )}
 
-            {/* ── Quick Actions ── */}
+            {/* ── Quick Actions ── (left out of the hero window) */}
+            {!embedded && (
             <div className="px-3 sm:px-5 py-1.5 sm:py-2.5 flex items-center gap-1 sm:gap-2 bg-white border-b border-card-border overflow-hidden">
                 {ACTION_BUTTONS.map((btn, i) => (
                     <motion.span
@@ -150,6 +164,7 @@ export function AnimatedDashboard() {
                     </motion.span>
                 ))}
             </div>
+            )}
 
             {/* ── Dashboard Body ── */}
             <div className="flex flex-col lg:flex-row flex-1 min-h-0 overflow-hidden">
@@ -189,7 +204,7 @@ export function AnimatedDashboard() {
                     <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 flex-1 min-h-0">
                         {/* Recent Family Activity */}
                         <motion.div
-                            className="flex-1 bg-white rounded-lg border border-card-border p-3 sm:p-4 flex flex-col overflow-hidden"
+                            className={`bg-white rounded-lg border border-card-border p-3 sm:p-4 flex flex-col overflow-hidden ${embedded ? 'flex-none sm:flex-1' : 'flex-1'}`}
                             initial={{ opacity: 0 }}
                             animate={inView ? { opacity: 1 } : undefined}
                             transition={{ duration: 0.4, delay: 0.85 }}
@@ -201,10 +216,12 @@ export function AnimatedDashboard() {
                                 <span className="text-[10px] sm:text-[9px] text-primary" style={{ fontFamily: 'var(--font-dashboard)' }}>View all families</span>
                             </div>
                             <div className="flex-1 overflow-hidden">
-                                {ACTIVITY_ITEMS.map((item, i) => (
+                                {/* Drawn larger in the hero window, a row has room for the
+                                    family, what changed and the action; eight rows fit. */}
+                                {(embedded ? ACTIVITY_ITEMS.slice(0, 8) : ACTIVITY_ITEMS).map((item, i) => (
                                     <motion.div
                                         key={`${item.id}-${item.type}`}
-                                        className="flex items-center gap-2 py-[3px] sm:py-[5px] border-b border-card-border/40 last:border-b-0"
+                                        className={`items-center gap-2 py-[3px] sm:py-[5px] border-b border-card-border/40 last:border-b-0 ${embedded && i >= 5 ? 'hidden sm:flex' : 'flex'}`}
                                         initial={{ opacity: 0, x: -10 }}
                                         animate={inView ? { opacity: 1, x: 0 } : undefined}
                                         transition={{ duration: 0.3, delay: 0.95 + i * 0.05, ease: EASE }}
@@ -213,7 +230,7 @@ export function AnimatedDashboard() {
                                             style={{ fontFamily: 'var(--font-dashboard-mono)' }}>
                                             {item.id}
                                         </span>
-                                        <span className="text-[10px] sm:text-[8px] text-text-muted shrink-0 w-13.75 sm:w-17.5 truncate"
+                                        <span className={`text-[10px] sm:text-[8px] text-text-muted shrink-0 w-13.75 sm:w-17.5 truncate ${embedded ? 'hidden' : ''}`}
                                             style={{ fontFamily: 'var(--font-dashboard-mono)' }}>
                                             {item.appNo}
                                         </span>
@@ -229,7 +246,7 @@ export function AnimatedDashboard() {
                                             }}>
                                             {item.action}
                                         </span>
-                                        <span className="text-[10px] sm:text-[7px] text-text-muted shrink-0 w-[45px] sm:w-[60px] text-right"
+                                        <span className={`text-[10px] sm:text-[7px] text-text-muted shrink-0 w-[45px] sm:w-[60px] text-right ${embedded ? 'hidden' : ''}`}
                                             style={{ fontFamily: 'var(--font-dashboard-mono)' }}>
                                             {item.time}
                                         </span>
@@ -238,7 +255,7 @@ export function AnimatedDashboard() {
                             </div>
                         </motion.div>
 
-                        {/* Donut Chart — Active NPE Cases by Country */}
+                        {/* Donut Chart: Active NPE Cases by Country */}
                         <motion.div
                             className="flex-1 bg-white rounded-lg border border-card-border p-3 sm:p-4 flex flex-col items-center"
                             initial={{ opacity: 0 }}
@@ -264,7 +281,7 @@ export function AnimatedDashboard() {
                 </div>
 
                 {/* ── Right: Notifications (hidden on mobile, visible md+) ── */}
-                <div className="hidden md:flex flex-[1] flex-col bg-white border-l border-card-border overflow-hidden">
+                <div className={`hidden ${embedded ? 'lg:flex' : 'md:flex'} flex-[1] flex-col bg-white border-l border-card-border overflow-hidden`}>
                     <div className="px-3 sm:px-4 pt-3 sm:pt-4 pb-1.5 sm:pb-2 border-b border-card-border/60 shrink-0">
                         <p className="text-[10px] sm:text-[12px] font-bold text-text-primary" style={{ fontFamily: 'var(--font-dashboard)' }}>Notifications</p>
                     </div>
@@ -305,7 +322,7 @@ function NotifSection({ title, count, items, baseDelay, inView }: { title: strin
             <div className="flex items-center justify-between mb-1.5 sm:mb-2">
                 <div className="flex items-center gap-1.5">
                     <p className="text-[10px] sm:text-[10px] font-bold text-text-primary" style={{ fontFamily: 'var(--font-dashboard)' }}>{title}</p>
-                    <span className="text-[10px] sm:text-[8px] font-bold text-white bg-[#22c55e] rounded-full px-1.5 py-0.5 leading-none min-w-[14px] text-center">{count}</span>
+                    <span className="text-[10px] sm:text-[8px] font-bold text-white bg-[#15803d] rounded-full px-1.5 py-0.5 leading-none min-w-[14px] text-center">{count}</span>
                 </div>
                 <span className="text-[10px] sm:text-[9px] text-primary" style={{ fontFamily: 'var(--font-dashboard)' }}>View All</span>
             </div>
@@ -378,7 +395,7 @@ function DonutChart({ inView }: { inView: boolean }) {
 
     return (
         <svg width="100%" height="100%" viewBox={`0 0 ${size} ${size}`} style={{ maxWidth: size, maxHeight: size }}>
-            {/* Donut arcs — <g> rotated so arcs start from 12 o'clock */}
+            {/* Donut arcs: <g> rotated so arcs start from 12 o'clock */}
             <g transform={`rotate(-90, ${size / 2}, ${size / 2})`}>
                 <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#f1f5f9" strokeWidth={sw} />
                 {segments.map((seg, i) => {
@@ -399,11 +416,11 @@ function DonutChart({ inView }: { inView: boolean }) {
                     );
                 })}
             </g>
-            {/* Labels on segments — NOT inside the rotated group so text stays upright */}
+            {/* Labels on segments, NOT inside the rotated group so text stays upright */}
             {segments.map(seg => {
                 if (seg.value < 3) return null;
                 const angle = (seg.midPct / 100) * 2 * Math.PI - Math.PI / 2;
-                // Round to 2 decimals — Math.sin/cos can return values that differ
+                // Round to 2 decimals: Math.sin/cos can return values that differ
                 // by 1 ULP between Node (server) and browser (client), causing
                 // hydration mismatches when React serializes them as DOM attrs.
                 const lx = Math.round((size / 2 + r * Math.cos(angle)) * 100) / 100;

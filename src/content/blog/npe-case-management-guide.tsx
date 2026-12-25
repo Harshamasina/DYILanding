@@ -148,7 +148,7 @@ function Content() {
                 <Link href="/blog/ai-patent-drafting-guide/">AI-assisted office action response drafting</Link>
                 {' '}to accelerate response preparation. See{' '}
                 <Link href="/#features">all features</Link> or{' '}
-                <Link href="/#pricing">review pricing</Link> to find the right tier for your prosecution volume.
+                <Link href="/pricing/">review pricing</Link> to find the right tier for your prosecution volume.
             </p>
         </>
     );

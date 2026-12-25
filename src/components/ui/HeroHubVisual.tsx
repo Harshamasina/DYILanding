@@ -94,13 +94,15 @@ interface OutputCard {
     sub: string | null;
     status: string | null;
     dot: string | null;
+    /** Text colour for the status word: the dot colour is too pale for text. */
+    ink: string | null;
 }
 
 const OUTPUTS: OutputCard[] = [
-    { id: 'us', flag: 'US', pill: 'US', title: 'US Continuation', sub: '18/291,034', status: 'Active', dot: '#10b981' },
-    { id: 'ep', flag: 'EU', pill: 'EP', title: 'EP National Phase', sub: 'EP4679899', status: 'Granted', dot: '#10b981' },
-    { id: 'jp', flag: 'JP', pill: 'JP', title: 'JP National Phase', sub: 'JP2028-519834', status: 'Pending', dot: '#f59e0b' },
-    { id: 'others', flag: 'OTHERS', pill: 'OTHERS', title: 'Other Countries', sub: null, status: null, dot: null },
+    { id: 'us', flag: 'US', pill: 'US', title: 'US Continuation', sub: '18/291,034', status: 'Active', dot: '#10b981', ink: '#047857' },
+    { id: 'ep', flag: 'EU', pill: 'EP', title: 'EP National Phase', sub: 'EP4679899', status: 'Granted', dot: '#10b981', ink: '#047857' },
+    { id: 'jp', flag: 'JP', pill: 'JP', title: 'JP National Phase', sub: 'JP2028-519834', status: 'Pending', dot: '#f59e0b', ink: '#b45309' },
+    { id: 'others', flag: 'OTHERS', pill: 'OTHERS', title: 'Other Countries', sub: null, status: null, dot: null, ink: null },
 ];
 
 /* A due date in a notification is counted from today, so the demo never
@@ -134,12 +136,12 @@ interface TopNotif {
 
 const TOP_POOL: TopNotif[] = [
     { Icon: AlertTriangle, iconColor: '#ef4444', title: ['PCT conversion', 'due in 90 days'], meta: { dueInDays: 90 }, cta: 'View Details', ctaColor: '#e11d48' },
-    { Icon: Sparkles, iconColor: '#10b981', title: ['AI claim insight', 'available'], meta: '3 suggestions', cta: 'Review Now', ctaColor: '#059669' },
-    { Icon: Globe, iconColor: '#f59e0b', title: ['JP translation', 'required'], meta: { dueInDays: 45, prefix: 'Due ' }, cta: 'Manage', ctaColor: '#d97706' },
+    { Icon: Sparkles, iconColor: '#10b981', title: ['AI claim insight', 'available'], meta: '3 suggestions', cta: 'Review Now', ctaColor: '#047857' },
+    { Icon: Globe, iconColor: '#f59e0b', title: ['JP translation', 'required'], meta: { dueInDays: 45, prefix: 'Due ' }, cta: 'Manage', ctaColor: '#b45309' },
     { Icon: AlertTriangle, iconColor: '#ef4444', title: ['Office action', 'response due'], meta: '30 days left', cta: 'Respond', ctaColor: '#e11d48' },
-    { Icon: Clock, iconColor: '#f59e0b', title: ['Annuity payment', 'upcoming'], meta: 'EP4679899', cta: 'Pay Now', ctaColor: '#d97706' },
+    { Icon: Clock, iconColor: '#f59e0b', title: ['Annuity payment', 'upcoming'], meta: 'EP4679899', cta: 'Pay Now', ctaColor: '#b45309' },
     { Icon: Search, iconColor: '#6366f1', title: ['Prior art match', 'found'], meta: '4 references', cta: 'View', ctaColor: '#4f46e5' },
-    { Icon: Sparkles, iconColor: '#10b981', title: ['Claim amendment', 'drafted'], meta: 'AI generated', cta: 'Review', ctaColor: '#059669' },
+    { Icon: Sparkles, iconColor: '#10b981', title: ['Claim amendment', 'drafted'], meta: 'AI generated', cta: 'Review', ctaColor: '#047857' },
 ];
 
 const HUB_CHECKS = ['Unified family record', 'Live deadlines', 'AI insights', 'Global filings'];
@@ -561,7 +563,7 @@ function OutputCardView({ card }: { card: OutputCard }) {
                     <p className="mt-0.5 text-[12px] text-text-muted" style={{ fontFamily: 'var(--font-mono)' }}>{card.sub}</p>
                     <div className="mt-1 flex items-center gap-1.5">
                         <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: card.dot ?? '#94a3b8' }} />
-                        <span className="text-[11px] font-medium" style={{ color: card.dot ?? '#94a3b8', fontFamily: 'var(--font-mono)' }}>{card.status}</span>
+                        <span className="text-[11px] font-medium" style={{ color: card.ink ?? '#64748b', fontFamily: 'var(--font-mono)' }}>{card.status}</span>
                     </div>
                 </>
             )}

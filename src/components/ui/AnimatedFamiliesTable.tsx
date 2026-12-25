@@ -40,7 +40,12 @@ const LOOP_TIME = 6500;
 
 const MOCKUP_HEIGHT = 'h-[440px] sm:h-[480px] lg:h-[520px]';
 
-export function AnimatedFamiliesTable() {
+interface AnimatedFamiliesTableProps {
+    /** Height classes for the screen; the default is its height when it stands alone. */
+    heightClass?: string;
+}
+
+export function AnimatedFamiliesTable({ heightClass = MOCKUP_HEIGHT }: AnimatedFamiliesTableProps = {}) {
     const [checkedRows, setCheckedRows] = useState<Set<number>>(new Set());
     const [showBulkBar, setShowBulkBar] = useState(false);
 
@@ -87,7 +92,7 @@ export function AnimatedFamiliesTable() {
     );
 
     return (
-        <div aria-hidden="true" role="img" className={`relative rounded-xl border border-card-border bg-white shadow-2xl shadow-black/10 overflow-hidden mx-auto w-full select-none ${MOCKUP_HEIGHT}`}>
+        <div aria-hidden="true" role="img" className={`relative rounded-xl border border-card-border bg-white shadow-2xl shadow-black/10 overflow-hidden mx-auto w-full select-none ${heightClass}`}>
             {/* Chrome Bar */}
             <ChromeBar />
 

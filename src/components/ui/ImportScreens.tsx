@@ -1,15 +1,16 @@
 'use client';
 
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Check, CircleHelp, Download, Eye, FileSpreadsheet, Hash, PauseCircle, ShieldCheck } from 'lucide-react';
 import { BrowserMockupChrome } from './BrowserMockupChrome';
+import { FigureFrame } from './FigureFrame';
 
 /* The portfolio import in four screens the visitor clicks through, drawn in
    the same frame as the site's animated product scenes (browser bar, record
-   strip, step strip, grey body with white panels). The steps play one after
-   the next in a loop, and wait while the visitor points at them, tabs into
-   them or chooses one. Every screen comes from the
+   strip, step strip, grey body with white panels). Nothing plays on its own:
+   the first step is open, and the screen changes only when the visitor
+   chooses another step. Every screen comes from the
    tenant app's own import screens, with made-up data whose counts add up:
    312 rows read, 297 ready (64 provisionals, 52 PCT filings, 181 national
    cases), 12 already in the docket, 3 to fix; 500 numbers pasted, 482 to
@@ -536,80 +537,31 @@ const SCREENS: Record<StepId, { screen: string; url: string; record: string; ren
 /* The site's easing, as in FadeIn and the other animated scenes. */
 const EASE = [0.21, 0.47, 0.32, 0.98] as const;
 
-/* How long a step stays before the next one plays, and how long a step the
-   visitor chose stays before the loop takes over again. */
-const AUTO_MS = 6500;
-const CHOSEN_MS = 14000;
-
 export function ImportScreens() {
     const [active, setActive] = useState(0);
-    const [dwell, setDwell] = useState(AUTO_MS);
-    const [hovered, setHovered] = useState(false);
-    const [focused, setFocused] = useState(false);
-    const [pageVisible, setPageVisible] = useState(true);
-    const rootRef = useRef<HTMLDivElement | null>(null);
     const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
     const reduceMotion = Boolean(useReducedMotion());
-    const inView = useInView(rootRef, { amount: 0.35 });
     const current = SCREENS[STEPS[active].id];
 
-    /* The loop runs only while the section is on screen and nobody is using
-       it, and never for a visitor who asked for reduced motion. */
-    const playing = !reduceMotion && inView && pageVisible && !hovered && !focused;
-
-    useEffect(() => {
-        const onVisibility = () => setPageVisible(!document.hidden);
-        document.addEventListener('visibilitychange', onVisibility);
-        return () => document.removeEventListener('visibilitychange', onVisibility);
-    }, []);
-
-    useEffect(() => {
-        if (!playing) return;
-        const timer = window.setTimeout(() => {
-            setDwell(AUTO_MS);
-            setActive((value) => (value + 1) % STEPS.length);
-        }, dwell);
-        return () => window.clearTimeout(timer);
-    }, [playing, active, dwell]);
-
-    /* A step the visitor chose stays longer than one the loop reached. */
-    const choose = (index: number) => {
-        setActive(index);
-        setDwell(CHOSEN_MS);
-    };
-
     const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
-        const keys: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+        // Arrow keys, Home and End move between the step buttons; Enter or
+        // Space opens the focused step, as in any accordion.
+        const keys: Record<string, number> = { ArrowDown: 1, ArrowUp: -1 };
         let next: number | null = null;
         if (event.key in keys) next = (index + keys[event.key] + STEPS.length) % STEPS.length;
         if (event.key === 'Home') next = 0;
         if (event.key === 'End') next = STEPS.length - 1;
         if (next === null) return;
         event.preventDefault();
-        choose(next);
         tabRefs.current[next]?.focus();
     };
 
     return (
-        <div
-            ref={rootRef}
-            /* A mouse over the section, or keyboard focus inside it, holds the
-               loop. A tap does neither, so on a phone the loop carries on
-               after the chosen step has had its longer stay. */
-            onPointerEnter={(event) => {
-                if (event.pointerType === 'mouse') setHovered(true);
-            }}
-            onPointerLeave={() => setHovered(false)}
-            onFocus={(event) => {
-                if (event.target instanceof HTMLElement && event.target.matches(':focus-visible')) setFocused(true);
-            }}
-            onBlur={(event) => {
-                if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
-            }}
-            className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12"
-        >
-            {/* The steps, as tabs. Each keeps its text in the page for readers and search. */}
-            <div role="tablist" aria-label="Portfolio import steps" aria-orientation="vertical" className="flex flex-col gap-2 lg:justify-between">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
+            {/* The steps, as an accordion: each button opens its details and
+                shows its screen. Every step keeps its text in the page for
+                readers and search. */}
+            <div role="group" aria-label="Portfolio import steps" className="flex flex-col gap-2 lg:justify-between">
                 {STEPS.map((step, i) => {
                     const selected = i === active;
                     return (
@@ -622,16 +574,16 @@ export function ImportScreens() {
                                     tabRefs.current[i] = el;
                                 }}
                                 type="button"
-                                role="tab"
                                 id={`import-tab-${step.id}`}
-                                aria-selected={selected}
-                                aria-controls={`import-panel-${step.id}`}
-                                tabIndex={selected ? 0 : -1}
-                                onClick={() => choose(i)}
+                                aria-expanded={selected}
+                                aria-controls={`import-details-${step.id}`}
+                                onClick={() => setActive(i)}
                                 onKeyDown={(e) => onKeyDown(e, i)}
                                 className="flex w-full cursor-pointer items-baseline gap-3 rounded-xl px-5 pt-4 pb-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                             >
-                                <span className={`text-base font-semibold tabular-nums transition-colors duration-500 motion-reduce:transition-none [font-family:var(--font-display)] ${selected ? 'text-primary' : 'text-text-muted'}`}>3.{i + 1}</span>
+                                {/* Numbered from the section mark by the CSS counter, so
+                                    the steps follow the section wherever it sits. */}
+                                <span aria-hidden="true" className={`subsection-number text-base font-semibold tabular-nums transition-colors duration-500 motion-reduce:transition-none [font-family:var(--font-display)] ${selected ? 'text-primary' : 'text-text-muted'}`} />
                                 <span className="min-w-0">
                                     <span className={`block text-lg font-bold transition-colors duration-500 motion-reduce:transition-none [font-family:var(--font-display)] ${selected ? 'text-text-primary' : 'text-text-secondary'}`}>{step.title}</span>
                                     <span className="mt-0.5 block text-sm italic text-text-secondary [font-family:var(--font-body)]">{step.subtitle}</span>
@@ -646,6 +598,7 @@ export function ImportScreens() {
                                     height: { duration: reduceMotion ? 0 : 0.5, ease: EASE },
                                     opacity: { duration: reduceMotion ? 0 : 0.35, delay: selected && !reduceMotion ? 0.12 : 0, ease: EASE },
                                 }}
+                                id={`import-details-${step.id}`}
                                 aria-hidden={!selected}
                                 className="overflow-hidden"
                             >
@@ -657,29 +610,18 @@ export function ImportScreens() {
                                     ))}
                                 </ul>
                             </motion.div>
-                            {/* A hairline that fills while the step is on show, so the
-                                change to the next one is expected, not sudden. */}
-                            {selected && playing ? (
-                                <motion.span
-                                    key={`${step.id}-${dwell}`}
-                                    aria-hidden="true"
-                                    initial={{ scaleX: 0, opacity: 0 }}
-                                    animate={{ scaleX: 1, opacity: 1 }}
-                                    transition={{ scaleX: { duration: dwell / 1000, ease: 'linear' }, opacity: { duration: 0.4 } }}
-                                    className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-primary/35"
-                                />
-                            ) : null}
                         </div>
                     );
                 })}
             </div>
 
-            {/* The screen for the chosen step: a fixed height on phones, the
-                height of the steps beside it on desktop, filled edge to edge.
-                The screens are stacked, and the chosen one fades and rises in
-                as the one before it fades out. */}
-            <div className="flex min-w-0">
-                <div className="flex h-[440px] w-full select-none flex-col overflow-hidden rounded-xl border border-card-border bg-[#f8f8fa] shadow-2xl shadow-black/10 [font-family:var(--font-dashboard)] sm:h-[510px]">
+            {/* The screen for the chosen step, on the same dotted frame as the
+                hero and Features screens. The frame's margin comes out of the
+                screen's height, so the figure is as tall as the bare screen
+                was (440, then 510). The screens are stacked, and the chosen
+                one fades and rises in as the one before it fades out. */}
+            <FigureFrame className="flex p-3 sm:p-4 lg:p-5">
+                <div className="flex h-[416px] w-full select-none flex-col overflow-hidden rounded-xl border border-card-border bg-[#f8f8fa] shadow-lg shadow-primary/5 [font-family:var(--font-dashboard)] sm:h-[478px] lg:h-[470px]">
                     <BrowserMockupChrome url={current.url} record={current.record} screen={current.screen} />
                     <div className="relative min-h-0 flex-1">
                         {STEPS.map((step) => {
@@ -687,7 +629,7 @@ export function ImportScreens() {
                             return (
                                 <motion.div
                                     key={step.id}
-                                    role="tabpanel"
+                                    role="group"
                                     id={`import-panel-${step.id}`}
                                     aria-labelledby={`import-tab-${step.id}`}
                                     aria-hidden={!shown}
@@ -711,7 +653,7 @@ export function ImportScreens() {
                         })}
                     </div>
                 </div>
-            </div>
+            </FigureFrame>
         </div>
     );
 }

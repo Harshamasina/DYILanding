@@ -33,6 +33,9 @@ interface StatsSectionProps {
     treeNode?: string;
     /** Font family for the headline number: 'display' (Playfair, default) or 'mono'. */
     numberFont?: NumberFont;
+    /** Inside another section's Container (the home page hero): the strip
+     *  alone, with no section, container or eyebrow of its own. */
+    embedded?: boolean;
 }
 
 const FONT_CLASS: Record<NumberFont, string> = {
@@ -140,6 +143,7 @@ export function StatsSection({
     eyebrow,
     treeNode,
     numberFont = 'display',
+    embedded = false,
 }: StatsSectionProps) {
     const sectionRef = useRef<HTMLDivElement>(null);
     const [isVisible, setIsVisible] = useState(false);
@@ -166,6 +170,35 @@ export function StatsSection({
         };
     }, []);
 
+    /* One ruled strip: hairline dividers between figures, two columns on
+       phones with a rule between the rows. */
+    const strip = (
+        <div className="grid grid-cols-2 border-y border-card-border lg:grid-cols-4">
+            {stats.map((stat, i) => (
+                <FadeIn
+                    key={stat.label}
+                    delay={i * 0.1}
+                    className="h-full border-card-border px-4 py-6 even:border-l nth-[n+3]:border-t sm:px-6 lg:border-l lg:px-8 lg:py-8 lg:first:border-l-0 lg:nth-[n+3]:border-t-0"
+                >
+                    <StatFigure
+                        stat={stat}
+                        isVisible={isVisible}
+                        numberFont={numberFont}
+                        minimal={variant === 'minimal'}
+                    />
+                </FadeIn>
+            ))}
+        </div>
+    );
+
+    if (embedded) {
+        return (
+            <div ref={sectionRef} className={className}>
+                {strip}
+            </div>
+        );
+    }
+
     return (
         <section ref={sectionRef} className={`py-20 lg:py-24 ${className}`}>
             <Container>
@@ -177,42 +210,33 @@ export function StatsSection({
                         {eyebrow}
                     </p>
                 )}
-                {/* One ruled strip: hairline dividers between figures, two
-                    columns on phones with a rule between the rows. */}
-                <div className="grid grid-cols-2 border-y border-card-border lg:grid-cols-4">
-                    {stats.map((stat, i) => (
-                        <FadeIn
-                            key={stat.label}
-                            delay={i * 0.1}
-                            className="h-full border-card-border px-4 py-6 even:border-l nth-[n+3]:border-t sm:px-6 lg:border-l lg:px-8 lg:py-8 lg:first:border-l-0 lg:nth-[n+3]:border-t-0"
-                        >
-                            <StatFigure
-                                stat={stat}
-                                isVisible={isVisible}
-                                numberFont={numberFont}
-                                minimal={variant === 'minimal'}
-                            />
-                        </FadeIn>
-                    ))}
-                </div>
+                {strip}
             </Container>
         </section>
     );
 }
 
-/* Pre-defined stat sets: all numbers are real product capabilities */
-export const HERO_STATS: Stat[] = [
+/* The home page's one stat strip, under the hero figure. Every number is a
+   real product capability, in the order of the patent lifecycle: search,
+   drafting, fees, then the controls around all of it. */
+export const HOME_STATS: Stat[] = [
     {
-        value: 7,
-        suffix: '',
-        label: 'Core Patent Modules',
-        sublabel: 'Families, provisionals, PCT, national phase & more',
+        value: 120,
+        suffix: 'M+',
+        label: 'Patent Records Searchable',
+        sublabel: 'across 100+ patent authorities',
     },
     {
-        value: 5,
+        value: 11,
         suffix: '',
-        label: 'User Roles',
-        sublabel: 'granular RBAC built in',
+        label: 'Drafting Jurisdictions',
+        sublabel: 'from the USPTO to INPI Brazil',
+    },
+    {
+        value: 42,
+        suffix: '+',
+        label: 'Fee Types Tracked',
+        sublabel: 'across 8 categories',
     },
     {
         /* 21 is the CFR title number, not a count, so it is set as a static
@@ -223,40 +247,6 @@ export const HERO_STATS: Stat[] = [
         prefix: '',
         label: '21 CFR Part 11‑Aligned Controls',
         sublabel: 'Reason-for-change, e-signature, audit history',
-        accent: true,
-    },
-    {
-        value: 100,
-        suffix: '%',
-        label: 'Critical Actions Logged',
-        sublabel: 'append-only change history',
-    },
-];
-
-export const PRODUCT_STATS: Stat[] = [
-    {
-        value: 120,
-        suffix: 'M+',
-        label: 'Patent Records Searchable',
-        sublabel: 'across 100+ patent authorities',
-    },
-    {
-        value: 42,
-        suffix: '+',
-        label: 'Fee Types Tracked',
-        sublabel: 'across 8 categories',
-    },
-    {
-        value: 11,
-        suffix: '',
-        label: 'Drafting Jurisdictions',
-        sublabel: 'from the USPTO to INPI Brazil',
-    },
-    {
-        value: 100,
-        suffix: '%',
-        label: 'Critical Edits with a Reason',
-        sublabel: 'reason-for-change required before saving',
         accent: true,
     },
 ];

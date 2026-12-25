@@ -1,114 +1,77 @@
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { BookDemoButton } from '@/components/ui/BookDemoModal';
-import { HeroTreeVisual } from '@/components/ui/HeroTreeVisual';
-import { HeroHubVisual } from '@/components/ui/HeroHubVisual';
 import { HeroAmbience } from '@/components/ui/HeroAmbience';
-import { AnimatedDashboard } from '@/components/ui/AnimatedDashboard';
+import { HeroProductFigure } from '@/components/ui/HeroProductWindow';
+import { SectionMark } from '@/components/ui/SectionMark';
+import { StatsSection, HOME_STATS } from '@/components/sections/StatsSection';
 import { PatentLifecycleSection } from '@/components/sections/PatentLifecycleSection';
 import { FileSearch } from 'lucide-react';
 import { SEARCH_APP_URL } from '@/lib/constants';
 
-/* A/B toggle for the hero visual.
-   'tree' = original patent family tree (variant A).
-   'hub'  = scattered sources flowing into the Patent Operations hub (variant B).
-   Flip this one value to compare the two live. */
-const HERO_VISUAL: 'tree' | 'hub' = 'hub';
-
 export function HeroSection() {
     return (
         <>
-            {/* Hero: natural flow below lg. On lg+ it fills at least the first
-                screen with its content centred, so the dashboard below starts
-                after the fold and the hero keeps room around it. The top
-                padding clears the fixed navbar. */}
+            {/* Hero: one centred column (label, heading, one sentence, the
+                actions), then the product figure. The copy is kept
+                short so the product window starts inside the first screen on
+                desktop. The top padding clears the fixed navbar. */}
             <section
                 id="hero"
                 aria-label="Hero"
-                className="relative flex flex-col pt-24 sm:pt-28 pb-10 sm:pb-12 lg:min-h-svh lg:justify-center lg:pt-28 lg:pb-16 xl:pt-32 xl:pb-20 overflow-hidden"
+                className="relative overflow-hidden pt-24 pb-10 sm:pt-28 sm:pb-12 lg:pt-30 lg:pb-16"
             >
                 <HeroAmbience edge="bottom" />
-                <Container size={HERO_VISUAL === 'hub' ? 'wide' : 'default'} className="relative z-10">
-                    {/* Small laptops (lg/xl) get extra side padding and a wider column
-                        gap so the heading and hub never run to the viewport
-                        edge; 2xl screens have room to spare and drop back. */}
-                    <div className={`flex items-start lg:items-stretch gap-8 ${HERO_VISUAL === 'hub' ? 'lg:gap-10 lg:px-6 xl:gap-12 xl:px-10 2xl:gap-4 2xl:px-0' : 'lg:gap-16 xl:gap-28'}`}>
-                        {/* Text Content - left. On lg+ the column stretches to
-                            the visual's height and centers its content
-                            vertically so the heading and CTA block sit balanced
-                            against the visual. The hub variant gets a narrower
-                            text column so the mind map can render larger. */}
-                        <div className={`w-full lg:shrink-0 flex flex-col lg:justify-center ${HERO_VISUAL === 'hub' ? 'lg:max-w-[42%] xl:max-w-[40%]' : 'lg:max-w-[52%] xl:max-w-[44%]'}`}>
-                            <div>
-                                <h1
-                                    className="text-[2.25rem] font-bold leading-[1.12] tracking-tight text-text-primary sm:text-[2.75rem] md:text-5xl lg:text-[2.75rem] xl:text-[3.25rem] 2xl:text-[4rem]"
-                                    style={{ fontFamily: 'var(--font-display)' }}
-                                >
-                                    Patent Operations That Replace Your{' '}
-                                    <span className="accent-amend text-primary">
-                                        Spreadsheets, Scattered Searches, and Drafting Tools
-                                    </span>
-                                </h1>
-                                <p
-                                    className="mt-4 text-[15px] leading-relaxed text-text-secondary sm:mt-5 sm:text-base sm:max-w-2xl lg:text-[15px] 2xl:text-base"
-                                    style={{ fontFamily: 'var(--font-body)' }}
-                                >
-                                    Patent docketing, prior art search, AI-assisted drafting, and
-                                    office action response in one connected, audit-trailed
-                                    workspace, built for law firms and IP teams. Manage provisional, PCT, and national-phase cases, track fees and
-                                    deadlines, and run Part 11-aligned workflow controls for
-                                    regulated teams.
-                                </p>
-                            </div>
-                            <div>
-                                {/* CTA row. Buttons ease down a step at xl: that is
-                                    the only breakpoint where the tree's left-side
-                                    annotation overlays render (hidden xl:flex) and
-                                    bleed out of the tree column toward this row. The
-                                    slightly smaller xl size plus the wider xl column
-                                    gap keep the two clear of each other. */}
-                                <div className="mt-6 flex flex-col items-stretch gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center">
-                                    <Button href={SEARCH_APP_URL} newTab hideExternalGlyph size="lg" className="w-full justify-center whitespace-nowrap sm:w-auto xl:px-6 xl:py-3 xl:text-base">
-                                        <FileSearch className="w-5 h-5" />
-                                        Try Patent Search Free
-                                    </Button>
-                                    <BookDemoButton variant="outline" size="lg" className="w-full justify-center whitespace-nowrap sm:w-auto xl:px-6 xl:py-3 xl:text-base">
-                                        Book a Product Demo
-                                    </BookDemoButton>
-                                </div>
-                            </div>
-                        </div>
+                <Container className="relative z-10">
+                    <div className="mx-auto max-w-4xl text-center">
+                        <SectionMark numbered={false} className="justify-center">
+                            For IP law firms and pharma patent teams
+                        </SectionMark>
+                        <h1
+                            className="mt-5 text-balance text-[2.375rem] font-bold leading-[1.08] tracking-tight text-text-primary sm:text-5xl lg:text-6xl xl:text-[4.25rem]"
+                            style={{ fontFamily: 'var(--font-display)' }}
+                        >
+                            IP Management Software{' '}
+                            <span className="accent-amend text-primary sm:block">
+                                for the Whole Patent Lifecycle
+                            </span>
+                        </h1>
+                        <p
+                            className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-text-secondary sm:mt-6 sm:text-lg"
+                            style={{ fontFamily: 'var(--font-body)' }}
+                        >
+                            Patent docketing, prior art search, AI-assisted drafting, and
+                            office action response in one connected, audit-trailed
+                            workspace, built for law firms and IP teams.
+                        </p>
 
-                        {/* Hero visual - right, hidden below lg. A/B between the
-                            original family tree (variant A) and the sources-into-hub
-                            transformation (variant B), switched via HERO_VISUAL. The
-                            hub variant gets extra width at xl for its source rail. */}
-                        <div className="relative hidden lg:flex flex-1 min-w-0 items-center justify-center">
-                            {/* A very faint indigo wash so the space around the
-                                workflow reads as designed rather than empty;
-                                no violet, kept well below a visible glow. */}
-                            {HERO_VISUAL === 'hub' && (
-                                <div
-                                    aria-hidden="true"
-                                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_78%_66%_at_52%_46%,rgba(99,102,241,0.07),rgba(99,102,241,0.03)_45%,transparent_72%)] blur-[36px]"
-                                />
-                            )}
-                            <div className={`relative z-10 w-full ${HERO_VISUAL === 'hub' ? 'max-w-none' : 'max-w-105'}`}>
-                                {HERO_VISUAL === 'hub' ? <HeroHubVisual /> : <HeroTreeVisual />}
-                            </div>
+                        <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+                            <BookDemoButton size="lg" className="w-full justify-center whitespace-nowrap sm:w-auto sm:px-7 sm:py-3.5 sm:text-base">
+                                Book a Product Demo
+                            </BookDemoButton>
+                            <Button href={SEARCH_APP_URL} newTab hideExternalGlyph variant="outline" size="lg" className="w-full justify-center whitespace-nowrap sm:w-auto sm:px-7 sm:py-3.5 sm:text-base">
+                                <FileSearch className="h-5 w-5" />
+                                Try Patent Search Free
+                            </Button>
                         </div>
                     </div>
+
+                    {/* Product figure: the product window on a drafting-paper
+                        frame, with live popups at its corners. */}
+                    <div className="mt-10 sm:mt-12">
+                        <HeroProductFigure />
+                    </div>
+
+                    {/* Proof row: the platform's figures, straight under the
+                        product, where a customer logo strip would sit. The
+                        top margin clears the popups that hang below the
+                        figure on laptop widths. */}
+                    <StatsSection embedded stats={HOME_STATS} className="mt-10 sm:mt-12 lg:mt-16" />
                 </Container>
             </section>
 
-            {/* Animated Dashboard, below the fold, appears on scroll. The
-                patent lifecycle loop continues directly beneath it, joined
-                by a short spine so the two read as one composition.
-                No MockupHalo wrap: the dashboard spans the container's
-                full width on lg+, so the halo would extend past the
-                viewport and get clipped by overflow-hidden, breaking
-                the effect. The dashboard is already a strong focal
-                point with its own shadow and 2:1 aspect.
+            {/* The patent lifecycle, joined to the hero above by a short spine. The animated dashboard that used to open this
+                section now lives inside the hero's product window.
 
                 relative + overflow-hidden host the matching top-corner
                 HeroAmbience quarter-circles, which combine with the
@@ -116,11 +79,10 @@ export function HeroSection() {
                 straddling the section boundary. */}
             <section
                 id="hero-dashboard"
-                className="relative overflow-hidden py-10 sm:py-14 lg:pt-20 lg:pb-16"
+                className="relative overflow-hidden pt-2 pb-10 sm:pb-14 lg:pt-4 lg:pb-16"
             >
                 <HeroAmbience edge="top" />
                 <Container className="relative z-10">
-                    <AnimatedDashboard />
                     <PatentLifecycleSection />
                 </Container>
             </section>

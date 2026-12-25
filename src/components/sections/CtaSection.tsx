@@ -19,10 +19,6 @@ const CONTACT_INFO: { label: string; value: string; href?: string }[] = [
         href: 'mailto:sales@designyourinvention.com',
     },
     {
-        label: 'Headquarters',
-        value: 'United States',
-    },
-    {
         label: 'Response Time',
         value: 'Within 1 business day',
     },
@@ -54,11 +50,9 @@ export function CtaSection() {
                                 className="mt-5 text-lg text-text-secondary leading-relaxed"
                                 style={{ fontFamily: 'var(--font-body)' }}
                             >
-                                See how Design Your Invention helps patent teams
-                                manage docketing, prior art search, AI-assisted
-                                drafting, compliance controls, and portfolio
-                                workflows in one connected, audit-trailed
-                                workspace.
+                                Tell us about your portfolio and we will walk
+                                you through Design Your Invention on a sample
+                                patent family.
                             </p>
 
                             {/* Low-friction alternative to the form: a subtle

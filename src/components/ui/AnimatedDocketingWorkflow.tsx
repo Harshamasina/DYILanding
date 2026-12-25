@@ -307,13 +307,13 @@ const STATUS_TONES: Record<StatusTone, string> = {
     blue: 'bg-blue-50 text-blue-600',
     amber: 'bg-amber-50 text-amber-700',
     green: 'bg-emerald-100 text-emerald-700',
-    red: 'bg-red-50 text-red-600',
+    red: 'bg-red-50 text-red-700',
     slate: 'bg-slate-100 text-slate-600',
     purple: 'bg-indigo-50 text-indigo-600',
 };
 
 const SCORE_TONES = {
-    red: 'bg-red-50 text-red-600',
+    red: 'bg-red-50 text-red-700',
     amber: 'bg-amber-50 text-amber-700',
     green: 'bg-emerald-50 text-emerald-700',
 };
@@ -359,6 +359,7 @@ export function AnimatedDocketingWorkflow() {
     return (
         <div
             aria-hidden="true"
+            inert
             role="img"
             className={`relative flex flex-col overflow-hidden rounded-xl border border-card-border bg-[#f8f8fa] shadow-2xl shadow-black/10 select-none ${MOCKUP_HEIGHT}`}
         >
@@ -443,7 +444,7 @@ function DocketSidebar({ activeNav }: { activeNav: NavId }) {
             <div className="min-h-0 flex-1 overflow-hidden px-1 py-2 sm:px-2">
                 {sections.map(([section, items]) => (
                     <div key={section} className="mb-3">
-                        <p className="mb-1 hidden px-2 text-[9px] font-bold uppercase tracking-wide text-slate-400 sm:block">{section}</p>
+                        <p className="mb-1 hidden px-2 text-[9px] font-bold uppercase tracking-wide text-slate-500 sm:block">{section}</p>
                         <div className="space-y-0.5">
                             {items.map((item) => {
                                 const active = activeNav === item.id;
@@ -501,7 +502,7 @@ function TopBar({ phase }: { phase: Phase }) {
                         <p className="truncate text-[9px] text-primary">Northstar IP</p>
                     </div>
                 </div>
-                <div className="hidden h-9 w-full max-w-[420px] items-center gap-2 rounded-lg border border-card-border bg-white px-3 text-[11px] text-slate-400 sm:flex">
+                <div className="hidden h-9 w-full max-w-[420px] items-center gap-2 rounded-lg border border-card-border bg-white px-3 text-[11px] text-slate-500 sm:flex">
                     <Search className="h-4 w-4 shrink-0 text-slate-500" />
                     <span className="truncate">Search families, PRV, PCT, NPE, UUID</span>
                 </div>
@@ -740,7 +741,7 @@ function ActionStrip() {
 }
 
 function KpiCard({ label, value, sub, icon, tone }: { label: string; value: string; sub: string; icon: ReactNode; tone: 'purple' | 'amber' | 'red' }) {
-    const toneClass = tone === 'red' ? 'border-red-200 text-red-600 bg-red-50' : tone === 'amber' ? 'border-amber-200 text-amber-600 bg-amber-50' : 'border-indigo-200 text-primary bg-indigo-50';
+    const toneClass = tone === 'red' ? 'border-red-200 text-red-700 bg-red-50' : tone === 'amber' ? 'border-amber-200 text-amber-600 bg-amber-50' : 'border-indigo-200 text-primary bg-indigo-50';
     return (
         <div className="rounded-lg border border-card-border bg-white p-3 shadow-sm">
             <div className="flex items-center justify-between">
@@ -1003,7 +1004,7 @@ function NpeFilterBar() {
 
 function TableSearchBar({ placeholder, noWrap }: { placeholder: string; noWrap?: boolean }) {
     const input = (
-        <div className="flex h-10 items-center gap-2 rounded-lg border border-card-border bg-white px-3 text-[11px] text-slate-400">
+        <div className="flex h-10 items-center gap-2 rounded-lg border border-card-border bg-white px-3 text-[11px] text-slate-500">
             <Search className="h-4 w-4 shrink-0 text-slate-500" />
             <span className="truncate">{placeholder}</span>
         </div>

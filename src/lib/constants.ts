@@ -36,11 +36,11 @@ export const BRAND = {
 
 /* Top-level nav links. The two flagship product pages (Patent Search,
  * AI Patent Drafting) live in the Header's "Features" mega-menu instead
- * of here, see FEATURE_MENU in Header.tsx. */
+ * of here, see FEATURE_MENU in Header.tsx. Pricing is its own page and sits
+ * in the "Company" menu, see COMPANY_MENU in Header.tsx. */
 export const NAV_LINKS = [
     { label: 'Compliance', href: '/#compliance' },
     { label: 'Security', href: '/#security' },
-    { label: 'Pricing', href: '/#pricing' },
     { label: 'Contact', href: '/#contact' },
 ] as const;
 
@@ -58,6 +58,7 @@ export const PATENT_SEARCH_PAGE_URL = '/patent-search/';
 export const AI_DRAFTING_PAGE_URL = '/ai-patent-drafting/';
 export const DOCKETING_PAGE_URL = '/docketing/';
 export const OFFICE_ACTIONS_PAGE_URL = '/office-actions/';
+export const PRICING_PAGE_URL = '/pricing/';
 
 /* Shared form enums. The `value` of role and inquiry_type MUST exactly
  * match the backend's strict Zod enums, since both are submitted as

@@ -14,18 +14,15 @@ interface TreeNodeConfig {
 }
 
 const TREE_NODE_IDS: TreeNodeConfig[] = [
-    { elementId: 'tree-features', label: 'Features' },
-    { elementId: 'tree-demo', label: 'Live Demo' },
-    { elementId: 'tree-import', label: 'Import' },
+    { elementId: 'tree-features', label: 'Docketing' },
     { elementId: 'tree-search', label: 'Patent Search' },
     { elementId: 'tree-ai', label: 'Drafting' },
     { elementId: 'tree-office-actions', label: 'Office Actions' },
-    { elementId: 'tree-compliance', label: 'Compliance', isAccent: true },
+    { elementId: 'tree-import', label: 'Import' },
     { elementId: 'tree-security', label: 'Security', isDark: true, isAccent: true },
-    { elementId: 'tree-pricing', label: 'Pricing' },
     { elementId: 'tree-faq', label: 'FAQ' },
     { elementId: 'tree-contact', label: 'Contact' },
-    // Final branch — the Enterprise Trust eyebrow inside the Footer's trust
+    // Final branch: the Enterprise Trust eyebrow inside the Footer's trust
     // card. isDark because the trust card sits on a navy-light surface and
     // uses the lighter indigo color for contrast (matches Security pattern).
     { elementId: 'tree-end', label: 'Enterprise Trust', isDark: true, isAccent: true },
@@ -87,12 +84,18 @@ export function TreeSpine() {
     const [endVisible, setEndVisible] = useState(false);
 
     const calculatePositions = useCallback(() => {
-        // Tree starts from dashboard screenshot bottom
+        // The tree starts below the demo film, which belongs to the lifecycle
+        // above it and has no rail beside it. The line itself begins LEAD_IN
+        // above startY, so starting at the film section's bottom edge keeps
+        // it clear of the figure frame. Without the film, fall back to the
+        // lifecycle section's bottom.
+        const demoEl = document.getElementById('demo-video');
         const dashboardEl = document.getElementById('hero-dashboard');
-        if (!dashboardEl) return;
+        if (!demoEl && !dashboardEl) return;
 
-        const dashRect = dashboardEl.getBoundingClientRect();
-        const startY = dashRect.bottom + window.scrollY - 40;
+        const startY = demoEl
+            ? demoEl.getBoundingClientRect().bottom + window.scrollY
+            : (dashboardEl as HTMLElement).getBoundingClientRect().bottom + window.scrollY - 40;
 
         const positions: ComputedNode[] = [];
         // Mirrors the spine's CSS left below; the branch starts 15px into it.
@@ -158,7 +161,7 @@ export function TreeSpine() {
         // After fonts swap in
         document.fonts.ready.then(recalc);
 
-        // After all resources (images) load — check if already done
+        // After all resources (images) load: check if already done
         if (document.readyState === 'complete') {
             recalc();
         } else {
@@ -260,7 +263,7 @@ export function TreeSpine() {
                         transition={{ duration: 0.35, ease: 'backOut' }}
                     />
 
-                    {/* Branch line — extends to connect with heading */}
+                    {/* Branch line: extends to connect with heading */}
                     <motion.div
                         className="absolute top-1.5 left-4 h-px origin-left"
                         style={{

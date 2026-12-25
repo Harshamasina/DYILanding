@@ -15,7 +15,9 @@ export interface ContactFormValues {
     email: string;
     company: string;
     role: string;
-    portfolioSize: string;
+    /* Only the demo request form asks for this; the contact form leaves it
+       out, so it is checked only when the form supplies it. */
+    portfolioSize?: string;
     inquiryType: string;
     message: string;
 }
@@ -45,7 +47,7 @@ export function validateContactForm(v: ContactFormValues): FieldErrors {
         errors.role = ['Please select your role.'];
     }
 
-    if (!v.portfolioSize) {
+    if (v.portfolioSize !== undefined && !v.portfolioSize) {
         errors.portfolio_size = ['Please select your portfolio size.'];
     }
 

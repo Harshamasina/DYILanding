@@ -131,7 +131,7 @@ function Content() {
                 {' '}<Link href="/blog/patent-portfolio-analytics-roi/">portfolio analytics</Link>.
                 Drafts are generated inside your tenant boundary, audit-trailed against the originating disclosure, and
                 signed off through the same e-signature workflow used for filed documents. See our{' '}
-                <Link href="/#pricing">pricing tiers</Link> to find the plan that fits your drafting volume.
+                <Link href="/pricing/">pricing tiers</Link> to find the plan that fits your drafting volume.
             </p>
         </>
     );

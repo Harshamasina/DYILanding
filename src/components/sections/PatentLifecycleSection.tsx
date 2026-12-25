@@ -6,9 +6,10 @@ import {
     useEffect,
     useRef,
     useState,
-    type ButtonHTMLAttributes,
+    type AnchorHTMLAttributes,
     type RefObject,
 } from 'react';
+import Link from 'next/link';
 import {
     AnimatePresence,
     motion,
@@ -19,29 +20,31 @@ import {
 } from 'framer-motion';
 import {
     Archive,
+    ArrowRight,
     BadgeCheck,
     CalendarClock,
     FileSearch,
     FileText,
     GitBranch,
-    Play,
     ShieldCheck,
     Sparkles,
     type LucideIcon,
 } from 'lucide-react';
 import { FadeIn } from '@/components/motion/FadeIn';
 import { SectionMark } from '@/components/ui/SectionMark';
-import { WatchDemoButton } from '@/components/ui/WatchDemoModal';
 
 /* Patent lifecycle.
-   Desktop: a single record travels the route on a timed loop. Prior art
-   converges into the discovery node, the record passes through the claims
-   document, fans out across the jurisdiction branches, then continues
-   through prosecution and maintenance into the archive. Each stage
+   Desktop: a single record travels the route once, when the diagram
+   scrolls into view. Prior art converges into the discovery node, the
+   record passes through the claims document, fans out across the
+   jurisdiction branches, then continues through prosecution and maintenance
+   into the archive, and the finished route stays drawn. Each stage
    highlights as the dot arrives and its detail card appears below it.
-   Hovering or focusing a stage plays just that stage once and holds on its
-   last frame; leaving resumes the full loop from there. The SVG is painted imperatively from a
-   requestAnimationFrame clock, so the loop costs no React renders.
+   Each stage is a link to its product page: hovering or focusing it plays
+   just that stage once and holds on its last frame, and the hold stays
+   after the pointer leaves, so the card and the link inside it can be
+   reached. Nothing replays on its own. The SVG is painted imperatively from
+   a requestAnimationFrame clock, so the playback costs no React renders.
 
    Mobile: a vertical rail fills as the reader scrolls, and each stage card
    lights up when the rail reaches it.
@@ -57,6 +60,9 @@ interface LifecycleStage {
     label: string;
     meta: string;
     detail: string;
+    /** Product page for the stage, and the words that link to it. */
+    href: string;
+    linkLabel: string;
     icon: LucideIcon;
     /** Timeline span (ms) played once while this stage is hovered or focused. */
     window: Span;
@@ -72,7 +78,7 @@ interface Keyframe {
 interface Frame {
     /** Route position (0-1) of the leading edge of the drawn line. */
     head: number;
-    /** Route position (0-1) of the trailing edge, used to retract the line between loops. */
+    /** Route position (0-1) of the trailing edge of the drawn line (0 while the route plays). */
     tail: number;
     active: number;
     /** Opacity multiplier for the travelling dots. */
@@ -114,7 +120,9 @@ const STAGES: LifecycleStage[] = [
         id: 'discover',
         label: 'Discover',
         meta: 'Prior art search',
-        detail: 'Search patents seven ways, build the query as concepts, add papers and trials, then save the references that matter.',
+        detail: 'Search patents, papers, and trials, then save the references that matter.',
+        href: '/patent-search/',
+        linkLabel: 'Explore prior art search',
         icon: FileSearch,
         window: [0, 2600],
     },
@@ -122,7 +130,9 @@ const STAGES: LifecycleStage[] = [
         id: 'define',
         label: 'Define',
         meta: 'AI-assisted drafting',
-        detail: 'Turn your selected prior art and invention notes into a draft specification and claims with templates for eleven offices, from US, EP, IN, and PCT/WO to JP, CN, GB, KR, CA, AU, and BR.',
+        detail: 'Turn saved prior art and your invention notes into draft claims and a specification for attorney review.',
+        href: '/ai-patent-drafting/',
+        linkLabel: 'Explore AI patent drafting',
         icon: Sparkles,
         window: [2600, 5300],
     },
@@ -130,7 +140,9 @@ const STAGES: LifecycleStage[] = [
         id: 'file',
         label: 'File',
         meta: 'PRV, PCT, and national phase',
-        detail: 'Docket provisional, PCT, and national phase cases in one family tree, with every jurisdiction and its deadlines in view.',
+        detail: 'Docket provisional, PCT, and national phase cases in one family tree, deadlines included.',
+        href: '/docketing/',
+        linkLabel: 'Explore patent docketing',
         icon: GitBranch,
         window: [5300, 8000],
     },
@@ -138,7 +150,9 @@ const STAGES: LifecycleStage[] = [
         id: 'protect',
         label: 'Protect',
         meta: 'Office actions through grant',
-        detail: 'Log office actions, track response deadlines computed from cited rules where supported, and record the grant on the same family.',
+        detail: 'Log office actions, track response deadlines, and record the grant on the same family.',
+        href: '/office-actions/',
+        linkLabel: 'Explore office action response',
         icon: ShieldCheck,
         window: [8000, 12100],
     },
@@ -146,7 +160,9 @@ const STAGES: LifecycleStage[] = [
         id: 'maintain',
         label: 'Maintain',
         meta: 'Maintenance fees through expiry',
-        detail: 'Track US maintenance fees, foreign annuities, and grace periods in any currency, then archive the family with its full audit history.',
+        detail: 'Track maintenance fees, annuities, and grace periods, then archive the family with its audit history.',
+        href: '/docketing/',
+        linkLabel: 'See patent fee and deadline tracking',
         icon: CalendarClock,
         window: [12100, 16300],
     },
@@ -274,8 +290,8 @@ const AT = {
 
 /* ── Timeline ──
    Stage indexes switch when the dot arrives, so the highlight and card land
-   together with it. The last leg retracts the line into the archive, which
-   leaves nothing drawn and lets the loop restart without a visible jump. */
+   together with it. The route plays through once and rests on its last
+   frame, fully drawn, with the family in the archive. */
 
 const TIMELINE: Keyframe[] = [
     { at: 0, head: 0, tail: 0, stage: 0 },
@@ -301,10 +317,10 @@ const TIMELINE: Keyframe[] = [
     { at: 14500, head: AT.annuities[AT.annuities.length - 1], tail: 0, stage: 4 },
     { at: 15500, head: 1, tail: 0, stage: 4 },
     { at: 16300, head: 1, tail: 0, stage: 4 },
-    { at: 17700, head: 1, tail: 1, stage: 4 },
 ];
 
-const LOOP_MS = TIMELINE[TIMELINE.length - 1].at;
+/** Where the one playthrough ends and holds. */
+const PLAY_MS = TIMELINE[TIMELINE.length - 1].at;
 const SEEK_MS = 480;
 const DOT_FADE_MS = 220;
 
@@ -553,10 +569,10 @@ export function PatentLifecycleSection() {
             sinceSeekRef.current += dt;
             clockRef.current += dt;
             if (mode.kind === 'auto') {
-                clockRef.current %= LOOP_MS;
+                /* One playthrough, then rest on the finished route. */
+                clockRef.current = Math.min(clockRef.current, PLAY_MS);
             } else {
-                /* Play the inspected stage once, then hold on its final frame
-                   until the pointer leaves. */
+                /* Play the inspected stage once, then hold on its final frame. */
                 clockRef.current = Math.min(clockRef.current, STAGES[mode.index].window[1]);
             }
         }
@@ -583,19 +599,13 @@ export function PatentLifecycleSection() {
 
     const inspect = useCallback((index: number | null) => {
         inspectedRef.current = index;
+        /* Leaving a stage changes nothing: its last frame and its card stay,
+           so the visitor can move down to the link in the card. Once a
+           stage has been inspected the playthrough does not resume. */
+        if (index === null) return;
         setInspectedIndex(index);
+
         const mode = modeRef.current;
-
-        if (index === null) {
-            if (mode.kind === 'inspect') {
-                /* Resume the full loop from wherever the replay reached. */
-                const [start, end] = STAGES[mode.index].window;
-                clockRef.current = Math.min(Math.max(clockRef.current, start), end);
-                modeRef.current = { kind: 'auto' };
-            }
-            return;
-        }
-
         if (mode.kind === 'inspect' && mode.index === index) return;
         modeRef.current = { kind: 'inspect', index };
         clockRef.current = STAGES[index].window[0];
@@ -635,8 +645,8 @@ export function PatentLifecycleSection() {
         return () => observer.disconnect();
     }, [paint]);
 
-    /* Run the desktop loop only while the diagram is on screen. The margin
-       matches FadeIn, so the loop starts from Discover as the diagram fades in. */
+    /* Run the desktop clock only while the diagram is on screen. The margin
+       matches FadeIn, so the route starts from Discover as the diagram fades in. */
     useEffect(() => {
         const canvas = svgRef.current;
         if (reduceMotion || !isDesktop || !canvas) return;
@@ -665,13 +675,13 @@ export function PatentLifecycleSection() {
     }, [reduceMotion, isDesktop, tick]);
 
     /* Reduced motion: a complete, static diagram. Hover and focus still
-       switch the highlighted stage and its card. */
+       switch the highlighted stage and its card, and the last one stays. */
     useEffect(() => {
         if (!reduceMotion || !isDesktop) return;
         paint({ head: 1, tail: 0, active: inspectedIndex ?? 0, dot: 0 });
     }, [reduceMotion, isDesktop, inspectedIndex, paint]);
 
-    const stageHandlers = (index: number): ButtonHTMLAttributes<HTMLButtonElement> => ({
+    const stageHandlers = (index: number): AnchorHTMLAttributes<HTMLAnchorElement> => ({
         onPointerDown: (event) => {
             pointerTypeRef.current = event.pointerType;
         },
@@ -687,10 +697,14 @@ export function PatentLifecycleSection() {
         onBlur: () => {
             if (inspectedRef.current === index) inspect(null);
         },
-        onClick: () => {
-            /* Touch has no hover, so a tap pins the replay and a second tap releases it. */
-            if (pointerTypeRef.current !== 'mouse') {
-                inspect(inspectedRef.current === index ? null : index);
+        onClick: (event) => {
+            /* Touch has no hover, so the first tap shows the stage and its
+               card; a second tap, or the link in the card, opens the page. */
+            const mode = modeRef.current;
+            const shown = mode.kind === 'inspect' && mode.index === index;
+            if (pointerTypeRef.current !== 'mouse' && !shown) {
+                event.preventDefault();
+                inspect(index);
             }
         },
     });
@@ -704,8 +718,8 @@ export function PatentLifecycleSection() {
             aria-labelledby="patent-lifecycle-heading"
             className="relative"
         >
-            {/* Spine continuing out of the dashboard above, so the two read as
-                one composition instead of two stacked panels. */}
+            {/* Spine continuing out of the hero's figure and stats strip above,
+                so the two read as one composition instead of stacked panels. */}
             <FadeIn direction="none">
                 <div aria-hidden="true" className="flex flex-col items-center">
                     <span className="h-10 w-px bg-linear-to-b from-primary/0 via-primary/30 to-primary/70 sm:h-14" />
@@ -726,8 +740,7 @@ export function PatentLifecycleSection() {
                     Take every invention from first search to final archive.
                 </h2>
                 <p className="mx-auto mt-3 max-w-2xl text-pretty text-sm leading-relaxed text-text-secondary [font-family:var(--font-body)] sm:text-[15px]">
-                    One record follows each invention from prior art search and AI drafting through
-                    filing, prosecution, and maintenance fees. No re-keying between tools, and every change
+                    No re-keying between tools, and every change
                     is <span className="whitespace-nowrap">audit-trailed.</span>
                 </p>
                 <p className="mt-3 text-xs italic text-text-secondary [font-family:var(--font-body)] lg:hidden">
@@ -740,10 +753,10 @@ export function PatentLifecycleSection() {
                 <LifecycleScene svgRef={svgRef} />
                 <div className="absolute inset-0 grid grid-cols-[263fr_203fr_249fr_222fr_263fr]">
                     {STAGES.map((stage, index) => (
-                        <button
+                        <Link
                             key={stage.id}
-                            type="button"
-                            aria-label={`${stage.label}: ${stage.meta}. ${stage.detail}`}
+                            href={stage.href}
+                            aria-label={`${stage.label}: ${stage.meta}. ${stage.detail} ${stage.linkLabel}.`}
                             className="lifecycle-hotspot cursor-pointer rounded-3xl"
                             {...stageHandlers(index)}
                         />
@@ -811,6 +824,13 @@ function StageCard({
                 <p className="mt-1 text-[13px] leading-relaxed text-text-secondary [font-family:var(--font-body)]">
                     {stage.detail}
                 </p>
+                <Link
+                    href={stage.href}
+                    className="mt-2.5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-primary underline-offset-4 hover:underline [font-family:var(--font-body)]"
+                >
+                    {stage.linkLabel}
+                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                </Link>
             </div>
         </motion.div>
     );
@@ -970,6 +990,15 @@ function MobileLifecycle({ enabled, reduceMotion }: { enabled: boolean; reduceMo
                                                 </span>
                                             </div>
                                         )}
+                                        {/* Inline, so on a narrow card the arrow follows the
+                                            last word when the label wraps. */}
+                                        <Link
+                                            href={stage.href}
+                                            className="mt-3 inline-block text-sm font-semibold text-primary underline-offset-4 hover:underline [font-family:var(--font-body)]"
+                                        >
+                                            {stage.linkLabel}
+                                            <ArrowRight aria-hidden="true" className="ml-1.5 inline h-3.5 w-3.5 align-[-2px]" />
+                                        </Link>
                                     </div>
                                 </div>
                             </FadeIn>

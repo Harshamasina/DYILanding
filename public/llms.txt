@@ -16,6 +16,7 @@
 - [AI Patent Drafting](https://designyourinvention.com/ai-patent-drafting/): AI-assisted first drafts for attorney review across US, EP, IN, PCT (WO), JP, CN, GB, KR, CA, AU, and BR.
 - [Office Action Analysis and Response](https://designyourinvention.com/office-actions/): USPTO office action analysis that maps each rejection to claims, limitations, and source-checked quotations, signed by an attorney, plus a response workspace with a claim listing computed to 37 CFR 1.121(c), two-attorney approval, and Word output. US only; other offices are planned. The product never files; model-assisted response drafting is enabled per capability after benchmark evaluation.
 - [DYI vs legacy IPMS](https://designyourinvention.com/compare/): Positioning against incumbent IP management platforms.
+- [Pricing](https://designyourinvention.com/pricing/): Two plans. Starter is free during private beta; Compliance Pro adds the Part 11-aligned controls and is priced to users, modules, and portfolio size.
 - [FAQ](https://designyourinvention.com/faq/): Common questions about the platform, jurisdictions, and compliance.
 - [Blog](https://designyourinvention.com/blog/): Practical guides on patent search, docketing, office actions, AI drafting, pharma compliance, and portfolio management, filterable by topic.
 
@@ -32,7 +33,7 @@
 - Calculated deadlines and risk scores are workflow aids. A qualified patent professional must verify every date.
 - Search results are not a legal opinion. Freedom-to-operate and patentability conclusions require qualified counsel.
 - Compound detection and patent-to-trial links in the prior art search are automated; confirm them against the original patent and trial records.
-- Pricing is not public yet; contact the company for current pricing.
+- Starter is free during private beta. Compliance Pro pricing is not public yet; contact the company for current pricing.
 - No customer logos, testimonials, or third-party certifications are claimed at this time.
 
 ## Blog

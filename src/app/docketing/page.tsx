@@ -20,7 +20,7 @@ import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { BookDemoButton } from '@/components/ui/BookDemoModal';
 import { WatchDemoButton } from '@/components/ui/WatchDemoModal';
-import { MockupHalo } from '@/components/ui/MockupHalo';
+import { FigureFrame } from '@/components/ui/FigureFrame';
 import { HeroAmbience } from '@/components/ui/HeroAmbience';
 import { FadeIn } from '@/components/motion/FadeIn';
 import { SectionMark } from '@/components/ui/SectionMark';
@@ -321,9 +321,9 @@ export default function DocketingPage() {
                 </Container>
 
                 <Container className="figure-group relative z-10 mt-12 sm:mt-16">
-                    <MockupHalo>
+                    <FigureFrame className="p-3 sm:p-6 lg:p-8">
                         <AnimatedDocketingWorkflow />
-                    </MockupHalo>
+                    </FigureFrame>
                 </Container>
 
                 {/* Tracks across the case hierarchy */}
