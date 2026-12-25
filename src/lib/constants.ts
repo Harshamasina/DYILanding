@@ -37,12 +37,21 @@ export const BRAND = {
 /* Top-level nav links. The two flagship product pages (Patent Search,
  * AI Patent Drafting) live in the Header's "Features" mega-menu instead
  * of here, see FEATURE_MENU in Header.tsx. Pricing is its own page and sits
- * in the "Company" menu, see COMPANY_MENU in Header.tsx. */
+ * here, next to Security. The Compliance ribbon keeps its #compliance anchor
+ * but is no longer a nav item. */
 export const NAV_LINKS = [
-    { label: 'Compliance', href: '/#compliance' },
     { label: 'Security', href: '/#security' },
+    { label: 'Pricing', href: '/pricing/' },
     { label: 'Contact', href: '/#contact' },
 ] as const;
+
+/* Beta access requests. The Starter plan's "Request Beta Access" button on
+ * /pricing/ lands on the homepage contact form with this query, and
+ * ContactForm fills in the inquiry type and message from it. There is no
+ * self-serve registration in the dashboard app, so the site never links a
+ * visitor to app sign-in. */
+export const BETA_ACCESS_REQUEST = 'beta-access';
+export const BETA_ACCESS_URL = `/?request=${BETA_ACCESS_REQUEST}#contact`;
 
 export const CTA_SIGNUP_URL = '/#get-started';
 export const CTA_DEMO_URL = '/#contact';

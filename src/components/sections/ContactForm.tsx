@@ -1,10 +1,10 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { ArrowRight, CheckCircle, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { SelectField } from '@/components/ui/SelectField';
-import { ROLE_OPTIONS, INQUIRY_TYPE_OPTIONS } from '@/lib/constants';
+import { ROLE_OPTIONS, INQUIRY_TYPE_OPTIONS, BETA_ACCESS_REQUEST } from '@/lib/constants';
 import { submitContactMessage, type ApiError } from '@/lib/api';
 import { validateContactForm, hasErrors } from '@/lib/validation';
 import {
@@ -33,8 +33,16 @@ const INITIAL_FORM: FormData = {
     message: '',
 };
 
+/* What a beta access request starts with. The inquiry type must be one of
+   the INQUIRY_TYPE_OPTIONS values, which mirror the backend enum. */
+const BETA_REQUEST_PREFILL = {
+    inquiryType: 'General Inquiry',
+    message: 'I would like to request beta access to the Starter plan.',
+} as const;
+
 export function ContactForm() {
     const [form, setForm] = useState<FormData>(INITIAL_FORM);
+    const [isBetaRequest, setIsBetaRequest] = useState(false);
     const hpRef = useRef<HTMLInputElement>(null);
     const [status, setStatus] = useState<FormStatus>('idle');
     const [errorMessage, setErrorMessage] = useState('');
@@ -43,7 +51,24 @@ export function ContactForm() {
     const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
     const turnstileRef = useRef<TurnstileHandle>(null);
 
-    // Frontend field name → backend field name
+    /* A visitor who arrives from the Starter plan's "Request Beta Access"
+       button (/?request=beta-access#contact) gets the inquiry type and the
+       message filled in, and can still edit both. It is read after mount:
+       the exported HTML is built without a query, so the first render has
+       to stay empty to match it. Fields the visitor already typed in are
+       left alone. */
+    useEffect(() => {
+        const request = new URLSearchParams(window.location.search).get('request');
+        if (request !== BETA_ACCESS_REQUEST) return;
+        setIsBetaRequest(true);
+        setForm((prev) => ({
+            ...prev,
+            inquiryType: prev.inquiryType || BETA_REQUEST_PREFILL.inquiryType,
+            message: prev.message || BETA_REQUEST_PREFILL.message,
+        }));
+    }, []);
+
+    // Frontend field name to backend field name
     const fieldMap: Record<string, string> = {
         name: 'full_name',
         email: 'work_email',
@@ -337,7 +362,7 @@ export function ContactForm() {
                     'Sending...'
                 ) : (
                     <>
-                        Request a Demo
+                        {isBetaRequest ? 'Request Beta Access' : 'Request a Demo'}
                         <ArrowRight className="w-4 h-4" />
                     </>
                 )}

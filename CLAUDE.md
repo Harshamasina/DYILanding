@@ -21,7 +21,7 @@ The npm package name in `package.json` is `Design Your Invention-landing`. On th
 - Ranks on Google and AI search engines for IP management keywords (primary goal)
 - Converts visitors into demo requests and contact messages (forms post to the Search API)
 - Sends traffic to the free public patent search tool at `https://search.designyourinvention.com` (`SEARCH_APP_URL` in `src/lib/constants.ts`)
-- Links the Starter pricing tier to `https://app.designyourinvention.com/auth/sign-in` (`src/components/sections/PricingPlans.tsx`, on `/pricing/`)
+- Sends Starter plan beta access requests to the homepage contact form, pre-filled (`BETA_ACCESS_URL` in `src/lib/constants.ts`; the button is in `src/components/sections/PricingPlans.tsx`, on `/pricing/`). The site never links to app sign-in: the dashboard has no self-serve registration
 
 ### What the Site Does NOT Do
 - No authentication, no protected routes, no user sessions
@@ -152,7 +152,7 @@ Homepage only, and only at viewport width >= 1360px (hidden below). It is a `div
 /og/[key]/image.png       Build-time OG images (excluded from sitemap)
 ```
 
-There is no `/contact/` page; contact is a homepage section. Pricing is its own page, `/pricing/`. Top nav (`NAV_LINKS` in `src/lib/constants.ts`): `/#compliance`, `/#security`, `/#contact`, plus a Features mega-menu and a Company menu (Pricing, Blog, Support, Careers) in `Header.tsx`.
+There is no `/contact/` page; contact is a homepage section. Pricing is its own page, `/pricing/`. Top nav (`NAV_LINKS` in `src/lib/constants.ts`): `/#security`, `/pricing/`, `/#contact`, plus a Features mega-menu and a Company menu (Blog, Support, Careers) in `Header.tsx`. Compliance is not a nav or footer link; the ribbon keeps its `#compliance` anchor for the support page and blog posts.
 
 ### Project Structure
 `src/components/` has `sections/` (page sections), `ui/` (primitives, animated mockups, modals), `layout/` (Header, Footer), `seo/` (JSON-LD), `motion/` (FadeIn, TreeSpine, HashScroll, DeferredMount), `illustrations/`, `blog/`, `og/`. `src/lib/` holds constants, the API client, validation, metadata and OG helpers. Blog posts are code: adding one means a new `.tsx` in `src/content/blog/` plus an entry in `index.ts`.
@@ -175,7 +175,7 @@ Hero (with the stats strip), Patent Lifecycle, Demo Video, Features, Patent Sear
 - **Features:** labelled "Docketing" on the page and the tree spine (the anchor is still `#features`). Two rows (`FeaturesSection.tsx`), each an `<h3>`, five notes in a `ReferenceAccordion` (one open at a time, all in the markup) and an animated screen (family table, deadline calendar), linking to `/docketing/`. A `ReferenceAccordion` always has one item open: the open item shows a filled dot and the closed ones a plus.
 - **Patent Search, AI Drafting, Office Actions:** each is one `FigureRow` (`src/components/ui/FigureRow.tsx`): an `<h3>`, five notes in a `ReferenceAccordion` (titles are `<h4>`), the section's two actions, and its animated screen on the dotted `FigureFrame`. New product rows should use `FigureRow`. The main animated screen on each of the four product pages sits on a `FigureFrame` too.
 - **Compliance:** a ribbon, not a section (`src/components/ui/ComplianceRibbon.tsx`). It keeps the `#compliance` anchor and an `<h2>` on "FDA 21 CFR Part 11-Aligned Controls", in a tinted rounded band the width of the content column (the same as the demo video frame); the "not a certification" line is on `/pricing/` only. The six controls (`src/lib/compliance-controls.ts`) are tabs on one ruled strip; choosing one shows its line, and all six lines stay in the markup. It links nowhere and has no `SectionMark` or tree spine node. `ComplianceControls` on `/pricing/` gives the full account.
-- **Pricing:** not on the homepage. `/pricing/` has a short hero, 2 tiers (`PricingPlans`, plan names are `<h2>`): Starter (free during private beta, links to app sign-in) and Compliance Pro (tailored, opens the demo modal), then `ComplianceControls` (six controls as a `ReferenceAccordion` beside the audit table on a `FigureFrame`, with the "not a certification" line), six pricing questions (`PRICING_FAQ_ITEMS`, with FAQPage schema in `PricingJsonLd`) and a closing demo button.
+- **Pricing:** not on the homepage. `/pricing/` has a short hero, 2 tiers (`PricingPlans`, plan names are `<h2>`): Starter (free during private beta, "Request Beta Access" goes to the pre-filled contact form) and Compliance Pro (tailored, opens the demo modal), then `ComplianceControls` (six controls as a `ReferenceAccordion` beside the audit table on a `FigureFrame`, with the "not a certification" line), six pricing questions (`PRICING_FAQ_ITEMS`, with FAQPage schema in `PricingJsonLd`) and a closing demo button.
 - **FAQ:** curated subset of `FAQ_ITEMS`, with FAQPage schema.
 - **Header:** sticky, mobile menu, "Search Patents" button to the search app. A sticky "watch demo" pill (`StickyWatchDemo`) is mounted in the root layout.
 

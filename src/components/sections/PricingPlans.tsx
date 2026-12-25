@@ -1,6 +1,7 @@
 import { FadeIn } from '@/components/motion/FadeIn';
 import { Button } from '@/components/ui/Button';
 import { BookDemoButton } from '@/components/ui/BookDemoModal';
+import { BETA_ACCESS_URL } from '@/lib/constants';
 
 interface PlanFeature {
     text: string;
@@ -26,17 +27,15 @@ interface Plan {
     note?: string;
 }
 
-const SIGNUP_HREF = 'https://app.designyourinvention.com/auth/sign-in';
-
 const PLANS: Plan[] = [
     {
         name: 'Starter',
         price: 'Free during private beta',
-        priceNote: 'Self-serve sign-up, no credit card required',
+        priceNote: 'Access by request, no credit card required',
         target: 'Solo attorneys & small IP teams',
         description:
             'Everything you need to move off spreadsheets and manage patent operations digitally.',
-        cta: { label: 'Start Free', href: SIGNUP_HREF },
+        cta: { label: 'Request Beta Access', href: BETA_ACCESS_URL },
         features: [
             { text: 'Unlimited patent families' },
             { text: 'Provisional, PCT & national-phase modules' },
@@ -130,7 +129,7 @@ export function PricingPlans() {
                                 </p>
                             </div>
 
-                            {/* CTA: link for self-serve, modal for demo */}
+                            {/* CTA: link to the pre-filled contact form, or the demo modal */}
                             <div className="mb-8">
                                 {plan.cta.href ? (
                                     <Button

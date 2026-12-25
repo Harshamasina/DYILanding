@@ -117,12 +117,12 @@ export const FAQ_ITEMS: FaqItem[] = [
     {
         question: 'How much does Design Your Invention cost?',
         answer:
-            'Starter is free during private beta, with self-serve sign-up and no credit card required. Compliance Pro pricing is not published yet and is tailored to your users, modules, and portfolio size. Book a demo or use the contact form and we will share current pricing for your situation. We keep Compliance Pro pricing out of marketing until it is final and public, so a quote reflects what actually applies to your team.',
+            'Starter is free during private beta. Access is by request, with no credit card required. Compliance Pro pricing is not published yet and is tailored to your users, modules, and portfolio size. Book a demo or use the contact form and we will share current pricing for your situation. We keep Compliance Pro pricing out of marketing until it is final and public, so a quote reflects what actually applies to your team.',
     },
     {
         question: 'Is the Starter plan really free?',
         answer:
-            'Yes, during private beta. Sign-up is self-serve and no credit card is required. Starter covers unlimited patent families, the provisional, PCT, and national-phase modules, office action and deadline tracking, annuity and maintenance fees, email deadline reminders, CSV and Excel export, document attachments, role-based access for up to 5 users, and a basic audit log.',
+            'Yes, during private beta. Access is by request through the contact form, and no credit card is required. Starter covers unlimited patent families, the provisional, PCT, and national-phase modules, office action and deadline tracking, annuity and maintenance fees, email deadline reminders, CSV and Excel export, document attachments, role-based access for up to 5 users, and a basic audit log.',
     },
     {
         question: 'How is Compliance Pro priced?',

@@ -21,7 +21,7 @@ const ICONS: readonly LucideIcon[] = [PenLine, ScrollText, Signature, Lock, User
    is showing or not (they are stacked in one grid cell and cross-fade), so
    the exported HTML and search crawlers read all six. The "not a
    certification" qualifier is on /pricing/, beside the full account. The
-   band keeps the #compliance anchor the nav, footer and blog posts link to. It has no
+   band keeps the #compliance anchor the support page and blog posts link to. It has no
    section mark and no node on the tree spine. */
 export function ComplianceRibbon() {
     const [active, setActive] = useState(0);

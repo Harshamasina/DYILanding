@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ChevronDown, Search, FileSearch, PenLine, CalendarClock, BookOpen, LifeBuoy, Briefcase, Tag } from 'lucide-react';
+import { Menu, X, ChevronDown, Search, FileSearch, PenLine, CalendarClock, BookOpen, LifeBuoy, Briefcase } from 'lucide-react';
 import {
     NAV_LINKS,
     SITE_NAME,
@@ -52,12 +52,6 @@ const FEATURE_MENU = [
 
 /* Secondary links surfaced in the "Company" mega-menu. */
 const COMPANY_MENU = [
-    {
-        label: 'Pricing',
-        href: '/pricing/',
-        description: 'Starter is free during private beta. Compliance Pro is tailored.',
-        icon: Tag,
-    },
     {
         label: 'Blog',
         href: '/blog/',

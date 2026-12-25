@@ -73,7 +73,6 @@ const STATIC_FOOTER_LINKS = {
         { label: 'Office Action Analysis & Response', href: '/office-actions/' },
         { label: 'Patent Docketing', href: '/docketing/' },
         { label: 'Compare vs Legacy IPMS', href: '/compare/' },
-        { label: 'Compliance', href: '/#compliance' },
         { label: 'Pricing', href: '/pricing/' },
     ],
     Company: [
