@@ -806,7 +806,7 @@ function StageCard({
                 aria-hidden="true"
                 className="lifecycle-card-caret absolute top-0 z-10 h-3 w-3 -translate-x-1/2 rotate-45 rounded-tl-[3px] border-l border-t border-primary/25 bg-white"
             />
-            <div className="lifecycle-card absolute top-1.5 w-80 rounded-2xl border border-primary/20 bg-white p-4 shadow-[0_22px_48px_-30px_rgba(79,70,229,0.55)]">
+            <div className="lifecycle-card card-lift absolute top-1.5 w-80 rounded-2xl border border-primary/20 bg-white p-4 shadow-[0_22px_48px_-30px_rgba(79,70,229,0.55)]">
                 <div className="flex items-center gap-3">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                         <Icon className="h-4.5 w-4.5" strokeWidth={2} />
@@ -824,9 +824,10 @@ function StageCard({
                 <p className="mt-1 text-[13px] leading-relaxed text-text-secondary [font-family:var(--font-body)]">
                     {stage.detail}
                 </p>
+                {/* The link covers the card, so the whole card is clickable. */}
                 <Link
                     href={stage.href}
-                    className="mt-2.5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-primary underline-offset-4 hover:underline [font-family:var(--font-body)]"
+                    className="mt-2.5 inline-flex items-center gap-1.5 text-[13px] font-semibold after:absolute after:inset-0 after:rounded-2xl text-primary underline-offset-4 hover:underline [font-family:var(--font-body)]"
                 >
                     {stage.linkLabel}
                     <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
@@ -930,7 +931,7 @@ function MobileLifecycle({ enabled, reduceMotion }: { enabled: boolean; reduceMo
                         >
                             <span aria-hidden="true" className="lifecycle-mobile-node" />
                             {/* Each card fades in as it scrolls into view; the node and rail stay put. */}
-                            <FadeIn className="lifecycle-mobile-card rounded-2xl border bg-white px-4 py-4 shadow-sm">
+                            <FadeIn className="lifecycle-mobile-card card-lift relative rounded-2xl border bg-white px-4 py-4 shadow-sm">
                                 <div className="flex items-start gap-3">
                                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/8 text-primary">
                                         <Icon className="h-4.5 w-4.5" strokeWidth={2} />
@@ -994,7 +995,7 @@ function MobileLifecycle({ enabled, reduceMotion }: { enabled: boolean; reduceMo
                                             last word when the label wraps. */}
                                         <Link
                                             href={stage.href}
-                                            className="mt-3 inline-block text-sm font-semibold text-primary underline-offset-4 hover:underline [font-family:var(--font-body)]"
+                                            className="mt-3 inline-block text-sm font-semibold text-primary after:absolute after:inset-0 after:rounded-2xl underline-offset-4 hover:underline [font-family:var(--font-body)]"
                                         >
                                             {stage.linkLabel}
                                             <ArrowRight aria-hidden="true" className="ml-1.5 inline h-3.5 w-3.5 align-[-2px]" />

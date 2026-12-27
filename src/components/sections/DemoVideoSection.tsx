@@ -10,9 +10,9 @@ import { DemoVideoShowcase } from '@/components/ui/DemoVideoShowcase';
  * Features is the first numbered section.
  *
  * The id stays: the VideoObject JSON-LD and the sticky watch-demo pill both
- * point at #demo-video. The video itself only loads when a trigger opens the
- * shared modal, so this ships a poster and four chapter buttons (cheap
- * markup) plus the JSON-LD, within the page's performance budget.
+ * point at #demo-video. The page ships a still and four chapter buttons plus
+ * the JSON-LD; a short silent preview loads as the section comes near, and the
+ * film itself only when a trigger opens the shared modal.
  */
 export function DemoVideoSection() {
     return (

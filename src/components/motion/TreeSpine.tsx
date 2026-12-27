@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { updateTreeNodes, resetTreeNodes } from '@/lib/treeProgress';
@@ -51,6 +51,15 @@ function branchColor(node: ComputedNode): string {
    Matches the mask's 56px fade below. */
 const LEAD_IN = 56;
 
+/* The rail shows from this width (min-[1360px] on the wrapper below). */
+const RAIL_QUERY = '(min-width: 1360px)';
+
+function subscribeRail(onChange: () => void): () => void {
+    const query = window.matchMedia(RAIL_QUERY);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+}
+
 interface ComputedNode {
     elementId: string;
     top: number;
@@ -65,6 +74,7 @@ interface ComputedNode {
 export function TreeSpine() {
     const pathname = usePathname();
     const isHomepage = pathname === '/';
+    const railShown = useSyncExternalStore(subscribeRail, () => window.matchMedia(RAIL_QUERY).matches, () => false);
 
     const [nodes, setNodes] = useState<ComputedNode[]>([]);
     const [treeStart, setTreeStart] = useState(0);
@@ -143,8 +153,35 @@ export function TreeSpine() {
         setReady(true);
     }, []);
 
+    /* Without the rail there is nothing to draw, but FadeIn still waits for
+       its node. An observer reports each node as it passes the middle of the
+       screen, so phones never measure the whole page (it forced a full layout
+       during load) or run work on every scroll. The tall top margin counts a
+       node that has already gone by, as after a jump to an anchor. */
+    useEffect(() => {
+        if (!isHomepage || railShown) return;
+        const observer = new IntersectionObserver(
+            (entries) => {
+                const updates: Record<string, boolean> = {};
+                for (const entry of entries) {
+                    if (!entry.isIntersecting) continue;
+                    updates[entry.target.id] = true;
+                    observer.unobserve(entry.target);
+                }
+                updateTreeNodes(updates);
+            },
+            { rootMargin: '100000px 0px -50% 0px' },
+        );
+        TREE_NODE_IDS.forEach(({ elementId }) => {
+            const element = document.getElementById(elementId);
+            if (element) observer.observe(element);
+        });
+        return () => observer.disconnect();
+    }, [isHomepage, railShown]);
+
     // Recalculate positions on mount, route change, and resource load
     useEffect(() => {
+        if (isHomepage && !railShown) return;
         if (!isHomepage) {
             // Reset state when navigating away from homepage
             setReady(false);
@@ -180,11 +217,11 @@ export function TreeSpine() {
             clearTimeout(safety1);
             clearTimeout(safety2);
         };
-    }, [calculatePositions, isHomepage, rawProgress]);
+    }, [calculatePositions, isHomepage, railShown, rawProgress]);
 
     // Scroll handler
     useEffect(() => {
-        if (!ready || treeEnd === 0) return;
+        if (!railShown || !ready || treeEnd === 0) return;
 
         function onScroll() {
             const scrollY = window.scrollY;
@@ -211,7 +248,7 @@ export function TreeSpine() {
         onScroll();
 
         return () => window.removeEventListener('scroll', onScroll);
-    }, [ready, treeStart, treeEnd, nodes, rawProgress]);
+    }, [railShown, ready, treeStart, treeEnd, nodes, rawProgress]);
 
     if (!ready || nodes.length === 0) return null;
 

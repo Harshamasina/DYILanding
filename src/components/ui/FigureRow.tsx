@@ -1,14 +1,14 @@
 import type { ReactNode } from 'react';
 import { FadeIn } from '@/components/motion/FadeIn';
 import { DeferredMount } from '@/components/motion/DeferredMount';
-import { FigureFrame } from '@/components/ui/FigureFrame';
+import { FigureFrame, HOME_FRAME_PADDING } from '@/components/ui/FigureFrame';
 import { ReferenceAccordion } from '@/components/ui/ReferenceAccordion';
 import type { ReferenceItem } from '@/components/ui/ReferenceList';
 
-/* The height of a screen inside the row's frame. The frame's margin (12, 16,
-   20px) comes out of it, so the framed figure is 440, 480, then 520px tall.
+/* The height of a screen inside the row's frame. The frame's margin (6, 8,
+   10px a side) comes out of it, so the framed figure is 440, 480, then 520px tall.
    Pass it to the animated screen as its heightClass. */
-export const FIGURE_SCREEN_HEIGHT = 'h-[416px] sm:h-[448px] lg:h-[480px]';
+export const FIGURE_SCREEN_HEIGHT = 'h-[428px] sm:h-[464px] lg:h-[500px]';
 
 interface FigureRowProps {
     /** The row's h3. */
@@ -46,7 +46,7 @@ export function FigureRow({ heading, items, actions, figureSide = 'right', child
 
             <FadeIn delay={0.1} className={`h-full min-w-0 ${figureSide === 'left' ? 'lg:order-first' : ''}`}>
                 <div className="flex h-full flex-col items-center justify-center">
-                    <FigureFrame className="p-3 sm:p-4 lg:p-5">
+                    <FigureFrame className={HOME_FRAME_PADDING}>
                         <DeferredMount className={`relative w-full ${FIGURE_SCREEN_HEIGHT}`}>
                             {children}
                         </DeferredMount>

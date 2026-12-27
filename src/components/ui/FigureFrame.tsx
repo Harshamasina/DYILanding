@@ -1,3 +1,8 @@
+/** The thin dotted margin around the home page's section screens (Docketing
+ *  to Import): 6, 8, then 10px. The hero, the demo video and the product and
+ *  pricing pages set their own, wider one. */
+export const HOME_FRAME_PADDING = 'p-1.5 sm:p-2 lg:p-2.5';
+
 interface FigureFrameProps {
     children: React.ReactNode;
     /** Padding between the frame's edge and the figure, plus anything else

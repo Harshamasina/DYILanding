@@ -4,7 +4,7 @@ import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Check, CircleHelp, Download, Eye, FileSpreadsheet, Hash, PauseCircle, ShieldCheck } from 'lucide-react';
 import { BrowserMockupChrome } from './BrowserMockupChrome';
-import { FigureFrame } from './FigureFrame';
+import { FigureFrame, HOME_FRAME_PADDING } from './FigureFrame';
 
 /* The portfolio import in four screens the visitor clicks through, drawn in
    the same frame as the site's animated product scenes (browser bar, record
@@ -620,8 +620,8 @@ export function ImportScreens() {
                 screen's height, so the figure is as tall as the bare screen
                 was (440, then 510). The screens are stacked, and the chosen
                 one fades and rises in as the one before it fades out. */}
-            <FigureFrame className="flex p-3 sm:p-4 lg:p-5">
-                <div className="flex h-[416px] w-full select-none flex-col overflow-hidden rounded-xl border border-card-border bg-[#f8f8fa] shadow-lg shadow-primary/5 [font-family:var(--font-dashboard)] sm:h-[478px] lg:h-[470px]">
+            <FigureFrame className={`flex ${HOME_FRAME_PADDING}`}>
+                <div className="flex h-[428px] w-full select-none flex-col overflow-hidden rounded-xl border border-card-border bg-[#f8f8fa] shadow-lg shadow-primary/5 [font-family:var(--font-dashboard)] sm:h-[494px] lg:h-[490px]">
                     <BrowserMockupChrome url={current.url} record={current.record} screen={current.screen} />
                     <div className="relative min-h-0 flex-1">
                         {STEPS.map((step) => {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -35,9 +35,11 @@ interface WatchDemoButtonProps {
 const VIDEO_SRC = '/dyi_film.mp4';
 /** Shown by the <video> element until the first frame decodes, so the initial
     load shows the branded placeholder instead of a black well. */
-const POSTER_SRC = '/thumb-film.jpg';
+const POSTER_SRC = '/demo-preview-poster.webp';
 /** English captions (WebVTT), timed to the narration. Off until toggled. */
 const CAPTIONS_SRC = '/dyi_film.vtt';
+
+const subscribeNever = () => () => {};
 
 /**
  * Headless launcher that owns the modal open state, the body portal, and the
@@ -49,15 +51,15 @@ const CAPTIONS_SRC = '/dyi_film.vtt';
 export function WatchDemoLauncher({
     children,
 }: {
-    children: (open: (startTime?: number) => void) => React.ReactNode;
+    /** `isOpen` lets the trigger rest anything it is playing under the modal. */
+    children: (open: (startTime?: number) => void, isOpen: boolean) => React.ReactNode;
 }) {
     const [state, setState] = useState<{ open: boolean; startTime?: number }>({
         open: false,
     });
-    const [mounted, setMounted] = useState(false);
 
-    // Hydration guard — document.body is not available during SSR.
-    useEffect(() => setMounted(true), []);
+    // Hydration guard: document.body is not available during SSR.
+    const mounted = useSyncExternalStore(subscribeNever, () => true, () => false);
 
     const open = useCallback(
         (startTime?: number) => setState({ open: true, startTime }),
@@ -66,7 +68,7 @@ export function WatchDemoLauncher({
 
     return (
         <>
-            {children(open)}
+            {children(open, state.open)}
             {mounted &&
                 createPortal(
                     <AnimatePresence>

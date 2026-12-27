@@ -945,6 +945,51 @@ html {
     box-shadow: 0 16px 40px -28px rgba(79, 70, 229, 0.55);
 }
 
+/* Home page on phones and tablets: a section far below the screen is not laid
+   out until the reader comes near it, which takes a full-page layout out of
+   the load. The text stays in the page for search engines, find-in-page and
+   screen readers. "auto" remembers a section's real height once it has been
+   drawn; the value is only the first guess. Wide screens are left alone,
+   because the tree spine measures every section there. */
+@media (max-width: 1359.98px) {
+    #demo-video ~ section {
+        content-visibility: auto;
+        contain-intrinsic-size: auto none auto 1000px;
+    }
+}
+
+/* Hover for clickable cards: a 3px lift, a soft indigo shadow and border.
+   It moves with translate and never changes size, so nothing around it
+   shifts, and it leaves framer-motion's own transform alone. Keyboard focus
+   gets the same treatment; touch screens skip it. Only for cards that are a
+   link or a button. */
+.card-lift {
+    transition: translate 250ms ease-out, box-shadow 250ms ease-out, border-color 250ms ease-out;
+}
+
+@media (hover: hover) {
+    .card-lift:hover {
+        translate: 0 -3px;
+        border-color: rgba(79, 70, 229, 0.45);
+        box-shadow: 0 14px 30px -14px rgba(79, 70, 229, 0.35);
+    }
+}
+
+.card-lift:is(:focus-visible, :has(:focus-visible)) {
+    translate: 0 -3px;
+    border-color: rgba(79, 70, 229, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-lift {
+        transition: none;
+    }
+
+    .card-lift:is(:hover, :focus-visible, :has(:focus-visible)) {
+        translate: none;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .lifecycle-stage,
     .lifecycle-stage-halo,

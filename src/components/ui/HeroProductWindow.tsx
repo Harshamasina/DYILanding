@@ -1,13 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import dynamic from 'next/dynamic';
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
 import {
     Globe2,
-    FileText,
     Search,
     PenLine,
-    Scale,
     Check,
     CalendarCheck,
     AlertTriangle,
@@ -25,11 +24,10 @@ import { FigureFrame } from '@/components/ui/FigureFrame';
    ground, ruled border), the frame the homepage mockup used for its figures.
 
    The window has two screens. The portfolio dashboard is the animated
-   replica that used to sit below the hero; the family record is one patent
-   family drawn at reading size, carrying the four parts of the platform at
-   once (the family tree and its deadlines, saved references, a draft in
-   review, an office action with its signed analysis). The two buttons in the
-   title bar switch between them, and nothing rotates on its own.
+   replica that used to sit below the hero; the family tree is a replica of
+   the app's Family Tree page, one invention from its provisional to its
+   national filings (AnimatedFamilyTree). The two buttons in the title bar
+   switch between them, and nothing rotates on its own.
 
    Live popups hang over the frame's edges on large screens: square cards
    drawn at random from a pool of things the app tells a patent team
@@ -39,112 +37,30 @@ import { FigureFrame } from '@/components/ui/FigureFrame';
    /compare/. Where the page has room beside the frame they sit outside it,
    at any of its four corners; on narrower screens they hang off the two
    bottom corners, so none covers the figures or the notifications. They run
-   only while the figure is on screen, and under prefers-reduced-motion two
+   only while the figure is on screen and the dashboard is showing (they would
+   cover the bottom row of the family tree), and under prefers-reduced-motion two
    of them stay put instead.
 
    Everything inside the window and the popups is sample data and decorative
    (aria-hidden). The switch is the only part a screen reader meets.
 */
 
-type View = 'dashboard' | 'family';
+/* The family tree only shows after a click, so its code stays out of the
+   first load. Pointing at or focusing its button fetches it early.
+   Both go through one import, so the early fetch is the same file the click
+   uses. */
+const loadFamilyTree = () => import('@/components/ui/AnimatedFamilyTree').then((module) => module.AnimatedFamilyTree);
+const preloadFamilyTree = () => {
+    void loadFamilyTree().catch(() => undefined);
+};
+const AnimatedFamilyTree = dynamic(loadFamilyTree, { ssr: false });
+
+type View = 'dashboard' | 'tree';
 
 const VIEWS: { id: View; label: string; path: string }[] = [
     { id: 'dashboard', label: 'Dashboard', path: 'dashboard' },
-    { id: 'family', label: 'Family record', path: 'families/DEMO-SGLT-002' },
+    { id: 'tree', label: 'Family tree', path: 'families/DEMO-SGLT-002/tree' },
 ];
-
-const TABS = [
-    { label: 'Overview', active: true },
-    { label: 'Filings', count: 5 },
-    { label: 'Deadlines', count: 3 },
-    { label: 'Prior art', count: 4 },
-    { label: 'Drafts', count: 2 },
-    { label: 'Office actions', count: 1 },
-    { label: 'Audit', count: 38 },
-];
-
-type Tone = 'warn' | 'neutral' | 'ok';
-
-interface Filing {
-    code: string;
-    kind: string;
-    number: string;
-    detail?: string;
-    status?: string;
-    tone?: Tone;
-}
-
-const ROOT_FILINGS: Filing[] = [
-    { code: 'US', kind: 'Provisional', number: '63/482,1XX', detail: 'Filed 14 Mar 2024' },
-    { code: 'WO', kind: 'PCT', number: 'PCT/US2025/0XXXXX', detail: 'Filed 13 Mar 2025' },
-];
-
-const NATIONAL_FILINGS: Filing[] = [
-    { code: 'US', kind: 'National phase', number: '18/567,8XX', status: 'Office action', tone: 'warn' },
-    { code: 'EP', kind: 'Regional phase', number: 'EP25801XX.1', status: 'Pending', tone: 'neutral' },
-    { code: 'JP', kind: 'National phase', number: 'JP2026-56XXXX', status: 'Pending', tone: 'neutral' },
-];
-
-/* The same record seen from the other three parts of the platform. */
-const LINKED_WORK = [
-    { Icon: Search, label: 'Prior art', value: '4 saved references', note: 'Ranked, with attorney notes' },
-    { Icon: PenLine, label: 'Draft', value: 'Version 3', note: 'In attorney review' },
-    { Icon: Scale, label: 'Office action', value: 'Non-final, US', note: 'Analysis signed' },
-];
-
-const DEADLINES: { office: string; task: string; due: string; status: string; tone: Tone }[] = [
-    { office: 'US', task: 'Reply to non-final office action', due: '02 Feb 2027', status: 'Response due', tone: 'warn' },
-    { office: 'EP', task: 'Renewal fee, year 3', due: '31 Mar 2027', status: 'Fee due', tone: 'ok' },
-    { office: 'JP', task: 'Request for examination', due: '13 Mar 2028', status: 'Upcoming', tone: 'ok' },
-];
-
-const CHIP: Record<Tone, string> = {
-    warn: 'bg-amber-50 text-compliance-ink ring-compliance/25',
-    neutral: 'bg-slate-100 text-text-secondary ring-slate-200',
-    ok: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
-};
-
-const EDGE: Record<Tone, string> = {
-    warn: 'border-l-compliance',
-    neutral: 'border-l-slate-300',
-    ok: 'border-l-success',
-};
-
-function Chip({ tone, children }: { tone: Tone; children: React.ReactNode }) {
-    return (
-        <span className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold leading-none ring-1 ring-inset ${CHIP[tone]}`}>
-            {children}
-        </span>
-    );
-}
-
-function OfficeCode({ children }: { children: React.ReactNode }) {
-    return (
-        <span className="inline-flex h-4.5 min-w-6 items-center justify-center rounded-[4px] bg-navy px-1 text-[10px] font-semibold leading-none text-white [font-family:var(--font-dashboard-mono)]">
-            {children}
-        </span>
-    );
-}
-
-function FilingCard({ filing }: { filing: Filing }) {
-    return (
-        <div className="min-w-0 rounded-lg border border-card-border bg-white px-3 py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
-            <div className="flex items-center gap-2">
-                <OfficeCode>{filing.code}</OfficeCode>
-                <span className="truncate text-[13px] font-semibold text-text-primary">{filing.kind}</span>
-            </div>
-            <p className="mt-1.5 truncate text-[11.5px] text-text-secondary [font-family:var(--font-dashboard-mono)]">
-                {filing.number}
-            </p>
-            {filing.detail && <p className="mt-1 text-[11.5px] text-text-muted">{filing.detail}</p>}
-            {filing.status && filing.tone && (
-                <div className="mt-2">
-                    <Chip tone={filing.tone}>{filing.status}</Chip>
-                </div>
-            )}
-        </div>
-    );
-}
 
 /* ── Live popups ── */
 
@@ -175,7 +91,7 @@ const POPUP_POOL: Popup[] = [
 
 const POPUP_TONE: Record<PopupTone, string> = {
     primary: 'text-primary',
-    ok: 'text-success',
+    ok: 'text-emerald-700', /* 5.5:1 on white; success is 3.8:1 */
     warn: 'text-compliance-ink',
     alert: 'text-danger',
 };
@@ -316,126 +232,7 @@ function LivePopups({ run, still }: { run: boolean; still: boolean }) {
     );
 }
 
-function PanelLabel({ children, className = '' }: { children: React.ReactNode; className?: string }) {
-    return (
-        <p className={`text-[10.5px] font-semibold uppercase tracking-[0.08em] text-text-muted ${className}`}>
-            {children}
-        </p>
-    );
-}
-
-function FamilyRecord() {
-    return (
-        <div className="grid xl:grid-cols-[minmax(0,1fr)_292px]">
-                {/* The family record */}
-                <div className="min-w-0 px-4 pt-4 pb-5 sm:px-6 sm:pt-5 sm:pb-7">
-                    <div className="flex items-start justify-between gap-3">
-                        <div className="min-w-0">
-                            <p className="text-[11.5px] tracking-[0.04em] text-text-muted [font-family:var(--font-dashboard-mono)]">
-                                DEMO-SGLT-002
-                            </p>
-                            <p className="mt-1 text-lg font-semibold leading-snug tracking-tight text-text-primary sm:text-xl">
-                                Crystalline form of an SGLT2 inhibitor
-                            </p>
-                        </div>
-                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11.5px] font-semibold leading-none text-emerald-700 ring-1 ring-inset ring-emerald-200">
-                            <Check className="h-3 w-3" strokeWidth={3} />
-                            Active family
-                        </span>
-                    </div>
-
-                    <div className="mt-4 hidden gap-5 border-b border-card-border text-[13px] text-text-muted sm:flex">
-                        {TABS.map((tab) => (
-                            <span
-                                key={tab.label}
-                                className={`-mb-px whitespace-nowrap border-b-2 pb-2.5 ${tab.active ? 'border-primary font-semibold text-primary-dark' : 'border-transparent'} ${tab.label === 'Audit' || tab.label === 'Office actions' ? 'hidden xl:inline' : ''}`}
-                            >
-                                {tab.label}
-                                {tab.count !== undefined && <span className="ml-1.5 text-text-muted/80">{tab.count}</span>}
-                            </span>
-                        ))}
-                    </div>
-
-                    <PanelLabel className="mt-5">Family tree</PanelLabel>
-                    <div className="mt-2.5">
-                        {/* Provisional to PCT, joined by a short connector */}
-                        <div className="relative grid grid-cols-2 gap-4 sm:gap-6">
-                            {ROOT_FILINGS.map((filing) => (
-                                <FilingCard key={filing.kind} filing={filing} />
-                            ))}
-                            <span className="absolute top-1/2 left-1/2 h-px w-4 -translate-x-1/2 bg-tree-line sm:w-6" />
-                        </div>
-                        {/* The PCT filing branches into the national phase */}
-                        <div className="relative hidden h-6 sm:block">
-                            <span className="absolute top-0 left-3/4 h-3 w-px bg-tree-line" />
-                            <span className="absolute top-3 right-[16.666%] left-[16.666%] h-px bg-tree-line" />
-                            <span className="absolute top-3 left-[16.666%] h-3 w-px bg-tree-line" />
-                            <span className="absolute top-3 left-1/2 h-3 w-px bg-tree-line" />
-                            <span className="absolute top-3 right-[16.666%] h-3 w-px bg-tree-line" />
-                        </div>
-                        <div className="mt-4 grid grid-cols-1 gap-2 sm:mt-0 sm:grid-cols-3 sm:gap-3">
-                            {NATIONAL_FILINGS.map((filing) => (
-                                <FilingCard key={filing.number} filing={filing} />
-                            ))}
-                        </div>
-                    </div>
-
-                    <PanelLabel className="mt-6 hidden sm:block">On the same record</PanelLabel>
-                    <div className="mt-2.5 hidden grid-cols-3 divide-x divide-card-border rounded-lg border border-card-border bg-page-bg-alt/60 sm:grid">
-                        {LINKED_WORK.map(({ Icon, label, value, note }) => (
-                            <div key={label} className="min-w-0 px-3 py-3">
-                                <p className="flex items-center gap-1.5 text-[11.5px] font-medium text-text-muted">
-                                    <Icon className="h-3.5 w-3.5 shrink-0 text-primary" strokeWidth={2} />
-                                    {label}
-                                </p>
-                                <p className="mt-1.5 truncate text-[13px] font-semibold text-text-primary">{value}</p>
-                                <p className="mt-0.5 truncate text-[11.5px] text-text-secondary">{note}</p>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Deadlines and the latest audited change */}
-                <div className="hidden border-l border-card-border bg-page-bg-alt/40 px-4 py-5 xl:block">
-                    <PanelLabel>Next deadlines</PanelLabel>
-                    <ul className="mt-2.5 space-y-2">
-                        {DEADLINES.map((deadline) => (
-                            <li
-                                key={deadline.task}
-                                className={`rounded-lg border border-l-[3px] border-card-border bg-white px-3 py-2.5 ${EDGE[deadline.tone]}`}
-                            >
-                                <p className="text-[12.5px] font-medium leading-snug text-text-primary">
-                                    <span className="font-semibold">{deadline.office}</span> · {deadline.task}
-                                </p>
-                                <div className="mt-2 flex items-center justify-between gap-2">
-                                    <span className="text-[12px] text-text-secondary [font-family:var(--font-dashboard-mono)]">
-                                        {deadline.due}
-                                    </span>
-                                    <Chip tone={deadline.tone}>{deadline.status}</Chip>
-                                </div>
-                            </li>
-                        ))}
-                    </ul>
-
-                    <PanelLabel className="mt-5">Latest change</PanelLabel>
-                    <div className="mt-2.5 rounded-lg border border-card-border bg-white px-3 py-2.5">
-                        <p className="text-[12.5px] font-medium leading-snug text-text-primary">
-                            Status: Filed to Under examination
-                        </p>
-                        <p className="mt-1.5 text-[11.5px] leading-relaxed text-text-secondary">
-                            J. Patel · 03 Nov 2026
-                            <br />
-                            Reason: office action received
-                        </p>
-                        <p className="mt-2 flex items-center gap-1.5 text-[11px] font-medium text-compliance-ink">
-                            <FileText className="h-3 w-3" strokeWidth={2.2} />
-                            Recorded in the audit trail
-                        </p>
-                    </div>
-                </div>
-        </div>
-    );
-}
+const subscribeNever = () => () => {};
 
 export function HeroProductFigure() {
     const [view, setView] = useState<View>('dashboard');
@@ -445,12 +242,15 @@ export function HeroProductFigure() {
     const reduce = Boolean(useReducedMotion());
     /* The still popups are a client-only branch, so they wait for mount and
        the server markup and the first client render stay identical. */
-    const [mounted, setMounted] = useState(false);
-    useEffect(() => setMounted(true), []);
+    const mounted = useSyncExternalStore(subscribeNever, () => true, () => false);
+    /* The first screen is in the server markup and must not fade in; only a
+       screen the visitor switches to does. */
+    const [switched, setSwitched] = useState(false);
+    const popups = view === 'dashboard';
 
     return (
         <div ref={frameRef} className="relative">
-        <LivePopups run={inView && !reduce} still={mounted && reduce} />
+        <LivePopups run={popups && inView && !reduce} still={popups && mounted && reduce} />
         <FigureFrame wave className="p-3 sm:p-6 lg:p-8">
             <div className="overflow-hidden rounded-[10px] border border-slate-300 bg-white text-left shadow-[0_22px_48px_-18px_rgba(15,27,45,0.28)] [font-family:var(--font-dashboard)]">
                 {/* Title bar: the address follows the screen, and the switch
@@ -470,36 +270,46 @@ export function HeroProductFigure() {
                     <div
                         role="group"
                         aria-label="Product screen shown"
-                        className="flex flex-1 rounded-md border border-card-border bg-white p-0.5 sm:flex-none"
+                        className="relative grid flex-1 grid-cols-2 rounded-md border border-card-border bg-white p-0.5 sm:flex-none"
                     >
+                        <span
+                            aria-hidden="true"
+                            className={`absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-[5px] bg-primary transition-[translate] duration-300 ease-out motion-reduce:transition-none ${view === 'dashboard' ? '' : 'translate-x-full'}`}
+                        />
                         {VIEWS.map((item) => (
                             <button
                                 key={item.id}
                                 type="button"
                                 aria-pressed={item.id === view}
-                                onClick={() => setView(item.id)}
-                                className={`flex-1 cursor-pointer whitespace-nowrap rounded-[5px] px-3 py-1.5 text-xs font-semibold leading-none transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 sm:flex-none ${item.id === view ? 'bg-primary text-white' : 'text-text-secondary hover:text-primary'}`}
+                                onPointerEnter={item.id === 'tree' ? preloadFamilyTree : undefined}
+                                onFocus={item.id === 'tree' ? preloadFamilyTree : undefined}
+                                onClick={() => {
+                                    if (item.id === view) return;
+                                    setSwitched(true);
+                                    setView(item.id);
+                                }}
+                                className={`relative flex-1 cursor-pointer whitespace-nowrap rounded-[5px] px-3 py-1.5 text-xs font-semibold leading-none transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 sm:flex-none ${item.id === view ? 'text-white' : 'text-text-secondary hover:text-primary'}`}
                             >
-                                {item.label}
+                                <span className="relative">{item.label}</span>
                             </button>
                         ))}
                     </div>
                 </div>
 
                 <div aria-hidden="true" className="select-none">
-                    {/* The family record sets the height of this cell on every
-                        screen size, shown or not, so switching never moves the
-                        page. The dashboard fills the same box and clips, as it
+                    {/* One fixed height for both screens, so switching never
+                        moves the page. The dashboard fills it and clips, as it
                         does in its own frame. */}
-                    <div className="relative grid min-w-0 md:min-h-120 xl:min-h-128">
-                        <div className={`grid ${view === 'family' ? '' : 'invisible'}`}>
-                            <FamilyRecord />
-                        </div>
-                        {view === 'dashboard' && (
-                            <div className="absolute inset-0">
-                                <AnimatedDashboard embedded />
-                            </div>
-                        )}
+                    <div className="relative h-140 overflow-hidden sm:h-133.5">
+                        <motion.div
+                            key={view}
+                            className="absolute inset-0"
+                            initial={switched && !reduce ? { opacity: 0, y: 10 } : false}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                        >
+                            {view === 'dashboard' ? <AnimatedDashboard embedded /> : <AnimatedFamilyTree />}
+                        </motion.div>
                     </div>
                 </div>
             </div>

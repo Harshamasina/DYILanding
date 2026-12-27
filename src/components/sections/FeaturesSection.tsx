@@ -3,7 +3,7 @@ import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { AnimatedFamiliesTable } from '@/components/ui/AnimatedFamiliesTable';
 import { AnimatedCalendar } from '@/components/ui/AnimatedCalendar';
-import { FigureFrame } from '@/components/ui/FigureFrame';
+import { FigureFrame, HOME_FRAME_PADDING } from '@/components/ui/FigureFrame';
 import { DeferredMount } from '@/components/motion/DeferredMount';
 import { FadeIn } from '@/components/motion/FadeIn';
 import { SectionMark } from '@/components/ui/SectionMark';
@@ -16,10 +16,9 @@ type MockupType = 'families' | 'calendar';
    The frame's margin (12, 16, 20px) comes out of the screen's own height,
    so a framed figure is exactly as tall as the bare screen was (families
    440/480/520, calendar 520/540/560) and still lines up with its notes. */
-const FRAME_PADDING = 'p-3 sm:p-4 lg:p-5';
 const SCREEN_HEIGHT: Record<MockupType, string> = {
-    families: 'h-[416px] sm:h-[448px] lg:h-[480px]',
-    calendar: 'h-[496px] sm:h-[508px] lg:h-[520px]',
+    families: 'h-[428px] sm:h-[464px] lg:h-[500px]',
+    calendar: 'h-[508px] sm:h-[524px] lg:h-[540px]',
 };
 
 interface FeatureRow {
@@ -147,7 +146,7 @@ function FeatureRowBlock({ row, index }: { row: FeatureRow; index: number }) {
     const mockup = (
         <FadeIn delay={index * 0.15 + 0.1} className={`h-full min-w-0 ${row.mockupSide === 'left' ? 'lg:order-first' : ''}`}>
             <div className="flex flex-col items-center justify-center h-full">
-                <FigureFrame className={FRAME_PADDING}>
+                <FigureFrame className={HOME_FRAME_PADDING}>
                     <DeferredMount className={`relative w-full ${SCREEN_HEIGHT[row.mockup]}`}>
                         {row.mockup === 'families'
                             ? <AnimatedFamiliesTable heightClass={SCREEN_HEIGHT.families} />
